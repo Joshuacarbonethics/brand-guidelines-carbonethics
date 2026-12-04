@@ -1,6 +1,9 @@
 const nextConfig = {
   reactCompiler: true,
   compress: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     unoptimized: true,
   },
