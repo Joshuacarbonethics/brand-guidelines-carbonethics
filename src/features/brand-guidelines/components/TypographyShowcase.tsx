@@ -3,11 +3,19 @@
 import React, { useState } from "react";
 import { TYPOGRAPHY_TOKENS } from "@/config/designTokens";
 import { ArrowButton } from "@/features/shared/components/ArrowButton";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, Copy, RefreshCw, Type } from "lucide-react";
 
 export default function TypographyShowcase() {
+  const [globalPreviewText, setGlobalPreviewText] = useState("");
   const [customTexts, setCustomTexts] = useState<Record<string, string>>({});
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
+
+  const handleResetAll = () => {
+    setGlobalPreviewText("");
+    setCustomTexts({});
+  };
+
+  const hasAnyCustomText = Boolean(globalPreviewText) || Object.values(customTexts).some(Boolean);
 
   const handleCopy = (text: string, token: string) => {
     navigator.clipboard.writeText(text);
@@ -127,7 +135,7 @@ export default function TypographyShowcase() {
       {/* Typography Tokens Table & Live Renderers */}
       <div className="bg-white rounded-[12px] border border-gray-300 overflow-hidden">
         {/* Header: Hanya bagian ini yang warna background-nya biru */}
-        <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#0A3E6D] text-white flex items-center justify-between border-b border-[#083258]">
+        <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#0A3E6D] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#083258]">
           <div>
             <h2 className="text-[17px] sm:text-[19px] text-white font-semibold">
               16 Strict Typography Tokens
@@ -135,6 +143,33 @@ export default function TypographyShowcase() {
             <p className="type-label-regular text-white/80 mt-0.5">
               Exact sizes, line heights, letter spacings, and token aliases.
             </p>
+          </div>
+        </div>
+
+        {/* Global Live Preview Bar (updates all sizes & styles simultaneously) */}
+        <div className="px-4 py-3.5 sm:px-5 bg-[#F8FAFC] border-b border-gray-200">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="relative flex-1 flex items-center">
+              <Type className="w-4 h-4 text-[#0A3E6D] absolute left-3.5 pointer-events-none" />
+              <input
+                type="text"
+                value={globalPreviewText}
+                onChange={(e) => setGlobalPreviewText(e.target.value)}
+                placeholder="Type here to preview all 16 sizes & styles at once..."
+                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-white border border-gray-300 rounded-[10px] text-black focus:border-[#0A3E6D] focus:ring-2 focus:ring-[#0A3E6D]/10 focus:outline-none transition-all placeholder:text-gray-400"
+              />
+            </div>
+
+            {hasAnyCustomText && (
+              <button
+                type="button"
+                onClick={handleResetAll}
+                className="h-10 px-3.5 text-xs text-[#0A3E6D] hover:text-white bg-white hover:bg-[#0A3E6D] border border-[#0A3E6D]/30 hover:border-[#0A3E6D] rounded-[10px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0 font-semibold"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Reset All</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -210,7 +245,7 @@ export default function TypographyShowcase() {
                           : "0",
                     }}
                   >
-                    {customTexts[item.token] || getStyleName(item.token)}
+                    {customTexts[item.token] || globalPreviewText || getStyleName(item.token)}
                   </div>
                 </div>
 

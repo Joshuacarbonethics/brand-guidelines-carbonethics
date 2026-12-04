@@ -1,100 +1,204 @@
 import React from "react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, Ampersand } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Camera,
+  Download,
+  FileText,
+  FolderOpen,
+  Image as ImageIcon,
+  Layers,
+  Mail,
+  PlayCircle,
+  Sparkles,
+} from "lucide-react";
 import BrandGuidelinesHeader from "@/features/brand-guidelines/components/BrandGuidelinesHeader";
 
 export const metadata: Metadata = {
-  title: "Brand Guidelines | CarbonEthics Design Style Guide",
+  title: "Home | CarbonEthics Brand Hub",
   description:
-    "Official CarbonEthics brand guidelines and living design system documentation: logo assets, typography scale, color tokens, and UI components.",
+    "Quick access to CarbonEthics ready-to-use brand materials, logos, curated photos, key visuals, and creative resources.",
 };
 
-export default function BrandGuidelinesOverviewPage() {
+interface FeaturedMaterialLink {
+  label: string;
+  subtitle: string;
+  badge: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accentBg: string;
+  accentText: string;
+}
+
+interface MaterialLink {
+  label: string;
+  type: "Folder" | "Video" | "PDF";
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const PRIMARY_BRAND_KIT_LINKS: FeaturedMaterialLink[] = [
+  {
+    label: "Download Logo",
+    subtitle: "Primary, vertical & symbol assets",
+    badge: "Drive Folder",
+    href: "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
+    icon: Download,
+    accentBg: "bg-[#EAF6FD] group-hover:bg-[#0A3E6D]",
+    accentText: "text-[#0A3E6D] group-hover:text-white",
+  },
+  {
+    label: "Brand Guidelines",
+    subtitle: "Official identity & usage handbook",
+    badge: "PDF Guide",
+    href: "https://drive.google.com/file/d/1KoctqJaE8C84GWkzkAy-Ag3cxsDBU44p/view?usp=drive_link",
+    icon: BookOpen,
+    accentBg: "bg-[#E5FCFA] group-hover:bg-[#51AFA1]",
+    accentText: "text-[#0A3E6D] group-hover:text-white",
+  },
+  {
+    label: "Curated Photos",
+    subtitle: "Approved field & impact photography",
+    badge: "Photo Library",
+    href: "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S?usp=sharing",
+    icon: Camera,
+    accentBg: "bg-[#FDF8E5] group-hover:bg-[#A18858]",
+    accentText: "text-[#806D48] group-hover:text-white",
+  },
+];
+
+const READY_TO_USE_MATERIALS: MaterialLink[] = [
+  {
+    label: "BCP Background Visual",
+    type: "Folder",
+    href: "https://drive.google.com/drive/folders/15WYykrNVMe1o_U0hYTSazH02vaIKEfZt?usp=drive_link",
+    icon: ImageIcon,
+  },
+  {
+    label: "Key Visual",
+    type: "Folder",
+    href: "https://drive.google.com/drive/folders/11Ovihjmnh0qtpW367NvKGc9wiOHp715l?usp=drive_link",
+    icon: Sparkles,
+  },
+  {
+    label: "Introduction Video",
+    type: "Video",
+    href: "https://drive.google.com/file/d/186nyVQCJSmRxEpQjt8Yw1qddE43zMop3/view?usp=sharing",
+    icon: PlayCircle,
+  },
+  {
+    label: "One-pager Brochure",
+    type: "PDF",
+    href: "https://drive.google.com/file/d/1mqHfPgSzgPVMzDDkDXhQ7koGBPPQO-W6/view?usp=sharing",
+    icon: FileText,
+  },
+  {
+    label: "Impact Report",
+    type: "PDF",
+    href: "https://drive.google.com/file/d/1jH5pIWpQpqMm7e9nyCB2dUDxv4yJEUbJ/view?usp=drive_link",
+    icon: Layers,
+  },
+  {
+    label: "Pulang Pisau PRESERVE Brand Kit",
+    type: "Folder",
+    href: "https://drive.google.com/drive/folders/1IGDUGIgSrwkXPit7WXiCc8NZ2Gfb0o5W?usp=drive_link",
+    icon: FolderOpen,
+  },
+];
+
+export default function BrandGuidelinesHomePage() {
   return (
-    <div className="w-full flex flex-col">
-      <BrandGuidelinesHeader />
+    <div className="w-full flex flex-col justify-between min-h-[calc(100dvh-5rem)] lg:min-h-[calc(100dvh-5rem)]">
       <div className="w-full flex flex-col">
-        <h2 className="text-[24px] sm:text-[28px] leading-9 font-normal tracking-[-0.005em] text-[#2A2728]">
-          What’s inside
-        </h2>
+        <BrandGuidelinesHeader />
 
-        <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 max-w-[720px]">
-          {/* Card 1: Foundation */}
-          <Link
-            href="/logo"
-            className="group flex flex-col w-full h-full cursor-pointer"
-          >
-            <div className="w-full h-[175px] sm:h-[195px] bg-[#E0E0E0] rounded-t-[18px] overflow-hidden relative shrink-0">
-              <Image
-                src="/images/guidelines/foundation-preview.png"
-                alt="Foundation Guidelines Preview"
-                fill
-                priority
-                className="object-cover object-left-top transition-transform duration-300 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, 360px"
-              />
-            </div>
-            <div className="w-full flex-1 bg-[#FFFFFF] border border-[#E0E0E0] rounded-[18px] p-5 sm:p-6 -mt-10 relative z-10 flex flex-col justify-between gap-4 transition-all duration-300 group-hover:border-[#0A3E6D]">
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[20px] sm:text-[21px] leading-7 font-normal tracking-[-0.005em] text-[#2A2728]">
-                  Brand Foundation
-                </h3>
-                <p className="text-[13.5px] leading-5 font-normal tracking-[0.01em] text-[#403B3C]">
-                  Core design tokens, brand identity, and visual language principles.
-                </p>
-              </div>
-              <div className="inline-flex items-center gap-2 text-[#0A3E6D] group-hover:opacity-80 transition-opacity w-fit">
-                <span className="text-[15px] leading-6 font-bold">
-                  Explore More
-                </span>
-                <span className="w-5 h-5 rounded-full bg-[#0A3E6D] flex items-center justify-center text-[#FDFDFD] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-3 h-3 text-white stroke-[2.5]" />
-                </span>
-              </div>
-            </div>
-          </Link>
+        {/* Compact Bento-style Brand Hub */}
+        <div className="w-full flex flex-col gap-5 sm:gap-6">
+          {/* 1. Core Brand Kit (3-column featured cards) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
+            {PRIMARY_BRAND_KIT_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative bg-[#FDFDFD] border border-[#E0E0E0] hover:border-[#0A3E6D] rounded-tl-[16px] rounded-br-[16px] rounded-tr-[4px] rounded-bl-[4px] p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm min-w-0"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] flex items-center justify-center shrink-0 transition-colors duration-200 ${item.accentBg} ${item.accentText}`}
+                    >
+                      <Icon className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] stroke-[2]" />
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[10.5px] sm:text-[11px] font-medium text-[#403B3C] shrink-0">
+                      <span>{item.badge}</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#0A3E6D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </div>
 
-          {/* Card 2: Component */}
-          <Link
-            href="/buttons"
-            className="group flex flex-col w-full h-full cursor-pointer"
-          >
-            <div className="w-full h-[175px] sm:h-[195px] bg-[#E0E0E0] rounded-t-[18px] overflow-hidden relative shrink-0">
-              <Image
-                src="/images/guidelines/component-preview.png"
-                alt="Component Guidelines Preview"
-                fill
-                className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, 360px"
-              />
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#2A2728] group-hover:text-[#0A3E6D] truncate transition-colors">
+                      {item.label}
+                    </span>
+                    <span className="text-[12px] sm:text-[12.5px] font-light text-[#564E50] leading-snug line-clamp-1">
+                      {item.subtitle}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
+          {/* 2. Ready to use materials (Responsive 1/2/3-column grid) */}
+          <div className="flex flex-col gap-2.5 sm:gap-3">
+            <div className="flex items-center justify-between px-0.5">
+              <h2 className="text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#403B3C]">
+                Ready to use materials
+              </h2>
+              <span className="text-[11.5px] sm:text-[12px] text-[#727272] font-light">
+                {READY_TO_USE_MATERIALS.length} resources
+              </span>
             </div>
-            <div className="w-full flex-1 bg-[#FFFFFF] border border-[#E0E0E0] rounded-[18px] p-5 sm:p-6 -mt-10 relative z-10 flex flex-col justify-between gap-4 transition-all duration-300 group-hover:border-[#0A3E6D]">
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[20px] sm:text-[21px] leading-7 font-normal tracking-[-0.005em] text-[#2A2728] flex flex-wrap items-center gap-1.5">
-                  <span>Design System</span>
-                  <Ampersand className="w-4 h-4 text-[#2A2728] inline-block shrink-0 stroke-[2.2]" />
-                  <span>Guidelines</span>
-                </h3>
-                <p className="text-[13.5px] leading-5 font-normal tracking-[0.01em] text-[#403B3C]">
-                  Reusable UI component documented with tokens, variant, usage guidelines
-                </p>
-              </div>
-              <div className="inline-flex items-center gap-2 text-[#0A3E6D] group-hover:opacity-80 transition-opacity w-fit">
-                <span className="text-[15px] leading-6 font-bold">
-                  Explore More
-                </span>
-                <span className="w-5 h-5 rounded-full bg-[#0A3E6D] flex items-center justify-center text-[#FDFDFD] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-3 h-3 text-white stroke-[2.5]" />
-                </span>
-              </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+              {READY_TO_USE_MATERIALS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group bg-[#FDFDFD] border border-[#E0E0E0] hover:border-[#0A3E6D] hover:bg-[#F4FBFC] rounded-[13px] p-3 sm:p-3.5 flex items-center justify-between gap-2.5 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[#EAF6FD] text-[#0A3E6D] group-hover:bg-[#0A3E6D] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                        <Icon className="w-4 h-4 stroke-[2]" />
+                      </span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[13.5px] sm:text-[14px] font-medium text-[#2A2728] group-hover:text-[#0A3E6D] truncate transition-colors">
+                          {item.label}
+                        </span>
+                        <span className="text-[11px] font-light text-[#727272]">
+                          {item.type}
+                        </span>
+                      </div>
+                    </div>
+
+                    <ArrowUpRight className="w-4 h-4 text-[#949494] group-hover:text-[#0A3E6D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-200" />
+                  </a>
+                );
+              })}
             </div>
-          </Link>
+          </div>
         </div>
       </div>
 
-      <div className="w-full mt-12 sm:mt-16 pt-5 pb-4 border-t border-[#E0E0E0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div className="w-full mt-8 lg:mt-6 pt-4 sm:pt-5 pb-2 border-t border-[#E0E0E0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center gap-3">
             <Image
@@ -106,7 +210,7 @@ export default function BrandGuidelinesOverviewPage() {
               style={{ width: "auto" }}
             />
             <span className="text-[#0A3E6D] text-[13.5px] leading-5 font-light tracking-[0.01em]">
-              | Design System
+              | Brand Hub
             </span>
           </div>
           <p className="text-[12px] leading-4 font-light tracking-[0.03em] text-[#403B3C]">
@@ -116,12 +220,12 @@ export default function BrandGuidelinesOverviewPage() {
 
         <div className="flex flex-col items-start sm:items-end gap-2.5">
           <a
-            href="https://carbonethics.co"
+            href="https://www.carbonethics.co"
             target="_blank"
             rel="noopener noreferrer"
             className="underline-fill-link text-[16px] sm:text-[17px] leading-7 font-semibold text-[#0A3E6D]"
           >
-            carbonethics.co
+            www.carbonethics.co
           </a>
           <div className="flex items-center gap-2.5">
             <a
@@ -147,15 +251,12 @@ export default function BrandGuidelinesOverviewPage() {
               </svg>
             </a>
             <a
-              href="https://www.youtube.com/@carbonethics"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="CarbonEthics YouTube"
+              href="mailto:hello@carbonethics.co"
+              aria-label="Email CarbonEthics (hello@carbonethics.co)"
+              title="hello@carbonethics.co"
               className="w-9 h-9 rounded-full border border-[#0A3E6D] flex items-center justify-center text-[#0A3E6D] hover:bg-[#0A3E6D] hover:text-white transition-all duration-200"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 576 512" aria-hidden="true">
-                <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
-              </svg>
+              <Mail className="w-4 h-4 stroke-[2]" aria-hidden="true" />
             </a>
           </div>
         </div>

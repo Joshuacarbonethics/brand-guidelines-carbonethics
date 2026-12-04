@@ -5,15 +5,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import {
   Home,
+  Compass,
+  MessageSquareQuote,
+  BookOpenText,
+  Image as ImageIcon,
+  Palette,
+  Type,
+  Camera,
+  Shapes,
   Layers,
   LayoutGrid,
-  ChevronRight,
+  ChevronDown,
   Menu,
   X,
-  Ampersand,
 } from "lucide-react";
-
-type CategoryId = "foundation" | "components";
 
 interface SubNavItem {
   id: string;
@@ -21,126 +26,190 @@ interface SubNavItem {
   href: string;
 }
 
-interface CategoryConfig {
-  id: CategoryId;
+interface NavItem {
+  id: string;
   label: string;
+  href: string;
   icon: React.ComponentType<{ className?: string }>;
-  items: SubNavItem[];
+  subItems?: SubNavItem[];
 }
 
-const HOME_NAV_ITEM: SubNavItem = {
-  id: "overview",
-  label: "Overview & Hub",
-  href: "/",
-};
-
-const CATEGORIES: CategoryConfig[] = [
+const NAV_ITEMS: NavItem[] = [
+  { id: "introduction", label: "Introduction", href: "/", icon: Home },
   {
-    id: "foundation",
+    id: "brand-foundation",
     label: "Brand Foundation",
-    icon: Layers,
-    items: [
-      { id: "brand-architecture", label: "Brand Architecture", href: "/brand-architecture" },
-      { id: "logo", label: "Logo & Brand Assets", href: "/logo" },
-      { id: "typography", label: "Typography Hierarchy", href: "/typography" },
-      { id: "colors", label: "Color Palette & Swatches", href: "/colors" },
-      { id: "spacing-radius", label: "Spacing & Radius Scale", href: "/spacing-radius" },
+    href: "/brand-foundation",
+    icon: Compass,
+    subItems: [
+      { id: "carbonethics-is", label: "CarbonEthics is", href: "/brand-foundation#carbonethics-is" },
+      { id: "boiler-plate", label: "Boiler Plate Table", href: "/brand-foundation#boiler-plate" },
+      { id: "glossary", label: "Glossary", href: "/brand-foundation#glossary" },
     ],
   },
   {
-    id: "components",
-    label: "Design System & Guidelines",
+    id: "tone-of-voice",
+    label: "Tone of Voice",
+    href: "/tone-of-voice",
+    icon: MessageSquareQuote,
+    subItems: [
+      { id: "brand-voice", label: "Brand Voice", href: "/tone-of-voice#brand-voice" },
+      { id: "tone-per-audience", label: "Tone per Audience", href: "/tone-of-voice#tone-per-audience" },
+      { id: "tone-at-a-glance", label: "Tone at a Glance", href: "/tone-of-voice#tone-at-a-glance" },
+    ],
+  },
+  {
+    id: "key-narratives",
+    label: "Key Narratives",
+    href: "/key-narratives",
+    icon: BookOpenText,
+    subItems: [
+      { id: "vision-mission-tagline", label: "Vision, Mission, Tagline", href: "/key-narratives#vision-mission-tagline" },
+      { id: "our-story", label: "Our Story", href: "/key-narratives#our-story" },
+      { id: "message-pillar", label: "Master + Message Pillar", href: "/key-narratives#message-pillar" },
+    ],
+  },
+  { id: "logo", label: "Logo", href: "/logo", icon: ImageIcon },
+  { id: "color", label: "Color", href: "/colors", icon: Palette },
+  { id: "typography", label: "Typography", href: "/typography", icon: Type },
+  { id: "photography", label: "Photography", href: "/photography", icon: Camera },
+  { id: "graphic-elements", label: "Graphic Guide Elements", href: "/graphic-elements", icon: Shapes },
+  {
+    id: "brand-architecture",
+    label: "Brand Architecture",
+    href: "/brand-architecture",
+    icon: Layers,
+    subItems: [
+      { id: "organization-ecosystem-explanation", label: "Ecosystem Explanation", href: "/brand-architecture#organization-ecosystem-explanation" },
+      { id: "vertical-horizontal-logo", label: "Vertical & Horizontal Logo", href: "/brand-architecture#vertical-horizontal-logo" },
+      { id: "logo-grid", label: "Logo Grid", href: "/brand-architecture#logo-grid" },
+      { id: "initiative-project", label: "Carbon Policy Lab", href: "/brand-architecture#initiative-project" },
+      { id: "digital-product-falcon", label: "Falcon", href: "/brand-architecture#digital-product-falcon" },
+      { id: "digital-monitoring-dashboard", label: "Digital Monitoring Dashboard", href: "/brand-architecture#digital-monitoring-dashboard" },
+      { id: "internal-dashboard", label: "Internal Dashboard", href: "/brand-architecture#internal-dashboard" },
+      { id: "petani-app", label: "Petani App", href: "/brand-architecture#petani-app" },
+    ],
+  },
+  {
+    id: "ui-elements",
+    label: "UI Elements",
+    href: "/buttons",
     icon: LayoutGrid,
-    items: [
-      { id: "buttons", label: "Button Components", href: "/buttons" },
-      { id: "cards", label: "Card Components", href: "/cards" },
-      { id: "modals", label: "Modal Components", href: "/modals" },
+    subItems: [
+      { id: "buttons", label: "Buttons", href: "/buttons" },
+      { id: "cards", label: "Cards", href: "/cards" },
+      { id: "modals", label: "Modals", href: "/modals" },
+      { id: "spacing-radius", label: "Spacing & Radius", href: "/spacing-radius" },
     ],
   },
 ];
 
-const ALL_NAV_ITEMS = [
-  { ...HOME_NAV_ITEM, categoryId: null },
-  ...CATEGORIES.flatMap((cat) =>
-    cat.items.map((item) => ({ ...item, categoryId: cat.id }))
-  ),
-];
+function getActiveSection(targetPath: string): { main: string; sub: string | null } {
+  if (targetPath.includes("/buttons")) return { main: "ui-elements", sub: "buttons" };
+  if (targetPath.includes("/cards")) return { main: "ui-elements", sub: "cards" };
+  if (targetPath.includes("/modals")) return { main: "ui-elements", sub: "modals" };
+  if (targetPath.includes("/spacing-radius")) return { main: "ui-elements", sub: "spacing-radius" };
+  if (targetPath.includes("/brand-foundation")) return { main: "brand-foundation", sub: null };
+  if (targetPath.includes("/tone-of-voice")) return { main: "tone-of-voice", sub: null };
+  if (targetPath.includes("/key-narratives")) return { main: "key-narratives", sub: null };
+  if (targetPath.includes("/photography")) return { main: "photography", sub: null };
+  if (targetPath.includes("/graphic-elements")) return { main: "graphic-elements", sub: null };
+  if (targetPath.includes("/brand-architecture")) return { main: "brand-architecture", sub: null };
+  if (targetPath.includes("/typography")) return { main: "typography", sub: null };
+  if (targetPath.includes("/colors")) return { main: "color", sub: null };
+  if (targetPath.includes("/logo")) return { main: "logo", sub: null };
+  return { main: "introduction", sub: null };
+}
 
 export default function BrandGuidelinesSidebar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const getActiveFromPath = (targetPath: string) => {
-    if (targetPath.includes("/buttons")) return { section: "buttons", category: "components" as CategoryId };
-    if (targetPath.includes("/cards")) return { section: "cards", category: "components" as CategoryId };
-    if (targetPath.includes("/modals")) return { section: "modals", category: "components" as CategoryId };
-    if (targetPath.includes("/brand-architecture")) return { section: "brand-architecture", category: "foundation" as CategoryId };
-    if (targetPath.includes("/typography")) return { section: "typography", category: "foundation" as CategoryId };
-    if (targetPath.includes("/colors")) return { section: "colors", category: "foundation" as CategoryId };
-    if (targetPath.includes("/spacing-radius")) return { section: "spacing-radius", category: "foundation" as CategoryId };
-    if (targetPath.includes("/logo")) return { section: "logo", category: "foundation" as CategoryId };
-    return { section: "overview", category: null };
-  };
-
   const [navState, setNavState] = useState<{
     fromPath: string;
     pendingPath: string | null;
-    overrideCategory: CategoryId | null;
   }>({
     fromPath: pathname,
     pendingPath: null,
-    overrideCategory: null,
   });
 
   const isSameRoute = navState.fromPath === pathname;
   const effectivePath = isSameRoute && navState.pendingPath ? navState.pendingPath : pathname;
-  const { section: activeSection, category: currentRouteCategory } = getActiveFromPath(effectivePath);
+  const { main: activeMain, sub: activeSub } = getActiveSection(effectivePath);
 
-  const selectedCategory: CategoryId =
-    (isSameRoute && navState.overrideCategory) ||
-    currentRouteCategory ||
-    navState.overrideCategory ||
-    "foundation";
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
+  const [expandedItem, setExpandedItem] = useState<string | null>(() => {
+    const active = NAV_ITEMS.find((i) => i.id === activeMain);
+    return active?.subItems ? activeMain : null;
+  });
   const sidebarRef = useRef<HTMLElement>(null);
 
-  const navigateTo = (href: string, categoryId?: CategoryId) => {
+  const [prevActiveMain, setPrevActiveMain] = useState<string>(activeMain);
+  if (activeMain !== prevActiveMain) {
+    setPrevActiveMain(activeMain);
+    const active = NAV_ITEMS.find((i) => i.id === activeMain);
+    if (active?.subItems) {
+      setExpandedItem(activeMain);
+    }
+  }
+
+  const navigateTo = (item: NavItem) => {
     setMobileMenuOpen(false);
+    const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+
+    if (hasSubItems && activeMain === item.id) {
+      setExpandedItem((prev) => (prev === item.id ? null : item.id));
+      return;
+    }
+
     setNavState({
       fromPath: pathname,
-      pendingPath: href,
-      overrideCategory: categoryId ?? selectedCategory,
+      pendingPath: item.href,
     });
-    router.push(href);
+    if (hasSubItems) {
+      setExpandedItem(item.id);
+    }
+    router.push(item.href);
   };
 
-  const handleCategoryClick = (catId: CategoryId) => {
-    setNavState((prev) => ({
+  const navigateToSubItem = (parentId: string, sub: SubNavItem) => {
+    setMobileMenuOpen(false);
+    if (sub.href.includes("#")) {
+      const [basePath, hashId] = sub.href.split("#");
+      if (pathname === basePath || activeMain === parentId) {
+        const el = document.getElementById(hashId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+    }
+    setNavState({
       fromPath: pathname,
-      pendingPath: prev.fromPath === pathname ? prev.pendingPath : null,
-      overrideCategory: catId,
-    }));
+      pendingPath: sub.href,
+    });
+    router.push(sub.href);
   };
-
-  const currentCategory = CATEGORIES.find((c) => c.id === selectedCategory) || CATEGORIES[0];
 
   return (
     <>
-      <div className="lg:hidden sticky top-0 z-30 -mx-4 sm:-mx-6 md:-mx-8 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] md:w-[calc(100%+4rem)] bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-6 md:px-8 py-2.5 flex items-center justify-between">
+      {/* Mobile Sticky Header Bar */}
+      <div className="lg:hidden sticky top-0 z-30 w-full bg-[#0A3E6D] text-white border-b border-white/15 px-4 sm:px-6 md:px-8 py-2.5 flex items-center justify-between">
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-white border border-gray-200 text-xs font-semibold text-navy-900 cursor-pointer"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
         >
           {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          <span>Design System Menu</span>
+          <span>Brand Hub Menu</span>
         </button>
 
-        <span className="text-xs font-mono text-gray-500 truncate max-w-[50%]">
-          {ALL_NAV_ITEMS.find((n) => n.id === activeSection)?.label}
+        <span className="text-xs font-medium text-white/85 truncate max-w-[50%]">
+          {NAV_ITEMS.find((n) => n.id === activeMain)?.label}
         </span>
       </div>
 
+      {/* Mobile Dropdown Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -148,92 +217,60 @@ export default function BrandGuidelinesSidebar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden fixed inset-x-4 top-[56px] z-40 bg-white rounded-[20px] border border-gray-300 shadow-lg p-3.5 flex flex-col gap-2.5 max-h-[78vh] overflow-y-auto"
+            className="lg:hidden fixed inset-x-4 top-[56px] z-40 bg-[#0A3E6D] text-white rounded-[20px] border border-white/15 shadow-xl p-3.5 flex flex-col gap-1 max-h-[78vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
-            {/* Overview & Hub (Home) in mobile menu */}
-            <button
-              onClick={() => navigateTo(HOME_NAV_ITEM.href)}
-              className={`flex items-center justify-between px-3 py-2 rounded-[10px] text-left transition-colors cursor-pointer ${
-                activeSection === "overview"
-                  ? "bg-navy-900 text-white font-semibold"
-                  : "hover:bg-gray-50 text-gray-700 font-medium"
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <Home
-                  className={`w-4 h-4 ${
-                    activeSection === "overview" ? "text-white" : "text-gray-500"
-                  }`}
-                />
-                <span className="text-[14px]">{HOME_NAV_ITEM.label}</span>
-              </div>
-              <ChevronRight
-                className={`w-4 h-4 ${
-                  activeSection === "overview" ? "text-white/80" : "text-gray-400"
-                }`}
-              />
-            </button>
-
-            <div className="w-full h-[1px] bg-gray-100" />
-
-            {/* Category Groups in mobile menu — always expanded */}
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              const isCatActive = selectedCategory === cat.id && activeSection !== "overview";
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeMain === item.id;
+              const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+              const isOpen = hasSubItems && expandedItem === item.id;
 
               return (
-                <div key={cat.id} className="flex flex-col gap-1">
-                  <div className="relative flex items-center gap-2.5 px-3 py-1.5">
-                    {isCatActive && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 bg-[#2A2728] rounded-full" />
+                <div key={item.id} className="flex flex-col">
+                  <button
+                    type="button"
+                    onClick={() => navigateTo(item)}
+                    aria-expanded={hasSubItems ? isOpen : undefined}
+                    className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-white text-[#0A3E6D] font-semibold"
+                        : "text-white/85 hover:text-white hover:bg-white/10 font-medium"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    {hasSubItems && (
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     )}
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        isCatActive ? "text-[#2A2728]" : "text-gray-500"
-                      }`}
-                    />
-                    <span
-                      className={`text-[13.5px] flex items-center gap-1 ${
-                        isCatActive
-                          ? "font-semibold text-[#2A2728]"
-                          : "font-semibold text-gray-600"
-                      }`}
-                    >
-                      {cat.id === "components" ? (
-                        <>
-                          <span>Design System</span>
-                          <Ampersand className="w-3.5 h-3.5 inline-block shrink-0 stroke-[2.2]" />
-                          <span>Guidelines</span>
-                        </>
-                      ) : (
-                        cat.label
-                      )}
-                    </span>
-                  </div>
+                  </button>
 
-                  <div className="flex flex-col gap-0.5 pl-8 pr-1 pb-1">
-                    {cat.items.map((item) => {
-                      const isActive = activeSection === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          onClick={() => navigateTo(item.href, cat.id)}
-                          className={`text-left px-3 py-1.5 rounded-[10px] text-[13.5px] flex items-center justify-between transition-colors cursor-pointer ${
-                            isActive
-                              ? "text-[#0A3E6D] font-semibold bg-[#0A3E6D]/5"
-                              : "text-gray-600 hover:text-[#2A2728] hover:bg-gray-50 font-normal"
-                          }`}
-                        >
-                          <span>{item.label}</span>
-                          <ChevronRight
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              isActive ? "text-[#0A3E6D]" : "text-gray-400"
+                  {hasSubItems && isOpen && (
+                    <div className="flex flex-col gap-1 pl-3 ml-4 mt-1 mb-1 border-l border-white/20">
+                      {item.subItems!.map((sub) => {
+                        const isSubActive = activeSub === sub.id;
+                        return (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => navigateToSubItem(item.id, sub)}
+                            className={`text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
+                              isSubActive
+                                ? "bg-white/20 text-white font-semibold"
+                                : "text-white/80 hover:text-white hover:bg-white/10"
                             }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                          >
+                            {sub.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -241,128 +278,78 @@ export default function BrandGuidelinesSidebar() {
         )}
       </AnimatePresence>
 
-      {/* Desktop Sidebar: Always Expanded */}
+      {/* Desktop Sidebar: Left-Docked Navy Navigation */}
       <aside
         ref={sidebarRef}
-        className="hidden lg:flex items-start shrink-0 sticky top-10 h-fit"
+        className="hidden lg:flex flex-col fixed left-0 top-0 z-30 w-[260px] xl:w-[276px] h-screen overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-[#0A3E6D] text-white px-4 pt-10 pb-8 border-r border-white/10 shadow-lg"
       >
-        {/* Left Icon Rail */}
-        <div className="w-[56px] bg-white rounded-[20px] border border-gray-300 py-3 px-2 flex flex-col items-center shrink-0 h-fit">
-          <nav className="flex flex-col items-center gap-1.5 w-full">
-            {/* Overview & Hub (Home) Icon Button */}
-            <button
-              onClick={() => navigateTo(HOME_NAV_ITEM.href)}
-              aria-label={HOME_NAV_ITEM.label}
-              title={HOME_NAV_ITEM.label}
-              className={`w-10 h-10 rounded-[12px] flex items-center justify-center transition-colors cursor-pointer ${
-                activeSection === "overview"
-                  ? "bg-navy-900 text-white"
-                  : "text-gray-500 hover:text-navy-900 hover:bg-gray-100/60"
-              }`}
-            >
-              <Home
-                className={`w-[20px] h-[20px] shrink-0 ${
-                  activeSection === "overview"
-                    ? "stroke-[2]"
-                    : "stroke-[1.75]"
-                }`}
-              />
-            </button>
+        <nav className="flex flex-col gap-1.5 w-full" aria-label="Brand Hub Navigation">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeMain === item.id;
+            const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+            const isOpen = hasSubItems && expandedItem === item.id;
 
-            {/* Category Icons (Foundation, Components) */}
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              const isRouteActiveCategory = activeSection !== "overview" && selectedCategory === cat.id;
-              const isPreviewSelectedOnOverview = activeSection === "overview" && selectedCategory === cat.id;
-
-              return (
+            return (
+              <div key={item.id} className="flex flex-col">
                 <button
-                  key={cat.id}
-                  onClick={() => handleCategoryClick(cat.id)}
-                  aria-label={cat.label}
-                  title={cat.label}
-                  className={`w-10 h-10 rounded-[12px] flex items-center justify-center transition-colors cursor-pointer ${
-                    isRouteActiveCategory
-                      ? "bg-navy-900 text-white"
-                      : isPreviewSelectedOnOverview
-                      ? "bg-gray-100 text-navy-900"
-                      : "text-gray-500 hover:text-navy-900 hover:bg-gray-100/60"
+                  type="button"
+                  onClick={() => navigateTo(item)}
+                  aria-expanded={hasSubItems ? isOpen : undefined}
+                  className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-white text-[#0A3E6D] font-semibold shadow-xs"
+                      : "text-white/85 hover:text-white hover:bg-white/10 font-medium"
                   }`}
                 >
-                  <Icon
-                    className={`w-[20px] h-[20px] shrink-0 ${
-                      isRouteActiveCategory || isPreviewSelectedOnOverview
-                        ? "stroke-[2]"
-                        : "stroke-[1.75]"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Permanently Expanded Subpanel */}
-        <div className="ml-2.5 xl:ml-3 w-[220px] xl:w-[236px] bg-white rounded-[20px] border border-gray-300 py-4 px-3.5 flex flex-col shrink-0 min-h-[156px] h-fit">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentCategory.id}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.14, ease: "easeOut" }}
-              className="flex flex-col"
-            >
-              <div className="px-2.5 pb-2.5 mb-1 border-b border-gray-100">
-                <span className="text-[12.5px] font-bold text-[#2A2728] tracking-tight flex items-center gap-1">
-                  {currentCategory.id === "components" ? (
-                    <>
-                      <span>Design System</span>
-                      <Ampersand className="w-3.5 h-3.5 inline-block text-[#2A2728] shrink-0 stroke-[2.2]" />
-                      <span>Guidelines</span>
-                    </>
-                  ) : (
-                    currentCategory.label
-                  )}
-                </span>
-              </div>
-
-              <nav className="flex flex-col gap-0.5 pt-1">
-                {currentCategory.items.map((item, idx) => {
-                  const isActive = activeSection === item.id;
-
-                  return (
-                    <motion.button
-                      key={item.id}
-                      initial={{ opacity: 0, x: -4 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.16,
-                        delay: idx * 0.025,
-                        ease: "easeOut",
-                      }}
-                      onClick={() => navigateTo(item.href, currentCategory.id)}
-                      className={`group w-full text-left px-2.5 py-2 rounded-[10px] transition-colors text-[13.5px] flex items-center justify-between cursor-pointer ${
-                        isActive
-                          ? "text-[#2A2728] font-semibold bg-gray-100/90"
-                          : "text-gray-600 hover:text-[#2A2728] hover:bg-gray-50 font-normal"
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Icon className="w-[18px] h-[18px] shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </div>
+                  {hasSubItems && (
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
                       }`}
+                    />
+                  )}
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {hasSubItems && isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <span className="truncate pr-2">{item.label}</span>
-                      <ChevronRight
-                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 ${
-                          isActive
-                            ? "text-[#2A2728]"
-                            : "text-gray-400 group-hover:text-[#2A2728]"
-                        }`}
-                      />
-                    </motion.button>
-                  );
-                })}
-              </nav>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+                      <div className="flex flex-col gap-0.5 pl-3 ml-4 mt-1 mb-1 border-l border-white/20">
+                        {item.subItems!.map((sub) => {
+                          const isSubActive = activeSub === sub.id;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => navigateToSubItem(item.id, sub)}
+                              className={`w-full text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
+                                isSubActive
+                                  ? "bg-white/20 text-white font-semibold"
+                                  : "text-white/80 hover:text-white hover:bg-white/10"
+                              }`}
+                            >
+                              {sub.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </nav>
       </aside>
     </>
   );
