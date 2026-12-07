@@ -24,7 +24,7 @@ export default function BrandGuidelinesLayout({
       <div className="w-full bg-[#FFFFFF] min-h-screen text-[#2A2728] lg:pl-[260px] xl:pl-[276px]">
         <BrandGuidelinesSidebar />
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 pt-4 lg:pt-10 pb-10 lg:pb-10">
-          <main className="w-full min-w-0 pt-2 lg:pt-0 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]">
+          <main className="w-full min-w-0 pt-2 lg:pt-0">
             {children}
           </main>
         </div>
