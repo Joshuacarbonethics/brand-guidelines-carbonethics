@@ -10,7 +10,7 @@ const CATEGORIES = ["Main", "All"] as const;
 interface SwatchItem {
   step: string;
   hex: string;
-  badge?: "BASE" | "DARK FROST" | "DARK SANDS";
+  badge?: "BASE" | "FROST" | "DARK FROST" | "SANDS" | "DARK SANDS";
   textColor: string;
 }
 
@@ -80,17 +80,13 @@ function CopyHexIndicator({
 }
 
 const MAIN_FROST_BLUE_SWATCHES: SwatchItem[] = [
-  { step: "100", hex: "#F4FBFC", textColor: "#15151E" },
-  { step: "200", hex: "#EAF6FD", textColor: "#15151E" },
-  { step: "300", hex: "#D9F1F8", textColor: "#15151E" },
-  { step: "400", hex: "#BCDEED", badge: "BASE", textColor: "#15151E" },
+  { step: "400", hex: "#BCDEED", badge: "FROST", textColor: "#15151E" },
+  { step: "800", hex: "#587185", badge: "DARK FROST", textColor: "#FFFFFF" },
 ];
 
 const MAIN_SANDS_SWATCHES: SwatchItem[] = [
-  { step: "100", hex: "#FDF8E5", textColor: "#15151E" },
-  { step: "300", hex: "#F6E8BD", textColor: "#15151E" },
-  { step: "400", hex: "#E6D29E", badge: "BASE", textColor: "#15151E" },
-  { step: "700", hex: "#A18858", textColor: "#FFFFFF" },
+  { step: "400", hex: "#E6D29E", badge: "SANDS", textColor: "#15151E" },
+  { step: "800", hex: "#806D48", badge: "DARK SANDS", textColor: "#FFFFFF" },
 ];
 
 const MAIN_GRAY_SWATCHES: SwatchItem[] = [
@@ -416,7 +412,7 @@ export default function ColorSwatchesShowcase() {
         </p>
       </div>
 
-      <div className="sticky top-[47px] lg:top-0 z-20 bg-[#FFFFFF]/95 backdrop-blur-md py-2.5 mb-5 border-b border-gray-100">
+      <div className="sticky top-[47px] lg:top-0 z-20 -mx-2 px-2 sm:-mx-3 sm:px-3 bg-[#FFFFFF] py-2.5 mb-5 border-b border-gray-100">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {CATEGORIES.map((cat) => {
