@@ -1,7 +1,18 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
+import {
+  BookOpen,
+  Camera,
+  Download,
+  FileText,
+  FolderOpen,
+  Image as ImageIcon,
+  Layers,
+  Mail,
+  PlayCircle,
+  Sparkles,
+} from "lucide-react";
 import BrandGuidelinesHeader from "@/features/brand-guidelines/components/BrandGuidelinesHeader";
 
 export const metadata: Metadata = {
@@ -14,12 +25,14 @@ interface FeaturedMaterialLink {
   label: string;
   subtitle: string;
   href: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 interface MaterialLink {
   label: string;
   type: "Folder" | "Video" | "PDF";
   href: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const PRIMARY_BRAND_KIT_LINKS: FeaturedMaterialLink[] = [
@@ -27,16 +40,19 @@ const PRIMARY_BRAND_KIT_LINKS: FeaturedMaterialLink[] = [
     label: "Download Logo",
     subtitle: "Primary, vertical & symbol assets",
     href: "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
+    icon: Download,
   },
   {
     label: "Brand Guidelines",
     subtitle: "Official identity & usage handbook",
     href: "https://drive.google.com/file/d/1KoctqJaE8C84GWkzkAy-Ag3cxsDBU44p/view?usp=drive_link",
+    icon: BookOpen,
   },
   {
     label: "Curated Photos",
     subtitle: "Approved field & impact photography",
     href: "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S?usp=sharing",
+    icon: Camera,
   },
 ];
 
@@ -45,31 +61,37 @@ const READY_TO_USE_MATERIALS: MaterialLink[] = [
     label: "BCP Background Visual",
     type: "Folder",
     href: "https://drive.google.com/drive/folders/15WYykrNVMe1o_U0hYTSazH02vaIKEfZt?usp=drive_link",
+    icon: ImageIcon,
   },
   {
     label: "Key Visual",
     type: "Folder",
     href: "https://drive.google.com/drive/folders/11Ovihjmnh0qtpW367NvKGc9wiOHp715l?usp=drive_link",
+    icon: Sparkles,
   },
   {
     label: "Introduction Video",
     type: "Video",
     href: "https://drive.google.com/file/d/186nyVQCJSmRxEpQjt8Yw1qddE43zMop3/view?usp=sharing",
+    icon: PlayCircle,
   },
   {
     label: "One-pager Brochure",
     type: "PDF",
     href: "https://drive.google.com/file/d/1mqHfPgSzgPVMzDDkDXhQ7koGBPPQO-W6/view?usp=sharing",
+    icon: FileText,
   },
   {
     label: "Impact Report",
     type: "PDF",
     href: "https://drive.google.com/file/d/1jH5pIWpQpqMm7e9nyCB2dUDxv4yJEUbJ/view?usp=drive_link",
+    icon: Layers,
   },
   {
     label: "Pulang Pisau PRESERVE Brand Kit",
     type: "Folder",
     href: "https://drive.google.com/drive/folders/1IGDUGIgSrwkXPit7WXiCc8NZ2Gfb0o5W?usp=drive_link",
+    icon: FolderOpen,
   },
 ];
 
@@ -108,26 +130,32 @@ export default function BrandGuidelinesHomePage() {
         <div className="w-full flex flex-col gap-5 sm:gap-6">
           {/* 1. Core Brand Kit (3-column featured buttons) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
-            {PRIMARY_BRAND_KIT_LINKS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${HOME_BUTTON_BASE_CLASSES} p-4 sm:p-5 flex items-center justify-between gap-3`}
-              >
-                <div className="flex flex-col gap-0.5 min-w-0">
-                  <span className="text-[15px] sm:text-[16px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
-                    {item.label}
-                  </span>
-                  <span className="text-[12px] sm:text-[12.5px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 leading-snug line-clamp-1 transition-colors duration-300">
-                    {item.subtitle}
-                  </span>
-                </div>
+            {PRIMARY_BRAND_KIT_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${HOME_BUTTON_BASE_CLASSES} p-4 sm:p-5 flex items-center justify-between gap-3`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon className="w-5 h-5 shrink-0 text-[#0A3E6D] group-hover:text-white transition-colors duration-300 stroke-[2]" />
+                    <div className="flex flex-col gap-0.5 min-w-0">
+                      <span className="text-[15px] sm:text-[16px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
+                        {item.label}
+                      </span>
+                      <span className="text-[12px] sm:text-[12.5px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 leading-snug line-clamp-1 transition-colors duration-300">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                  </div>
 
-                <CircleRightArrow />
-              </a>
-            ))}
+                  <CircleRightArrow />
+                </a>
+              );
+            })}
           </div>
 
           {/* 2. Ready to use materials (Responsive 1/2/3-column grid) */}
@@ -142,26 +170,32 @@ export default function BrandGuidelinesHomePage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-              {READY_TO_USE_MATERIALS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${HOME_BUTTON_BASE_CLASSES} px-4 py-3.5 flex items-center justify-between gap-3`}
-                >
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
-                      {item.label}
-                    </span>
-                    <span className="text-[11px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 transition-colors duration-300">
-                      {item.type}
-                    </span>
-                  </div>
+              {READY_TO_USE_MATERIALS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${HOME_BUTTON_BASE_CLASSES} px-4 py-3.5 flex items-center justify-between gap-3`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Icon className="w-[18px] h-[18px] shrink-0 text-[#0A3E6D] group-hover:text-white transition-colors duration-300 stroke-[2]" />
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
+                          {item.label}
+                        </span>
+                        <span className="text-[11px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 transition-colors duration-300">
+                          {item.type}
+                        </span>
+                      </div>
+                    </div>
 
-                  <CircleRightArrow />
-                </a>
-              ))}
+                    <CircleRightArrow />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

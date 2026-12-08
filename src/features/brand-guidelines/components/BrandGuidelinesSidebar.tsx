@@ -42,8 +42,8 @@ const NAV_ITEMS: NavItem[] = [
     href: "/brand-foundation",
     icon: Compass,
     subItems: [
-      { id: "carbonethics-is", label: "CarbonEthics is", href: "/brand-foundation#carbonethics-is" },
-      { id: "boiler-plate", label: "Boiler Plate Table", href: "/brand-foundation#boiler-plate" },
+      { id: "about-carbonethics", label: "About CarbonEthics", href: "/brand-foundation#about-carbonethics" },
+      { id: "boiler-plate", label: "Boiler Plate", href: "/brand-foundation#boiler-plate" },
       { id: "glossary", label: "Glossary", href: "/brand-foundation#glossary" },
     ],
   },
