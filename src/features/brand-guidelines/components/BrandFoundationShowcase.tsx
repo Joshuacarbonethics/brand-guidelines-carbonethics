@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -230,40 +230,46 @@ export default function BrandFoundationShowcase() {
                 </p>
 
                 {/* Typographic Specimen Comparison */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 rounded-[10px] overflow-hidden border border-[#E2E8F0]">
-                  <div className="bg-[#0A3E6D] text-white px-5 py-4 flex flex-col items-center justify-center text-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E6D29E]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 rounded-[12px] overflow-hidden border border-[#D6DCE2]">
+                  <div className="relative overflow-hidden bg-[#0A3E6D] text-white p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <motion.span
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 0.09 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.4, ease: EASE_OUT }}
+                      className="pointer-events-none select-none absolute -bottom-5 -right-3 text-white"
+                      aria-hidden="true"
+                    >
+                      <Check className="w-32 h-32 sm:w-36 sm:h-36 stroke-[2.5]" />
+                    </motion.span>
+                    <span className="relative z-10 text-center text-[11px] font-bold uppercase tracking-[0.08em] text-[#E6D29E]">
                       Approved
                     </span>
-                    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-                      <span className="text-[19px] font-bold tracking-[-0.015em] text-white">
+                    <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+                      <span className="text-[25px] sm:text-[28px] font-bold tracking-[-0.015em] text-white">
                         CarbonEthics
                       </span>
-                      <span className="text-[19px] font-bold tracking-[-0.015em] text-white">
+                      <span className="text-[25px] sm:text-[28px] font-bold tracking-[-0.015em] text-white">
                         CE
                       </span>
-                      <motion.span
-                        initial={{ scale: 0.85, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true, amount: 0.6 }}
-                        transition={{ duration: 0.35, ease: EASE_OUT }}
-                        className="inline-flex shrink-0"
-                        aria-hidden="true"
-                      >
-                        <CheckCircle2 className="w-5 h-5 text-white stroke-[2.2]" />
-                      </motion.span>
                     </div>
                   </div>
 
-                  <div className="bg-[#FAF9F9] px-5 py-4 flex flex-col justify-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#825050]">
+                  <div className="relative overflow-hidden bg-[#FAF9F9] p-5 sm:p-6 flex flex-col justify-between gap-3 border-t sm:border-t-0 sm:border-l border-[#E2E8F0]">
+                    <span
+                      className="pointer-events-none select-none absolute -bottom-5 -right-3 text-[#BC787A] opacity-[0.14]"
+                      aria-hidden="true"
+                    >
+                      <X className="w-32 h-32 sm:w-36 sm:h-36 stroke-[2.5]" />
+                    </span>
+                    <span className="relative z-10 text-center text-[11px] font-bold uppercase tracking-[0.08em] text-[#825050]">
                       Do not write
                     </span>
-                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[14.5px] font-medium text-[#403B3C]">
+                    <div className="relative z-10 grid grid-cols-2 gap-x-4 gap-y-2 justify-items-center text-center">
                       {INCORRECT_BRAND_NAMES.map((wrong) => (
                         <span
                           key={wrong}
-                          className="line-through decoration-[#825050] decoration-[1.5px]"
+                          className="text-[14.5px] font-medium text-[#403B3C] line-through decoration-[#BC787A] decoration-[1.5px]"
                         >
                           {wrong}
                         </span>

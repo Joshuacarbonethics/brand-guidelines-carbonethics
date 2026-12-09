@@ -53,9 +53,9 @@ const NAV_ITEMS: NavItem[] = [
     href: "/tone-of-voice",
     icon: MessageSquareQuote,
     subItems: [
-      { id: "brand-voice", label: "Brand Voice", href: "/tone-of-voice#brand-voice" },
-      { id: "tone-per-audience", label: "Tone per Audience", href: "/tone-of-voice#tone-per-audience" },
-      { id: "tone-at-a-glance", label: "Tone at a Glance", href: "/tone-of-voice#tone-at-a-glance" },
+      { id: "brand-personality", label: "Brand Personality", href: "/tone-of-voice#brand-personality" },
+      { id: "tone-per-audience", label: "Tone per audience", href: "/tone-of-voice#tone-per-audience" },
+      { id: "tone-at-a-glance", label: "Tone at a glance", href: "/tone-of-voice#tone-at-a-glance" },
     ],
   },
   {
@@ -64,9 +64,9 @@ const NAV_ITEMS: NavItem[] = [
     href: "/key-narratives",
     icon: BookOpenText,
     subItems: [
-      { id: "vision-mission-tagline", label: "Vision, Mission, Tagline", href: "/key-narratives#vision-mission-tagline" },
-      { id: "our-story", label: "Our Story", href: "/key-narratives#our-story" },
-      { id: "message-pillar", label: "Master + Message Pillar", href: "/key-narratives#message-pillar" },
+      { id: "vision-mission-tagline", label: "Vision, mission, tagline", href: "/key-narratives#vision-mission-tagline" },
+      { id: "our-story", label: "Our story", href: "/key-narratives#our-story" },
+      { id: "message-pillar", label: "Message pillar", href: "/key-narratives#message-pillar" },
     ],
   },
   { id: "logo", label: "Logo", href: "/logo", icon: ImageIcon },
