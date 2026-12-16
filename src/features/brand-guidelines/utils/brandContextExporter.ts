@@ -190,14 +190,19 @@ contact: ${OFFICIAL_LINKS.emailPlain}
 - Use **Public Sans** as the primary font (or **Arial** as the approved fallback in Office/Word/PowerPoint when Public Sans is unavailable).
 - Use **left alignment** as the default and **sentence case or title case** for headings and labels.
 - Anchor visual hierarchy on **Primary Navy (\`#0A3E6D\`)**, crisp **White (\`#FDFDFD\` / \`#FFFFFF\`)**, **Ink Black (\`#2A2728\`)**, and **Frost Blue (\`#BCDEED\` / \`#EAF6FD\`)**.
+- Keep layouts **simplistic, editorial, and free of AI slop**: use \`2px\` solid Navy (\`#0A3E6D\`) top section dividers, \`1px\` hairline borders (\`#D6DCE2\` / \`#E0E0E0\`), \`#BCDEED\` Frost Blue table/token headers with \`#0A3E6D\` text, and zero heavy drop shadows (shadows reserved only for floating modals).
+- Keep sidebar and section navigation **text-only (zero decorative icons)**, with Dark Frost 800 (\`#587185\`) hover on Navy sidebars.
+- Keep Copy & Download action icons **borderless and background-free** (\`16px\`, \`#0A3E6D\` on light, \`#FFFFFF\` on dark), except the \`36px\` white circular download badge at the bottom-right of Founder portraits.
 - Use **4px increments** for spacing and card corner radiuses (\`4px\` to \`80px\`).
 - Keep card hierarchy focused on **one topic per card** with a required title.
 - Ground every claim in verified, measurable impact and evidence rather than vague superlatives.
 
 ### Never Do
 - Never write "Carbon Ethics", "carbonethics", "Carbonethics", or "CARBON ETHICS".
-- Never use **ALL CAPS** styling on headings, sub-headlines, labels, or buttons.
+- Never use **ALL CAPS** styling on headings, sub-headlines, labels, buttons, or table headers.
 - Never use justified text alignment as default.
+- Never add decorative icons to sidebar navigation items, section titles, or callout boxes, and never put rounded borders/backgrounds around inline copy icons.
+- Never shift arrow icons horizontally on button hover; keep arrows stationary inside their circular badge while the background slides left-to-right.
 - Never use greenwashing language, unverifiable superlatives, buzzwords (*game-changer, unlock, leverage, robust, crucial, powerful*), fear/doom framing, or saviour/charity-only framing of CE.
 - Never use casual phrasing in formal government or carbon buyer contexts.
 - Never use "offset" casually where it reads as a buy-your-way-out shortcut; prefer *"high-integrity carbon credits"* or *"carbon solutions"*, and use *"offset"* only where technically accurate.
@@ -440,28 +445,37 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 
 ### 9.1 Buttons & Interactive Links
 
-#### Dimensions & Archetypes
-- **Standard Button Dimensions:** Height \`52px\` (compact \`44px\`), Padding \`16px 24px\`, Border Radius \`20px\` (compact \`16px\`), Typography \`Public Sans 18px / Medium 500\` (compact \`14px–16px SemiBold\`).
-- **4 Button Variants:**
-  1. **Primary Button (Navy):** Fill \`#0A3E6D\`, Border \`1px #0A3E6D\`, Text \`#FDFDFD\`. Hover slides White \`#FFFFFF\` fill left-to-right and flips text to \`#0A3E6D\`. Arrow circle flips from White circle + Navy arrow to Navy circle + White arrow.
-  2. **Secondary / Outline Button (On Dark):** Transparent fill, Border \`1.5px #FDFDFD\`, Text \`#FDFDFD\`. Hover slides White \`#FFFFFF\` fill left-to-right and flips text to \`#0A3E6D\`.
-  3. **White Secondary Button (On Light):** Fill \`#FFFFFF\`, Border \`1px #0A3E6D\`, Text \`#0A3E6D\`. Hover slides Navy \`#0A3E6D\` fill left-to-right and flips text to \`#FFFFFF\`.
+#### Dimensions & Archetypes (Exact Project Specs)
+- **ArrowButton Dimensions:** Standard \`pl-5 pr-4 py-3\` (\`~48–52px\` height), Border Radius \`17px\` (compact \`h-[44px]\` with \`16px\` radius), Typography \`Public Sans 15–16px SemiBold\` (compact \`14px\`), \`28px × 28px\` circular arrow badge (\`18px\` SVG arrow, \`stroke-width: 2\`).
+- **4 Button Variants (\`ArrowButton\`):**
+  1. **\`navy\` / \`frost\` (Primary Solid):** Fill \`#0A3E6D\`, Border \`1px #0A3E6D\`, Text \`#FFFFFF\`. Hover slides White \`#FFFFFF\` fill left-to-right via GPU \`transform: translateX(-101% -> 0)\` (\`300ms cubic-bezier(0.22,1,0.36,1)\`) and flips text to \`#0A3E6D\`. Arrow circle flips from White circle + Navy arrow to Navy circle + White arrow (arrow stays stationary).
+  2. **\`outline\` (On Dark):** Transparent fill, Border \`1px #FFFFFF\`, Text \`#FFFFFF\`. Hover slides White \`#FFFFFF\` fill left-to-right and flips text to \`#0A3E6D\`.
+  3. **\`secondary\` (On Light):** Fill \`#FFFFFF\`, Border \`transparent\` (or \`1px #0A3E6D\` when outlined), Text \`#0A3E6D\`. Hover slides Navy \`#0A3E6D\` fill left-to-right and flips text to \`#FFFFFF\`.
   4. **Text Button (Inline Links):** Text \`#0A3E6D\`, with either \`underline-fill-link\` (1px bottom line expands upward to 100% fill on hover, flipping text white) or \`underline-appear-link\` (0% -> 100% left-to-right 1px underline on hover).
+
+#### Form Inputs & Dropdown States (\`38px\` Height, \`8px\` Radius)
+- **Geometry:** Height \`38px\`, Padding \`8px 16px\`, Radius \`8px\`, Input text \`14px Medium\` (\`type.body3.medium\`), Label above \`12px Regular\` (\`type.label.regular\`, \`#403B3C\`).
+- **5 Strict States:**
+  - **Default:** \`border: 1px solid #E0E0E0\`, \`bg: #FDFDFD\`, \`text: #2A2728\`
+  - **Active / Focus:** \`border: 2px solid #0A3E6D\`, \`bg: #FDFDFD\`, label \`#0A3E6D\`
+  - **Disabled:** \`border: 1px solid #E0E0E0\`, \`bg: #E0E0E0\`, \`text: #706E6B\`
+  - **Success:** \`border: 1px solid #5EB7A9\`, \`text: #5EB7A9\`
+  - **Error:** \`border: 1px solid #BC787A\`, \`text: #BC787A\`
 
 #### Inline SVG Assets (Copy-Paste Ready)
 \`\`\`html
-<!-- Right Arrow SVG (inside 28px or 32px circular badge) -->
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Right Arrow SVG (inside 28px ArrowButton circle or 32px index circle) -->
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 12h14M12 5l7 7-7 7" />
 </svg>
 
 <!-- Up Arrow SVG -->
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 19V5M5 12l7-7 7 7" />
 </svg>
 
 <!-- Down Arrow SVG -->
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 5v14M19 12l-7 7-7-7" />
 </svg>
 
@@ -476,22 +490,24 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 </svg>
 \`\`\`
 
-#### GPU-Composited Sliding Button Code (HTML / Tailwind CSS)
+#### GPU-Composited Sliding Button Code (Exact \`ArrowButton\` HTML / Tailwind CSS)
 \`\`\`html
-<!-- Primary Navy ArrowButton (GPU-composited 60-144fps left-to-right slide) -->
+<!-- Primary Navy ArrowButton (GPU-composited left-to-right slide, stationary arrow) -->
 <button
   type="button"
-  class="group relative overflow-hidden inline-flex items-center justify-between gap-3 h-[52px] pl-6 pr-4 rounded-[20px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[18px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D]"
+  class="group relative overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D]"
 >
   <span
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 bg-white -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
   ></span>
-  <span class="relative z-10">Explore Projects</span>
-  <span class="relative z-10 w-7 h-7 rounded-full bg-white group-hover:bg-[#0A3E6D] flex items-center justify-center transition-colors duration-300">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="stroke-[#0A3E6D] group-hover:stroke-white transition-colors duration-300">
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
+  <span class="relative z-10 flex items-center gap-2 w-full justify-between">
+    <span>Explore Projects</span>
+    <span class="w-7 h-7 rounded-full bg-white group-hover:bg-[#0A3E6D] flex items-center justify-center shrink-0 transition-colors duration-300">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-[#0A3E6D] group-hover:stroke-white transition-colors duration-300">
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </svg>
+    </span>
   </span>
 </button>
 \`\`\`
@@ -543,7 +559,7 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 #### Card Rules & Specifications
 - **One Topic Per Card:** Never mix unrelated topics in a single card. Every card requires a Title; media, supporting subtitle, body, and footer CTA are optional.
 - **Corner Radius Rule:** Scale in **4px increments** from \`4px\` up to \`80px\` (standard cards \`8px–16px\`, signature large cards up to \`80px\`).
-- **Leaf-Shaped Radius Rule (Strict):** Apply diagonal leaf-shaped radius (\`border-radius: 0 80px 0 80px\`, or \`0 52px 0 52px\` in compact grids) **ONLY** for rows of **exactly 3 Image cards** highlighting high-value content, and **maximum ONCE per page**.
+- **Leaf-Shaped Radius Rule (Strict):** Apply alternating diagonal leaf-shaped radius (**Card 1 & 3:** top-right + bottom-left rounded \`52px–80px\`, top-left + bottom-right \`0px\`; **Card 2:** top-left + bottom-right rounded \`52px–80px\`, top-right + bottom-left \`0px\`) **ONLY** for rows of **exactly 3 Image cards** highlighting high-value content, and **maximum ONCE per page**.
 - **Spacing Rule:** Outer card padding in \`4px\` increments (\`16px\`, \`24px\`, \`32px\`), internal gaps in \`4px\` increments (\`8px\`, \`12px\`, \`16px\`), grid gutter \`20px\`.
 
 #### Card Archetypes & Code Templates
@@ -578,8 +594,8 @@ All initiatives and digital products operate under the **CarbonEthics master bra
   </ul>
 </article>
 
-<!-- 3. Leaf-Shaped Overlay Card (use ONLY in 3-card row, max 1x per page) -->
-<article class="relative h-[315px] rounded-[0px_52px_0px_52px] overflow-hidden bg-[#E9F6FE]">
+<!-- 3. Leaf-Shaped Overlay Card (use ONLY in 3-card row, max 1x per page; Card 1 & 3 use tr+bl, Card 2 uses tl+br) -->
+<article class="relative h-[315px] rounded-tr-[52px] rounded-bl-[52px] rounded-tl-none rounded-br-none overflow-hidden bg-[#E9F6FE]">
   <img src="..." alt="..." class="w-full h-full object-cover" />
   <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 flex flex-col justify-between text-white">
     <div>
@@ -601,7 +617,11 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 #### PowerPoint / Canva / Slides Card Recreation Guide
 - **Image Container Card:** Place photo rectangle on top (rounded top corners \`12px\`); overlap a White \`#FDFDFD\` rounded rectangle (\`12px\` radius, \`1pt\` \`#E0E0E0\` border) slightly upward over the bottom \`16px\` of the photo. Keep internal padding \`16–20px\`.
 - **Outline Card:** White rectangle (\`#FDFDFD\`), \`1pt\` border \`#E0E0E0\`, \`12–14px\` corner radius, no heavy drop shadow. Optional \`24px\` Navy outline circle badge (\`01\`) at top-left, \`1pt #E0E0E0\` horizontal rule, and \`#E5FCFA\` circle bullets with \`#5EB7A9\` checkmarks.
-- **Leaf Card (3-up Hero only):** Use a rounded-2-opposite-corners shape (top-right and bottom-left heavily rounded, top-left and bottom-right \`0px\` sharp) with dark bottom gradient overlay for white text legibility.
+- **Leaf Card (3-up Hero only):** Use a 2-opposite-corners rounded shape (\`52–64px\` / \`39–48pt\`) alternating across the 3 cards (Card 1 & 3: top-right + bottom-left rounded; Card 2: top-left + bottom-right rounded) with a dark bottom gradient overlay for crisp \`#FDFDFD\` white text legibility.
+
+#### Editorial Section & Numbered Index Pattern (Matching This Project)
+- **Section Top Divider:** Every major section starts with a \`2px\` solid Navy (\`#0A3E6D\`) top border + \`20px\` top padding, followed by a clean title in \`#0A3E6D\` (no decorative icons, no ALL CAPS).
+- **Numbered Index / Pillar Pattern:** Large muted tabular watermark numerals (\`01\`–\`08\`) at \`7%\` Navy (\`#0A3E6D\`) on light cards or \`11%\` White on Navy cards, paired with crisp \`1px\` \`#D6DCE2\` dividers and Navy hover inversion (\`bg-[#0A3E6D]\` + white text). In PowerPoint/Slides, place \`01\`–\`04\` at \`48–72pt\` Bold in \`#E8EEF4\` behind clean left-aligned text without shadows.
 
 ---
 

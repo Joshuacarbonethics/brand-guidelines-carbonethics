@@ -342,14 +342,9 @@ export default function BrandGuidelinesSidebar() {
                   setMobileMenuOpen(false);
                   setExportModalOpen(true);
                 }}
-                className="w-full flex flex-col items-start gap-0.5 px-3.5 py-2.5 rounded-[12px] bg-white/10 hover:bg-[#587185] border border-white/15 text-left transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] font-medium text-white/90 hover:text-white hover:bg-[#587185] transition-colors cursor-pointer"
               >
-                <span className="text-[13.5px] font-semibold text-white">
-                  Export Brand Guidelines
-                </span>
-                <span className="text-[11.5px] font-mono text-white/75">
-                  .md · .txt · Copy
-                </span>
+                <span>Skills</span>
               </button>
             </div>
           </motion.div>
@@ -389,14 +384,9 @@ export default function BrandGuidelinesSidebar() {
           <button
             type="button"
             onClick={() => setExportModalOpen(true)}
-            className="w-full flex flex-col items-start gap-0.5 px-3.5 py-2.5 rounded-[12px] bg-white/10 hover:bg-[#587185] border border-white/15 text-left transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] font-medium text-white/90 hover:text-white hover:bg-[#587185] transition-colors cursor-pointer"
           >
-            <span className="text-[13.5px] font-semibold text-white">
-              Export Brand Guidelines
-            </span>
-            <span className="text-[11.5px] font-mono text-white/75">
-              .md · .txt · Copy
-            </span>
+            <span>Skills</span>
           </button>
         </div>
       </aside>
