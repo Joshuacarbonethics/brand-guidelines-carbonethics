@@ -1,8 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
+import { Download } from "lucide-react";
+import { CopyIconButton } from "./CopyIconButton";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -21,34 +23,12 @@ const STORY_PARAGRAPHS = [
   "Since then, CarbonEthics has grown into a leading ecosystem restoration company, partnering with businesses, institutions, and communities to develop high-quality nature-based climate projects across Indonesia. Through science-based restoration and long-term stewardship, we restore ecosystems, empower local communities, and support biodiversity, creating lasting value for people, nature, and the climate.",
 ] as const;
 
-interface OriginMilestone {
-  period: string;
-  title: string;
-  detail: string;
-}
-
-const ORIGIN_MILESTONES: OriginMilestone[] = [
-  {
-    period: "2018",
-    title: "One Young World Summit",
-    detail: "First met in the Netherlands over a shared commitment to climate change.",
-  },
-  {
-    period: "May 2019",
-    title: "CarbonEthics founded",
-    detail: "Established by Bimo Soewadji, Jessica Novia, and Innandya Kusumawardhani.",
-  },
-  {
-    period: "Across Indonesia",
-    title: "Long-term stewardship",
-    detail: "Science-based restoration partnering with businesses, institutions, and communities.",
-  },
-];
-
 interface FounderProfile {
   name: string;
   role: string;
   image: string;
+  downloadHref: string;
+  downloadFilename: string;
 }
 
 const FOUNDERS: FounderProfile[] = [
@@ -56,16 +36,22 @@ const FOUNDERS: FounderProfile[] = [
     name: "Bimo Soewadji",
     role: "Chief Executive Officer",
     image: "/images/guidelines/founder-bimo.webp",
+    downloadHref: "/images/guidelines/downloads/Bimo-Soewadji-CEO-CarbonEthics.jpg",
+    downloadFilename: "Bimo-Soewadji-CEO-CarbonEthics.jpg",
   },
   {
     name: "Jessica Novia",
     role: "Chief Product Officer",
     image: "/images/guidelines/founder-jessica.webp",
+    downloadHref: "/images/guidelines/downloads/Jessica-Novia-CPO-CarbonEthics.jpg",
+    downloadFilename: "Jessica-Novia-CPO-CarbonEthics.jpg",
   },
   {
     name: "Innandya Kusumawardhani",
     role: "Chief Operation Officer",
     image: "/images/guidelines/founder-innandya.webp",
+    downloadHref: "/images/guidelines/downloads/Innandya-Kusumawardhani-COO-CarbonEthics.jpg",
+    downloadFilename: "Innandya-Kusumawardhani-COO-CarbonEthics.jpg",
   },
 ];
 
@@ -114,29 +100,54 @@ const MESSAGE_PILLARS: MessagePillar[] = [
 ];
 
 export default function KeyNarrativesShowcase() {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (key: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    setCopiedKey(key);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopiedKey(null);
+    }, 1800);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="w-full flex flex-col pb-10">
-        {/* Page Header */}
-        <header className="flex flex-col gap-1.5 mb-5 sm:mb-6">
-          <h1 className="text-[28px] sm:text-[34px] lg:text-[38px] font-bold tracking-[-0.025em] leading-[1.1] text-[#2A2728]">
+        {/* Page Header (enlarged title, no sub-headline) */}
+        <header className="mb-6 sm:mb-7">
+          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
             Key Narratives
           </h1>
-          <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#403B3C]">
-            Our anchoring statements, founding story, and the four messaging pillars that guide every piece of CarbonEthics communication.
-          </p>
         </header>
 
         <div className="flex flex-col gap-12 sm:gap-14">
-          {/* 1. Vision, mission, tagline */}
+          {/* 1. Vision, mission, tagline (no redundant section heading) */}
           <section
             id="vision-mission-tagline"
-            className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-5 flex flex-col gap-6"
+            className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6 flex flex-col gap-6"
           >
-            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
-              Vision, mission, tagline
-            </h2>
-
             {/* Widescreen Mangrove Photograph */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -155,41 +166,68 @@ export default function KeyNarrativesShowcase() {
               />
             </motion.div>
 
-            {/* Asymmetric Vision & Mission Architectural Manifesto */}
+            {/* Asymmetric Vision & Mission Architectural Manifesto (both copyable, no all caps) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 border-y border-[#E2E8F0]">
-              <div className="lg:col-span-5 py-6 sm:py-7 lg:pr-8 lg:border-r border-[#E2E8F0] flex flex-col gap-2">
-                <span className="text-[12.5px] font-semibold text-[#587185]">
-                  Our vision
-                </span>
-                <p className="text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] leading-[1.24] text-[#0A3E6D]">
-                  {VISION_STATEMENT}
-                </p>
+              <div className="lg:col-span-5 py-6 sm:py-7 lg:pr-8 lg:border-r border-[#E2E8F0] flex flex-col justify-between gap-4">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[13px] font-semibold text-[#587185]">
+                      Our vision
+                    </span>
+                    <CopyIconButton
+                      copied={copiedKey === "vision"}
+                      onClick={() => handleCopy("vision", VISION_STATEMENT)}
+                      ariaLabel="Copy CarbonEthics vision statement"
+                    />
+                  </div>
+                  <p className="text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] leading-[1.24] text-[#0A3E6D]">
+                    {VISION_STATEMENT}
+                  </p>
+                </div>
               </div>
 
-              <div className="lg:col-span-7 py-6 sm:py-7 lg:pl-8 border-t lg:border-t-0 border-[#E2E8F0] flex flex-col gap-2">
-                <span className="text-[12.5px] font-semibold text-[#587185]">
-                  Our mission
-                </span>
-                <p className="text-[16.5px] sm:text-[18px] font-medium leading-[1.64] text-[#2A2728]">
-                  {MISSION_STATEMENT}
-                </p>
+              <div className="lg:col-span-7 py-6 sm:py-7 lg:pl-8 border-t lg:border-t-0 border-[#E2E8F0] flex flex-col justify-between gap-4">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[13px] font-semibold text-[#587185]">
+                      Our mission
+                    </span>
+                    <CopyIconButton
+                      copied={copiedKey === "mission"}
+                      onClick={() => handleCopy("mission", MISSION_STATEMENT)}
+                      ariaLabel="Copy CarbonEthics mission statement"
+                    />
+                  </div>
+                  <p className="text-[16.5px] sm:text-[18px] font-medium leading-[1.64] text-[#2A2728]">
+                    {MISSION_STATEMENT}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Official Tagline Lockup Band */}
-            <div className="rounded-[12px] bg-[#0A3E6D] text-white px-6 sm:px-8 py-5 sm:py-6 flex flex-col gap-1">
-              <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#E6D29E]">
-                Our tagline
-              </span>
-              <p className="text-[19px] sm:text-[22px] font-bold tracking-[-0.015em] leading-snug text-white">
-                {TAGLINE_STATEMENT}
-              </p>
+            {/* Official Tagline Lockup Band with Icon-Only Copy Button */}
+            <div className="rounded-[12px] bg-[#0A3E6D] text-white px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4">
+              <div className="flex flex-col gap-1 min-w-0">
+                <span className="text-[13px] font-semibold text-[#E6D29E]">
+                  Our tagline
+                </span>
+                <p className="text-[19px] sm:text-[22px] font-bold tracking-[-0.015em] leading-snug text-white">
+                  {TAGLINE_STATEMENT}
+                </p>
+              </div>
+
+              <CopyIconButton
+                copied={copiedKey === "tagline"}
+                onClick={() => handleCopy("tagline", TAGLINE_STATEMENT)}
+                ariaLabel="Copy CarbonEthics tagline"
+                variant="dark"
+              />
             </div>
 
             {/* Guidance Paragraph */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-8 pt-1">
               <div className="lg:col-span-3">
-                <h3 className="text-[14px] font-bold text-[#0A3E6D]">
+                <h3 className="text-[14.5px] font-bold text-[#0A3E6D]">
                   How to apply
                 </h3>
               </div>
@@ -201,107 +239,67 @@ export default function KeyNarrativesShowcase() {
             </div>
           </section>
 
-          {/* 2. Our story */}
+          {/* 2. Founders (photos first with direct download, then story paragraphs; no timeline) */}
           <section
-            id="our-story"
+            id="founders"
             className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-5 flex flex-col gap-7 sm:gap-8"
           >
             <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
-              Our story
+              Founders
             </h2>
 
-            {/* Asymmetric Story Spread: Origin Timeline + Verbatim Narrative */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-              <ol className="lg:col-span-4 flex flex-col">
-                {ORIGIN_MILESTONES.map((milestone, idx) => {
-                  const isFirst = idx === 0;
-                  const isLast = idx === ORIGIN_MILESTONES.length - 1;
-
-                  return (
-                    <li
-                      key={milestone.period}
-                      className="grid grid-cols-[12px_1fr] gap-x-4"
+            {/* Founders Editorial Portrait Triptych (Photos first, downloadable) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {FOUNDERS.map((founder, idx) => (
+                <motion.figure
+                  key={founder.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_OUT }}
+                  className="flex flex-col group"
+                >
+                  <div className="relative aspect-[6/5] w-full rounded-[10px] overflow-hidden bg-[#EAF6FD]">
+                    <Image
+                      src={founder.image}
+                      alt={`${founder.name}, ${founder.role} of CarbonEthics`}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                    <a
+                      href={founder.downloadHref}
+                      download={founder.downloadFilename}
+                      aria-label={`Download ${founder.name} photo`}
+                      title={`Download ${founder.name} photo`}
+                      className="absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-[#0A3E6D] text-[#0A3E6D] hover:text-white shadow-sm border border-[#0A3E6D]/15 flex items-center justify-center transition-colors duration-200"
                     >
-                      <div className="relative flex justify-center" aria-hidden="true">
-                        {!isFirst && (
-                          <span className="absolute -top-px left-1/2 -translate-x-1/2 w-[2px] h-[10px] bg-[#CBD5E1]" />
-                        )}
-                        {!isLast && (
-                          <span className="absolute top-[9px] -bottom-px left-1/2 -translate-x-1/2 w-[2px] bg-[#CBD5E1]" />
-                        )}
-                        <span className="relative z-10 mt-[5px] w-2 h-2 rounded-full bg-[#0A3E6D] shrink-0" />
-                      </div>
-
-                      <div className={`flex flex-col gap-0.5 ${isLast ? "" : "pb-6"}`}>
-                        <span className="text-[12px] leading-[18px] font-bold uppercase tracking-[0.06em] text-[#0A3E6D]">
-                          {milestone.period}
-                        </span>
-                        <span className="text-[14.5px] font-semibold text-[#2A2728] leading-snug">
-                          {milestone.title}
-                        </span>
-                        <span className="text-[13.5px] leading-[1.58] text-[#587185]">
-                          {milestone.detail}
-                        </span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-
-              <div className="lg:col-span-8 flex flex-col gap-4 sm:gap-5">
-                {STORY_PARAGRAPHS.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[#2A2728]"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+                      <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <figcaption className="pt-3 flex flex-col gap-0.5">
+                    <span className="text-[15.5px] font-bold text-[#2A2728] tracking-[-0.01em] leading-snug">
+                      {founder.name}
+                    </span>
+                    <span className="text-[13.5px] font-medium text-[#587185]">
+                      {founder.role}
+                    </span>
+                  </figcaption>
+                </motion.figure>
+              ))}
             </div>
 
-            {/* Founders Editorial Portrait Triptych */}
-            <div className="flex flex-col gap-4 pt-2">
-              <div className="flex items-baseline justify-between border-b border-[#E2E8F0] pb-2.5">
-                <h3 className="text-[15px] font-bold text-[#0A3E6D]">
-                  Founders
-                </h3>
-                <span className="text-[13px] font-medium text-[#587185]">
-                  CarbonEthics, est. May 2019
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {FOUNDERS.map((founder, idx) => (
-                  <motion.figure
-                    key={founder.name}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_OUT }}
-                    className="flex flex-col group"
-                  >
-                    <div className="relative aspect-[6/5] w-full rounded-[10px] overflow-hidden bg-[#EAF6FD]">
-                      <Image
-                        src={founder.image}
-                        alt={`${founder.name}, ${founder.role} of CarbonEthics`}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                      />
-                    </div>
-                    <figcaption className="pt-3 flex flex-col gap-0.5">
-                      <span className="text-[15.5px] font-bold text-[#2A2728] tracking-[-0.01em] leading-snug">
-                        {founder.name}
-                      </span>
-                      <span className="text-[13.5px] font-medium text-[#587185]">
-                        {founder.role}
-                      </span>
-                    </figcaption>
-                  </motion.figure>
-                ))}
-              </div>
+            {/* Verbatim Story Paragraphs (preserved below photos) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 pt-1">
+              {STORY_PARAGRAPHS.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[#2A2728]"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </section>
 
@@ -314,7 +312,7 @@ export default function KeyNarrativesShowcase() {
               Message pillar
             </h2>
 
-            {/* Master Narrative + Editorial Governance Strip */}
+            {/* Master Narrative + Frost Blue #BCDEED Editorial Governance Strip */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -323,7 +321,7 @@ export default function KeyNarrativesShowcase() {
               className="rounded-[12px] border border-[#D6DCE2] overflow-hidden"
             >
               <div className="bg-white p-6 sm:p-8 flex flex-col gap-3">
-                <h3 className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#0A3E6D]">
+                <h3 className="text-[13.5px] font-bold text-[#0A3E6D]">
                   Master narrative
                 </h3>
                 <p className="text-[15.5px] sm:text-[16px] leading-[1.78] text-[#2A2728]">
@@ -331,8 +329,8 @@ export default function KeyNarrativesShowcase() {
                 </p>
               </div>
 
-              <div className="bg-[#EAF6FD]/75 border-t border-[#D6DCE2] px-6 sm:px-8 py-4 sm:py-5">
-                <p className="text-[14px] sm:text-[14.5px] leading-[1.68] font-medium text-[#0A3E6D]">
+              <div className="bg-[#BCDEED] border-t border-[#9DC1D5] px-6 sm:px-8 py-4 sm:py-5">
+                <p className="text-[14.5px] sm:text-[15px] leading-[1.68] font-medium text-[#0A3E6D]">
                   {PILLAR_RULE}
                 </p>
               </div>
@@ -356,7 +354,7 @@ export default function KeyNarrativesShowcase() {
                     {pillar.number}
                   </span>
 
-                  <span className="relative z-10 text-[12px] font-bold uppercase tracking-[0.08em] text-[#587185] group-hover:text-white/80 transition-colors duration-200">
+                  <span className="relative z-10 text-[13px] font-semibold text-[#587185] group-hover:text-white/80 transition-colors duration-200">
                     {pillar.label}
                   </span>
 

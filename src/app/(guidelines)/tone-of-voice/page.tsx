@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import ToneOfVoiceShowcase from "@/features/brand-guidelines/components/ToneOfVoiceShowcase";
 
 export const metadata: Metadata = {
-  title: "Tone of Voice | CarbonEthics Brand Hub",
+  title: "Brand Voice | CarbonEthics Brand Guidelines",
   description:
-    "CarbonEthics Tone of Voice: Brand Personality, Tone per audience, and Tone at a glance.",
+    "CarbonEthics Brand Voice: Expert and reachable, Concise and empathetic, and Mindful and positive.",
 };
 
 export default function ToneOfVoicePage() {

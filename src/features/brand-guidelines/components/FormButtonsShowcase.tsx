@@ -207,16 +207,11 @@ export default function FormButtonsShowcase() {
   const [playgroundDropdown, setPlaygroundDropdown] = useState("nature");
 
   return (
-    <section id="forms-buttons" className="scroll-mt-24 flex flex-col gap-6 sm:gap-8">
+    <section id="forms-buttons" className="flex flex-col gap-6 sm:gap-8">
       {/* Section Header */}
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-black">
-          Button Components
-        </h1>
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-3xl">
-          Standardized action triggers engineered with 52px heights, 20px button radiuses, signature sliding hover animations, and explicit interaction states.
-        </p>
-      </div>
+      <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+        Buttons
+      </h2>
 
       {/* ================= BUTTONS SHOWCASE ================= */}
       <div className="bg-white rounded-[12px] border border-gray-300 p-4 sm:p-6 flex flex-col gap-5 sm:gap-6">

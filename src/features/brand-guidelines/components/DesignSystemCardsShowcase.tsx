@@ -101,15 +101,10 @@ export default function DesignSystemCardsShowcase() {
 
   return (
     <div className="w-full flex flex-col gap-10 sm:gap-12">
-      {/* Page Title & Intro */}
-      <div className="flex flex-col gap-1.5 sm:gap-2">
-        <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-[#2A2728]">
-          Cards
-        </h1>
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#403B3C] max-w-3xl">
-          Cards organize concise content and actions around a single topic. Use them individually to highlight key details or in grids to display collections of related content.
-        </p>
-      </div>
+      {/* Section Title */}
+      <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+        Cards
+      </h2>
 
       {/* ================= 1. VARIANTS (Overview Section with Gray Background Container) ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">

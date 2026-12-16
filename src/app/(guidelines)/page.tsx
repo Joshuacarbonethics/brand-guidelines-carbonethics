@@ -1,118 +1,77 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import {
-  BookOpen,
-  Camera,
-  Download,
-  FileText,
-  FolderOpen,
-  Image as ImageIcon,
-  Layers,
-  Mail,
-  PlayCircle,
-  Sparkles,
-} from "lucide-react";
-import BrandGuidelinesHeader from "@/features/brand-guidelines/components/BrandGuidelinesHeader";
 
 export const metadata: Metadata = {
-  title: "Home | CarbonEthics Brand Hub",
+  title: "CarbonEthics Brand Guidelines",
   description:
-    "Quick access to CarbonEthics ready-to-use brand materials, logos, curated photos, key visuals, and creative resources.",
+    "CarbonEthics Brand Guidelines and ready-to-use materials, logos, curated photos, key visuals, and creative resources.",
 };
-
-interface FeaturedMaterialLink {
-  label: string;
-  subtitle: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
 
 interface MaterialLink {
   label: string;
-  type: "Folder" | "Video" | "PDF";
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
 }
 
-const PRIMARY_BRAND_KIT_LINKS: FeaturedMaterialLink[] = [
-  {
-    label: "Download Logo",
-    subtitle: "Primary, vertical & symbol assets",
-    href: "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
-    icon: Download,
-  },
-  {
-    label: "Brand Guidelines",
-    subtitle: "Official identity & usage handbook",
-    href: "https://drive.google.com/file/d/1KoctqJaE8C84GWkzkAy-Ag3cxsDBU44p/view?usp=drive_link",
-    icon: BookOpen,
-  },
-  {
-    label: "Curated Photos",
-    subtitle: "Approved field & impact photography",
-    href: "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S?usp=sharing",
-    icon: Camera,
-  },
-];
+const DOWNLOAD_LOGO_LINK: MaterialLink = {
+  label: "Download Logo",
+  href: "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
+};
 
 const READY_TO_USE_MATERIALS: MaterialLink[] = [
   {
     label: "BCP Background Visual",
-    type: "Folder",
     href: "https://drive.google.com/drive/folders/15WYykrNVMe1o_U0hYTSazH02vaIKEfZt?usp=drive_link",
-    icon: ImageIcon,
   },
   {
-    label: "Key Visual",
-    type: "Folder",
+    label: "Key Visuals",
     href: "https://drive.google.com/drive/folders/11Ovihjmnh0qtpW367NvKGc9wiOHp715l?usp=drive_link",
-    icon: Sparkles,
+  },
+  {
+    label: "Curated Photos",
+    href: "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S?usp=sharing",
   },
   {
     label: "Introduction Video",
-    type: "Video",
     href: "https://drive.google.com/file/d/186nyVQCJSmRxEpQjt8Yw1qddE43zMop3/view?usp=sharing",
-    icon: PlayCircle,
   },
   {
     label: "One-pager Brochure",
-    type: "PDF",
     href: "https://drive.google.com/file/d/1mqHfPgSzgPVMzDDkDXhQ7koGBPPQO-W6/view?usp=sharing",
-    icon: FileText,
   },
   {
     label: "Impact Report",
-    type: "PDF",
     href: "https://drive.google.com/file/d/1jH5pIWpQpqMm7e9nyCB2dUDxv4yJEUbJ/view?usp=drive_link",
-    icon: Layers,
   },
   {
     label: "Pulang Pisau PRESERVE Brand Kit",
-    type: "Folder",
     href: "https://drive.google.com/drive/folders/1IGDUGIgSrwkXPit7WXiCc8NZ2Gfb0o5W?usp=drive_link",
-    icon: FolderOpen,
   },
 ];
 
-const HOME_BUTTON_BASE_CLASSES =
-  "group relative bg-white border border-[#0A3E6D] text-[#0A3E6D] rounded-[16px] [background-image:linear-gradient(to_left,#FFFFFF_50%,#0A3E6D_50%)] bg-[length:250%_100%] bg-[position:92%_0] bg-no-repeat transition-[background-position,transform] duration-300 ease-in-out hover:bg-[position:8%_0] active:scale-[0.98] min-w-0";
-
-function CircleRightArrow() {
+function CircleRightArrow({ inverted = false }: { inverted?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="w-7 h-7 flex items-center justify-center rounded-full shrink-0 bg-[#0A3E6D] group-hover:bg-white transition-colors duration-300"
+      className={`w-8 h-8 flex items-center justify-center rounded-full shrink-0 transition-colors duration-300 ${
+        inverted
+          ? "bg-white group-hover:bg-[#0A3E6D]"
+          : "bg-[#0A3E6D] group-hover:bg-white"
+      }`}
     >
       <svg
-        width="18"
-        height="18"
+        width="16"
+        height="16"
         viewBox="0 0 24 24"
         fill="none"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="stroke-white group-hover:stroke-[#0A3E6D] transition-colors duration-300"
+        className={`transition-colors duration-300 ${
+          inverted
+            ? "stroke-[#0A3E6D] group-hover:stroke-white"
+            : "stroke-white group-hover:stroke-[#0A3E6D]"
+        }`}
       >
         <path d="M5 12h14M12 5l7 7-7 7" />
       </svg>
@@ -122,87 +81,116 @@ function CircleRightArrow() {
 
 export default function BrandGuidelinesHomePage() {
   return (
-    <div className="w-full flex flex-col justify-between min-h-[calc(100dvh-5rem)] lg:min-h-[calc(100dvh-5rem)]">
-      <div className="w-full flex flex-col">
-        <BrandGuidelinesHeader />
+    <div className="w-full flex flex-col pb-8">
+      {/* Main Title (no sub-headline, no icon) */}
+      <header className="mb-6 sm:mb-7">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          CarbonEthics Brand Guidelines
+        </h1>
+      </header>
 
-        {/* Compact Bento-style Brand Hub */}
-        <div className="w-full flex flex-col gap-5 sm:gap-6">
-          {/* 1. Core Brand Kit (3-column featured buttons) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
-            {PRIMARY_BRAND_KIT_LINKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${HOME_BUTTON_BASE_CLASSES} p-4 sm:p-5 flex items-center justify-between gap-3`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Icon className="w-5 h-5 shrink-0 text-[#0A3E6D] group-hover:text-white transition-colors duration-300 stroke-[2]" />
-                    <div className="flex flex-col gap-0.5 min-w-0">
-                      <span className="text-[15px] sm:text-[16px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
-                        {item.label}
-                      </span>
-                      <span className="text-[12px] sm:text-[12.5px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 leading-snug line-clamp-1 transition-colors duration-300">
-                        {item.subtitle}
-                      </span>
-                    </div>
-                  </div>
-
-                  <CircleRightArrow />
-                </a>
-              );
-            })}
-          </div>
-
-          {/* 2. Ready to use materials (Responsive 1/2/3-column grid) */}
-          <div className="flex flex-col gap-2.5 sm:gap-3">
-            <div className="flex items-center justify-between px-0.5">
-              <h2 className="text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#403B3C]">
-                Ready to use materials
-              </h2>
-              <span className="text-[11.5px] sm:text-[12px] text-[#727272] font-light">
-                {READY_TO_USE_MATERIALS.length} resources
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-              {READY_TO_USE_MATERIALS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${HOME_BUTTON_BASE_CLASSES} px-4 py-3.5 flex items-center justify-between gap-3`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <Icon className="w-[18px] h-[18px] shrink-0 text-[#0A3E6D] group-hover:text-white transition-colors duration-300 stroke-[2]" />
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#0A3E6D] group-hover:text-white truncate transition-colors duration-300">
-                          {item.label}
-                        </span>
-                        <span className="text-[11px] font-normal text-[#0A3E6D]/75 group-hover:text-white/80 transition-colors duration-300">
-                          {item.type}
-                        </span>
-                      </div>
-                    </div>
-
-                    <CircleRightArrow />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+      {/* Widescreen Hero Image (below main title, matching /key-narratives framing) */}
+      <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-[12px] overflow-hidden bg-[#EAF6FD] mb-7 sm:mb-9 group">
+        <Image
+          src="/images/guidelines/overview-hero.webp"
+          alt="Aerial view of coastal blue carbon mangrove ecosystem"
+          fill
+          unoptimized
+          sizes="(max-width: 1024px) 100vw, 1080px"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          priority
+        />
       </div>
 
-      <div className="w-full mt-8 lg:mt-6 pt-4 sm:pt-5 pb-2 border-t border-[#E0E0E0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
-        <div className="flex flex-col gap-2.5">
+      {/* Preface Copy: Paragraph 1 larger, Paragraphs 2 & 3 smaller */}
+      <section className="flex flex-col gap-5 sm:gap-6 pb-10 sm:pb-12">
+        <p className="text-[19px] sm:text-[21px] lg:text-[23px] leading-[1.58] font-medium tracking-[-0.012em] text-[#0A3E6D]">
+          Our brand is more than how we look. It&apos;s how we communicate and express our purpose or values. Rooted in our commitment to nature, the environment, and the communities we work alongside, the CarbonEthics identity helps us tell a consistent story about our impact and our role in shaping a better future for people and planet.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 pt-1">
+          <p className="text-[15px] sm:text-[15.5px] leading-[1.74] text-[#403B3C]">
+            These guidelines are the shared foundation for everything we deliver under the CarbonEthics name: how we look, feel, and sound across different touchpoints. More than a collection of rules, they are a practical reference for anyone creating, communicating, or representing CarbonEthics.
+          </p>
+
+          <p className="text-[15px] sm:text-[15.5px] leading-[1.74] text-[#403B3C]">
+            Consistency gives our brand recognition; integrity gives it meaning. But remember, this is not a limitation. Use these guidelines to make informed creative decisions, explore possibilities, and bring CarbonEthics to life with confidence!
+          </p>
+        </div>
+      </section>
+
+      {/* Ready-to-use materials: Asymmetric Editorial Split (Zero orphans, signature arrows) */}
+      <section className="border-t-2 border-[#0A3E6D] pt-6 flex flex-col gap-5 sm:gap-6">
+        <h2 className="text-[20px] sm:text-[24px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+          Ready-to-use materials
+        </h2>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          {/* Featured Primary Anchor: Download Logo (GPU-composited left-to-right slide) */}
+          <a
+            href={DOWNLOAD_LOGO_LINK.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group lg:col-span-4 relative overflow-hidden flex flex-col justify-between gap-8 min-h-[190px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-white -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            />
+
+            <div className="relative z-10 flex items-start justify-between gap-4">
+              <span className="text-[24px] sm:text-[28px] font-bold tracking-[-0.022em] leading-[1.12]">
+                {DOWNLOAD_LOGO_LINK.label}
+              </span>
+              <CircleRightArrow inverted />
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none relative z-10 self-end -mb-3 sm:-mb-4 text-[132px] sm:text-[152px] font-bold leading-none tracking-[-0.05em] tabular-nums text-white/[0.11] group-hover:text-[#0A3E6D]/[0.09] transition-colors duration-300"
+            >
+              01
+            </span>
+          </a>
+
+          {/* Secondary Resource Index: 7 crisp interactive rows (GPU-composited left-to-right slide) */}
+          <div className="lg:col-span-8 rounded-[14px] border border-[#0A3E6D] overflow-hidden divide-y divide-[#DCE6EE] bg-white flex flex-col">
+            {READY_TO_USE_MATERIALS.map((item, idx) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden flex-1 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 bg-white text-[#0A3E6D] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white min-w-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[#0A3E6D] -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                />
+
+                <span className="relative z-10 text-[14.5px] sm:text-[15.5px] font-semibold truncate pr-16 sm:pr-24">
+                  {item.label}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none select-none z-0 absolute right-[72px] sm:right-[84px] top-1/2 -translate-y-1/2 w-[56px] sm:w-[68px] text-left text-[40px] sm:text-[48px] font-bold leading-none tracking-[-0.04em] tabular-nums text-[#0A3E6D]/[0.07] group-hover:text-white/[0.13] transition-colors duration-300"
+                >
+                  {String(idx + 2).padStart(2, "0")}
+                </span>
+
+                <div className="relative z-10 shrink-0">
+                  <CircleRightArrow />
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Minimal Footer */}
+      <footer className="w-full mt-12 pt-5 pb-2 border-t border-[#E0E0E0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <Image
               src="/logo/LogoWNameBlue.png"
@@ -213,7 +201,7 @@ export default function BrandGuidelinesHomePage() {
               style={{ width: "auto" }}
             />
             <span className="text-[#0A3E6D] text-[13.5px] leading-5 font-light tracking-[0.01em]">
-              | Brand Hub
+              | Brand Guidelines
             </span>
           </div>
           <p className="text-[12px] leading-4 font-light tracking-[0.03em] text-[#403B3C]">
@@ -221,49 +209,47 @@ export default function BrandGuidelinesHomePage() {
           </p>
         </div>
 
-        <div className="flex flex-col items-start sm:items-end gap-2.5">
+        <div className="flex flex-col items-start sm:items-end gap-2">
           <a
             href="https://www.carbonethics.co"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline-fill-link text-[16px] sm:text-[17px] leading-7 font-semibold text-[#0A3E6D]"
+            className="underline-fill-link text-[15.5px] sm:text-[16.5px] leading-7 font-semibold text-[#0A3E6D]"
           >
             www.carbonethics.co
           </a>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-4 text-[13px] font-medium text-[#0A3E6D]">
             <a
               href="https://www.linkedin.com/company/carbonethics"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="CarbonEthics LinkedIn"
-              className="w-9 h-9 rounded-full border border-[#0A3E6D] flex items-center justify-center text-[#0A3E6D] hover:bg-[#0A3E6D] hover:text-white transition-all duration-200"
+              className="hover:underline"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 448 512" aria-hidden="true">
-                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
-              </svg>
+              LinkedIn
             </a>
+            <span className="text-[#D6DCE2]" aria-hidden="true">
+              /
+            </span>
             <a
               href="https://www.instagram.com/carbonethics"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="CarbonEthics Instagram"
-              className="w-9 h-9 rounded-full border border-[#0A3E6D] flex items-center justify-center text-[#0A3E6D] hover:bg-[#0A3E6D] hover:text-white transition-all duration-200"
+              className="hover:underline"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 448 512" aria-hidden="true">
-                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
-              </svg>
+              Instagram
             </a>
+            <span className="text-[#D6DCE2]" aria-hidden="true">
+              /
+            </span>
             <a
               href="mailto:hello@carbonethics.co"
-              aria-label="Email CarbonEthics (hello@carbonethics.co)"
-              title="hello@carbonethics.co"
-              className="w-9 h-9 rounded-full border border-[#0A3E6D] flex items-center justify-center text-[#0A3E6D] hover:bg-[#0A3E6D] hover:text-white transition-all duration-200"
+              className="hover:underline"
             >
-              <Mail className="w-4 h-4 stroke-[2]" aria-hidden="true" />
+              hello@carbonethics.co
             </a>
           </div>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }

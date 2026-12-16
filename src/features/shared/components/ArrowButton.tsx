@@ -52,10 +52,17 @@ export function ArrowButton({
   const isSolid = variant === "navy" || variant === "frost" || variant === "outline";
 
   const buttonVariant: Record<string, string> = {
-    navy: "text-white [background-image:linear-gradient(to_left,var(--color-navy-900)_50%,transparent_50%)] bg-[length:250%_100%] bg-[position:92%_0] bg-no-repeat",
-    frost: "text-white [background-image:linear-gradient(to_left,var(--color-navy-900)_50%,transparent_50%)] bg-[length:250%_100%] bg-[position:92%_0] bg-no-repeat",
-    outline: "text-white [background-image:linear-gradient(to_left,transparent_50%,white_50%)] bg-[length:250%_100%] bg-[position:92%_0] bg-no-repeat",
-    secondary: "text-navy-900 [background-image:linear-gradient(to_left,white_50%,var(--color-navy-900)_50%)] bg-[length:250%_100%] bg-[position:92%_0] bg-no-repeat",
+    navy: "bg-navy-900 text-white",
+    frost: "bg-navy-900 text-white",
+    outline: "bg-transparent text-white",
+    secondary: "bg-white text-navy-900",
+  };
+
+  const slideFillVariant: Record<string, string> = {
+    navy: "bg-white",
+    frost: "bg-white",
+    outline: "bg-white",
+    secondary: "bg-navy-900",
   };
 
   const hoverTextVariant: Record<string, string> = {
@@ -73,7 +80,7 @@ export function ArrowButton({
   };
 
   const buttonClasses = cn(
-    "group relative inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] w-full sm:w-max border text-[15px] md:text-[16px] font-semibold transition-[background-position] duration-300 ease-in-out hover:bg-[position:8%_0]",
+    "group relative overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] w-full sm:w-max border text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
     !showArrow && "justify-center px-6",
     animate && "active:scale-[0.98]",
     buttonVariant[variant],
@@ -90,18 +97,27 @@ export function ArrowButton({
     : (noHoverIcon ? "stroke-white" : "stroke-white group-hover:stroke-navy-900");
 
   const content = (
-      <span className={cn("flex items-center w-full transition-colors duration-300", gap || "gap-2", (centerContent || !showArrow) ? "justify-center" : "justify-between")}>
+    <>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+          slideFillVariant[variant],
+        )}
+      />
+      <span className={cn("relative z-10 flex items-center w-full transition-colors duration-300", gap || "gap-2", (centerContent || !showArrow) ? "justify-center" : "justify-between")}>
         <span className={cn("transition-colors duration-300", (centerContent || !showArrow) ? "text-center" : "w-full text-center sm:text-left", !noHoverTextColor && hoverTextVariant[variant])}>
-        {children}
+          {children}
+        </span>
+        {showArrow && (
+          <div className={cn("w-7 h-7 flex items-center justify-center rounded-full shrink-0 transition-colors duration-300", circleClasses)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn("transition-colors duration-300", arrowClasses)}>
+              <path d={arrowPaths[arrowDirection]} />
+            </svg>
+          </div>
+        )}
       </span>
-      {showArrow && (
-        <div className={cn("w-7 h-7 flex items-center justify-center rounded-full shrink-0 transition-colors duration-300", circleClasses)}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={cn("transition-colors duration-300", arrowClasses)}>
-            <path d={arrowPaths[arrowDirection]} />
-          </svg>
-        </div>
-      )}
-    </span>
+    </>
   );
 
   if (href) {

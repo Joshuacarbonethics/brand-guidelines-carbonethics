@@ -1,24 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import {
-  Home,
-  Compass,
-  MessageSquareQuote,
-  BookOpenText,
-  Image as ImageIcon,
-  Palette,
-  Type,
-  Camera,
-  Shapes,
-  Layers,
-  LayoutGrid,
-  ChevronDown,
-  Menu,
-  X,
-} from "lucide-react";
+import BrandContextExportModal from "./BrandContextExportModal";
 
 interface SubNavItem {
   id: string;
@@ -30,55 +16,40 @@ interface NavItem {
   id: string;
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
   subItems?: SubNavItem[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "introduction", label: "Introduction", href: "/", icon: Home },
+  { id: "introduction", label: "Introduction", href: "/" },
   {
     id: "brand-foundation",
     label: "Brand Foundation",
     href: "/brand-foundation",
-    icon: Compass,
     subItems: [
       { id: "about-carbonethics", label: "About CarbonEthics", href: "/brand-foundation#about-carbonethics" },
       { id: "boiler-plate", label: "Boiler Plate", href: "/brand-foundation#boiler-plate" },
       { id: "glossary", label: "Glossary", href: "/brand-foundation#glossary" },
     ],
   },
-  {
-    id: "tone-of-voice",
-    label: "Tone of Voice",
-    href: "/tone-of-voice",
-    icon: MessageSquareQuote,
-    subItems: [
-      { id: "brand-personality", label: "Brand Personality", href: "/tone-of-voice#brand-personality" },
-      { id: "tone-per-audience", label: "Tone per audience", href: "/tone-of-voice#tone-per-audience" },
-      { id: "tone-at-a-glance", label: "Tone at a glance", href: "/tone-of-voice#tone-at-a-glance" },
-    ],
-  },
+  { id: "brand-voice", label: "Brand Voice", href: "/tone-of-voice" },
   {
     id: "key-narratives",
     label: "Key Narratives",
     href: "/key-narratives",
-    icon: BookOpenText,
     subItems: [
       { id: "vision-mission-tagline", label: "Vision, mission, tagline", href: "/key-narratives#vision-mission-tagline" },
-      { id: "our-story", label: "Our story", href: "/key-narratives#our-story" },
+      { id: "founders", label: "Founders", href: "/key-narratives#founders" },
       { id: "message-pillar", label: "Message pillar", href: "/key-narratives#message-pillar" },
     ],
   },
-  { id: "logo", label: "Logo", href: "/logo", icon: ImageIcon },
-  { id: "color", label: "Color", href: "/colors", icon: Palette },
-  { id: "typography", label: "Typography", href: "/typography", icon: Type },
-  { id: "photography", label: "Photography", href: "/photography", icon: Camera },
-  { id: "graphic-elements", label: "Graphic Guide Elements", href: "/graphic-elements", icon: Shapes },
+  { id: "logo", label: "Logo", href: "/logo" },
+  { id: "color", label: "Color", href: "/colors" },
+  { id: "typography", label: "Typography", href: "/typography" },
+  { id: "imageries", label: "Imageries", href: "/imageries" },
   {
     id: "brand-architecture",
     label: "Brand Architecture",
     href: "/brand-architecture",
-    icon: Layers,
     subItems: [
       { id: "organization-ecosystem-explanation", label: "Ecosystem Explanation", href: "/brand-architecture#organization-ecosystem-explanation" },
       { id: "vertical-horizontal-logo", label: "Vertical & Horizontal Logo", href: "/brand-architecture#vertical-horizontal-logo" },
@@ -93,13 +64,12 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: "ui-elements",
     label: "UI Elements",
-    href: "/buttons",
-    icon: LayoutGrid,
+    href: "/ui-elements",
     subItems: [
-      { id: "buttons", label: "Buttons", href: "/buttons" },
-      { id: "cards", label: "Cards", href: "/cards" },
-      { id: "modals", label: "Modals", href: "/modals" },
-      { id: "spacing-radius", label: "Spacing & Radius", href: "/spacing-radius" },
+      { id: "buttons", label: "Buttons", href: "/ui-elements#buttons" },
+      { id: "cards", label: "Cards", href: "/ui-elements#cards" },
+      { id: "modals", label: "Modals", href: "/ui-elements#modals" },
+      { id: "spacing-radius", label: "Spacing & Radius", href: "/ui-elements#spacing-radius" },
     ],
   },
 ];
@@ -114,19 +84,26 @@ const ALL_SIDEBAR_ROUTES = Array.from(
 );
 
 function getActiveSection(targetPath: string): { main: string; sub: string | null } {
-  if (targetPath.includes("/buttons")) return { main: "ui-elements", sub: "buttons" };
-  if (targetPath.includes("/cards")) return { main: "ui-elements", sub: "cards" };
-  if (targetPath.includes("/modals")) return { main: "ui-elements", sub: "modals" };
-  if (targetPath.includes("/spacing-radius")) return { main: "ui-elements", sub: "spacing-radius" };
-  if (targetPath.includes("/brand-foundation")) return { main: "brand-foundation", sub: null };
-  if (targetPath.includes("/tone-of-voice")) return { main: "tone-of-voice", sub: null };
-  if (targetPath.includes("/key-narratives")) return { main: "key-narratives", sub: null };
-  if (targetPath.includes("/photography")) return { main: "photography", sub: null };
-  if (targetPath.includes("/graphic-elements")) return { main: "graphic-elements", sub: null };
-  if (targetPath.includes("/brand-architecture")) return { main: "brand-architecture", sub: null };
-  if (targetPath.includes("/typography")) return { main: "typography", sub: null };
-  if (targetPath.includes("/colors")) return { main: "color", sub: null };
-  if (targetPath.includes("/logo")) return { main: "logo", sub: null };
+  const [basePath, hash] = targetPath.split("#");
+  if (
+    basePath.includes("/ui-elements") ||
+    basePath.includes("/buttons") ||
+    basePath.includes("/cards") ||
+    basePath.includes("/modals") ||
+    basePath.includes("/spacing-radius")
+  ) {
+    return { main: "ui-elements", sub: hash || null };
+  }
+  if (basePath.includes("/brand-foundation")) return { main: "brand-foundation", sub: hash || null };
+  if (basePath.includes("/tone-of-voice")) return { main: "brand-voice", sub: null };
+  if (basePath.includes("/key-narratives")) return { main: "key-narratives", sub: hash || null };
+  if (basePath.includes("/imageries") || basePath.includes("/photography")) {
+    return { main: "imageries", sub: null };
+  }
+  if (basePath.includes("/brand-architecture")) return { main: "brand-architecture", sub: hash || null };
+  if (basePath.includes("/typography")) return { main: "typography", sub: null };
+  if (basePath.includes("/colors")) return { main: "color", sub: null };
+  if (basePath.includes("/logo")) return { main: "logo", sub: null };
   return { main: "introduction", sub: null };
 }
 
@@ -147,6 +124,7 @@ export default function BrandGuidelinesSidebar() {
   const { main: activeMain, sub: activeSub } = getActiveSection(effectivePath);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [exportModalOpen, setExportModalOpen] = useState<boolean>(false);
   const [manualToggle, setManualToggle] = useState<{ main: string; open: boolean } | null>(null);
   const sidebarRef = useRef<HTMLElement>(null);
 
@@ -200,6 +178,12 @@ export default function BrandGuidelinesSidebar() {
     sub: SubNavItem
   ) => {
     setMobileMenuOpen(false);
+    setManualToggle({ main: parentId, open: true });
+    setNavState({
+      fromPath: pathname,
+      pendingPath: sub.href,
+    });
+
     if (sub.href.includes("#")) {
       const [basePath, hashId] = sub.href.split("#");
       if (pathname === basePath || activeMain === parentId) {
@@ -208,21 +192,13 @@ export default function BrandGuidelinesSidebar() {
           e.preventDefault();
           el.scrollIntoView({ behavior: "smooth" });
           window.history.replaceState(null, "", sub.href);
-          return;
         }
       }
     }
-
-    setManualToggle({ main: parentId, open: true });
-    setNavState({
-      fromPath: pathname,
-      pendingPath: sub.href,
-    });
   };
 
   const renderNavItems = (variant: "mobile" | "desktop") =>
     NAV_ITEMS.map((item) => {
-      const Icon = item.icon;
       const isActive = activeMain === item.id;
       const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
       const isOpen = hasSubItems && expandedItem === item.id;
@@ -232,12 +208,12 @@ export default function BrandGuidelinesSidebar() {
           ? `w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] transition-colors cursor-pointer ${
               isActive
                 ? "bg-white text-[#0A3E6D] font-semibold shadow-xs"
-                : "text-white/85 hover:text-white hover:bg-white/10 font-medium"
+                : "text-white/90 hover:text-white hover:bg-[#587185] font-medium"
             }`
           : `flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[12px] text-left text-[13.5px] transition-colors cursor-pointer ${
               isActive
                 ? "bg-white text-[#0A3E6D] font-semibold"
-                : "text-white/85 hover:text-white hover:bg-white/10 font-medium"
+                : "text-white/90 hover:text-white hover:bg-[#587185] font-medium"
             }`;
 
       return (
@@ -249,17 +225,7 @@ export default function BrandGuidelinesSidebar() {
             aria-expanded={hasSubItems ? isOpen : undefined}
             className={mainLinkClasses}
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Icon className={variant === "desktop" ? "w-[18px] h-[18px] shrink-0" : "w-4 h-4 shrink-0"} />
-              <span className="truncate">{item.label}</span>
-            </div>
-            {hasSubItems && (
-              <ChevronDown
-                className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              />
-            )}
+            <span className="truncate">{item.label}</span>
           </Link>
 
           {hasSubItems && variant === "desktop" && (
@@ -272,7 +238,7 @@ export default function BrandGuidelinesSidebar() {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="flex flex-col gap-0.5 pl-3 ml-4 mt-1 mb-1 border-l border-white/20">
+                <div className="flex flex-col gap-0.5 pl-3 ml-3 mt-1 mb-1 border-l border-white/20">
                   {item.subItems!.map((sub) => {
                     const isSubActive = activeSub === sub.id;
                     return (
@@ -284,8 +250,8 @@ export default function BrandGuidelinesSidebar() {
                         onClick={(e) => handleSubLinkClick(e, item.id, sub)}
                         className={`w-full text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
                           isSubActive
-                            ? "bg-white/20 text-white font-semibold"
-                            : "text-white/80 hover:text-white hover:bg-white/10"
+                            ? "bg-[#587185] text-white font-semibold"
+                            : "text-white/80 hover:text-white hover:bg-[#587185]"
                         }`}
                       >
                         {sub.label}
@@ -298,7 +264,7 @@ export default function BrandGuidelinesSidebar() {
           )}
 
           {hasSubItems && variant === "mobile" && isOpen && (
-            <div className="flex flex-col gap-1 pl-3 ml-4 mt-1 mb-1 border-l border-white/20">
+            <div className="flex flex-col gap-1 pl-3 ml-3 mt-1 mb-1 border-l border-white/20">
               {item.subItems!.map((sub) => {
                 const isSubActive = activeSub === sub.id;
                 return (
@@ -309,8 +275,8 @@ export default function BrandGuidelinesSidebar() {
                     onClick={(e) => handleSubLinkClick(e, item.id, sub)}
                     className={`text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
                       isSubActive
-                        ? "bg-white/20 text-white font-semibold"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
+                        ? "bg-[#587185] text-white font-semibold"
+                        : "text-white/80 hover:text-white hover:bg-[#587185]"
                     }`}
                   >
                     {sub.label}
@@ -326,19 +292,35 @@ export default function BrandGuidelinesSidebar() {
   return (
     <>
       {/* Mobile Sticky Header Bar */}
-      <div className="lg:hidden sticky top-0 z-30 w-full bg-[#0A3E6D] text-white border-b border-white/15 px-4 sm:px-6 md:px-8 py-2.5 flex items-center justify-between">
+      <div className="lg:hidden sticky top-0 z-30 w-full bg-[#0A3E6D] text-white border-b border-white/15 px-4 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-3">
+        <Link
+          href="/"
+          prefetch={true}
+          onClick={() => {
+            setMobileMenuOpen(false);
+            setManualToggle(null);
+            setNavState({ fromPath: pathname, pendingPath: "/" });
+          }}
+          className="shrink-0 flex items-center"
+          aria-label="CarbonEthics Brand Guidelines Home"
+        >
+          <Image
+            src="/logo/LogoWNameWhite-cropped.png"
+            alt="CarbonEthics"
+            width={2700}
+            height={531}
+            className="w-[140px] h-auto object-contain"
+            priority
+          />
+        </Link>
+
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
+          className="inline-flex items-center px-3.5 py-1.5 rounded-[10px] bg-white/10 hover:bg-[#587185] border border-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
         >
-          {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          <span>Brand Hub Menu</span>
+          {mobileMenuOpen ? "Close" : "Menu"}
         </button>
-
-        <span className="text-xs font-medium text-white/85 truncate max-w-[50%]">
-          {NAV_ITEMS.find((n) => n.id === activeMain)?.label}
-        </span>
       </div>
 
       {/* Mobile Dropdown Drawer */}
@@ -352,6 +334,24 @@ export default function BrandGuidelinesSidebar() {
             className="lg:hidden fixed inset-x-4 top-[56px] z-40 bg-[#0A3E6D] text-white rounded-[20px] border border-white/15 shadow-xl p-3.5 flex flex-col gap-1 max-h-[78vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {renderNavItems("mobile")}
+
+            <div className="mt-2 pt-2.5 border-t border-white/15 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setExportModalOpen(true);
+                }}
+                className="w-full flex flex-col items-start gap-0.5 px-3.5 py-2.5 rounded-[12px] bg-white/10 hover:bg-[#587185] border border-white/15 text-left transition-colors cursor-pointer"
+              >
+                <span className="text-[13.5px] font-semibold text-white">
+                  Export Brand Guidelines
+                </span>
+                <span className="text-[11.5px] font-mono text-white/75">
+                  .md · .txt · Copy
+                </span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -359,12 +359,52 @@ export default function BrandGuidelinesSidebar() {
       {/* Desktop Sidebar: Left-Docked Navy Navigation */}
       <aside
         ref={sidebarRef}
-        className="hidden lg:flex flex-col fixed left-0 top-0 z-30 w-[260px] xl:w-[276px] h-screen overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-[#0A3E6D] text-white px-4 pt-10 pb-8 border-r border-white/10 shadow-lg"
+        className="hidden lg:flex flex-col fixed left-0 top-0 z-30 w-[260px] xl:w-[276px] h-screen overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-[#0A3E6D] text-white px-4 pt-8 pb-8 border-r border-white/10 shadow-lg"
       >
-        <nav className="flex flex-col gap-1.5 w-full" aria-label="Brand Hub Navigation">
+        <Link
+          href="/"
+          prefetch={true}
+          onClick={() => {
+            setManualToggle(null);
+            setNavState({ fromPath: pathname, pendingPath: "/" });
+          }}
+          className="px-3.5 pb-6 mb-4 border-b border-white/15 flex items-center"
+          aria-label="CarbonEthics Brand Guidelines Home"
+        >
+          <Image
+            src="/logo/LogoWNameWhite-cropped.png"
+            alt="CarbonEthics"
+            width={2700}
+            height={531}
+            className="w-[178px] h-auto object-contain"
+            priority
+          />
+        </Link>
+
+        <nav className="flex flex-col gap-1.5 w-full mb-5" aria-label="Brand Guidelines Navigation">
           {renderNavItems("desktop")}
         </nav>
+
+        <div className="mt-auto pt-4 border-t border-white/15 shrink-0">
+          <button
+            type="button"
+            onClick={() => setExportModalOpen(true)}
+            className="w-full flex flex-col items-start gap-0.5 px-3.5 py-2.5 rounded-[12px] bg-white/10 hover:bg-[#587185] border border-white/15 text-left transition-colors cursor-pointer"
+          >
+            <span className="text-[13.5px] font-semibold text-white">
+              Export Brand Guidelines
+            </span>
+            <span className="text-[11.5px] font-mono text-white/75">
+              .md · .txt · Copy
+            </span>
+          </button>
+        </div>
       </aside>
+
+      <BrandContextExportModal
+        open={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+      />
     </>
   );
 }

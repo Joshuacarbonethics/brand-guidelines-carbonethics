@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowButton } from "@/features/shared/components/ArrowButton";
-import { ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 
 interface LogoItem {
   name: string;
@@ -15,7 +15,7 @@ interface LogoItem {
 }
 
 const PRIMARY_LOGO_NAVY: LogoItem = {
-  name: "Full Horizontal Logo with Wordmark (Navy)",
+  name: "CarbonEthics Primary Logo - Navy",
   src: "/logo/LogoWNameBlue.png",
   bgClass: "bg-white",
   isDark: false,
@@ -24,7 +24,7 @@ const PRIMARY_LOGO_NAVY: LogoItem = {
 };
 
 const PRIMARY_LOGO_WHITE: LogoItem = {
-  name: "Full Horizontal Logo with Wordmark (White)",
+  name: "CarbonEthics Primary Logo - White",
   src: "/logo/LogoWNameWhite.png",
   bgClass: "bg-[#0A3E6D]",
   isDark: true,
@@ -34,7 +34,7 @@ const PRIMARY_LOGO_WHITE: LogoItem = {
 
 const VERTICAL_LOGOS: LogoItem[] = [
   {
-    name: "Vertical Full Logo (Navy)",
+    name: "CarbonEthics Vertical Logo - Navy",
     src: "/logo/LogoVerticalBlue.png",
     bgClass: "bg-white",
     isDark: false,
@@ -44,7 +44,7 @@ const VERTICAL_LOGOS: LogoItem[] = [
       "Stacked vertical format suited for center-aligned layouts, social media stories, vertical banners, and portrait media.",
   },
   {
-    name: "Vertical Full Logo (White)",
+    name: "CarbonEthics Vertical Logo - White",
     src: "/logo/LogoVerticalWhite.png",
     bgClass: "bg-[#0A3E6D]",
     isDark: true,
@@ -57,7 +57,7 @@ const VERTICAL_LOGOS: LogoItem[] = [
 
 const SYMBOL_LOGOS: LogoItem[] = [
   {
-    name: "Logomark Symbol (Navy)",
+    name: "CarbonEthics Logomark - Navy",
     src: "/logo/LogoBlue.png",
     bgClass: "bg-white",
     isDark: false,
@@ -65,7 +65,7 @@ const SYMBOL_LOGOS: LogoItem[] = [
       "https://drive.google.com/file/d/1YhQpiHCB9yddULNhG8JJM3ZTGjFU-QHP/view?usp=drive_link",
   },
   {
-    name: "Logomark Symbol (White)",
+    name: "CarbonEthics Logomark - White",
     src: "/logo/LogoWhite.png",
     bgClass: "bg-[#0A3E6D]",
     isDark: true,
@@ -82,14 +82,9 @@ export default function LogoShowcase() {
     <section id="logo-assets" className="scroll-mt-24 flex flex-col gap-6 sm:gap-8">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-black">
-            Brand Logo &amp; Assets
-          </h1>
-          <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-2xl">
-            Our brand identity system centers on our primary horizontal full logo, supported by vertical lockups and standalone symbol variants engineered for versatile multi-channel applications.
-          </p>
-        </div>
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          Logo
+        </h1>
 
         {/* CTA Button directly to Google Drive */}
         <div className="shrink-0">
@@ -143,10 +138,11 @@ export default function LogoShowcase() {
                 href={PRIMARY_LOGO_NAVY.driveLink || DRIVE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-900/80 transition-colors"
+                aria-label={`Download ${PRIMARY_LOGO_NAVY.name}`}
+                title={`Download ${PRIMARY_LOGO_NAVY.name}`}
+                className="inline-flex items-center justify-center p-1 text-navy-900 hover:opacity-75 transition-opacity"
               >
-                <span>Download</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -177,10 +173,11 @@ export default function LogoShowcase() {
                 href={PRIMARY_LOGO_WHITE.driveLink || DRIVE_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white transition-colors"
+                aria-label={`Download ${PRIMARY_LOGO_WHITE.name}`}
+                title={`Download ${PRIMARY_LOGO_WHITE.name}`}
+                className="inline-flex items-center justify-center p-1 text-white/90 hover:text-white transition-colors"
               >
-                <span>Download</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -256,12 +253,13 @@ export default function LogoShowcase() {
                     href={item.driveLink || DRIVE_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80 transition-opacity ${
+                    aria-label={`Download ${item.name}`}
+                    title={`Download ${item.name}`}
+                    className={`inline-flex items-center justify-center p-1 hover:opacity-75 transition-opacity ${
                       item.isDark ? "text-white" : "text-navy-900"
                     }`}
                   >
-                    <span>Download</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -339,12 +337,13 @@ export default function LogoShowcase() {
                     href={item.driveLink || DRIVE_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80 transition-opacity ${
+                    aria-label={`Download ${item.name}`}
+                    title={`Download ${item.name}`}
+                    className={`inline-flex items-center justify-center p-1 hover:opacity-75 transition-opacity ${
                       item.isDark ? "text-white" : "text-navy-900"
                     }`}
                   >
-                    <span>Download</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
                   </a>
                 </div>
               </div>

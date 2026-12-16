@@ -18,23 +18,16 @@ function CopyHexIndicator({
   isCopied,
   textColor,
   size = "md",
-  compactOnMobile = false,
 }: {
   isCopied: boolean;
   textColor?: string;
   size?: "sm" | "md" | "lg";
   compactOnMobile?: boolean;
 }) {
-  const sizeClasses = {
-    sm: "text-[10px] md:text-[11.5px] gap-1",
-    md: "text-xs md:text-[13px] gap-1.5",
-    lg: "text-xs md:text-sm gap-1.5",
-  }[size];
-
   const iconSizes = {
-    sm: "w-3 h-3 md:w-3.5 md:h-3.5",
-    md: "w-3.5 h-3.5 md:w-4 md:h-4",
-    lg: "w-3.5 h-3.5 md:w-4 md:h-4",
+    sm: "w-3.5 h-3.5",
+    md: "w-4 h-4",
+    lg: "w-4 h-4",
   }[size];
 
   return (
@@ -43,35 +36,28 @@ function CopyHexIndicator({
         {isCopied ? (
           <motion.span
             key="copied"
-            initial={{ y: 14, opacity: 0, filter: "blur(2px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: -14, opacity: 0, filter: "blur(2px)" }}
+            initial={{ y: 12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -12, opacity: 0 }}
             transition={{ type: "spring", stiffness: 450, damping: 26, mass: 0.6 }}
-            className={`font-mono font-bold tracking-wider whitespace-nowrap inline-flex items-center justify-center ${sizeClasses}`}
+            className="inline-flex items-center justify-center"
             style={textColor ? { color: textColor } : undefined}
+            aria-label="Copied"
           >
-            <motion.span
-              initial={{ scale: 0, rotate: -25 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 20, delay: 0.04 }}
-              className="inline-flex items-center justify-center"
-            >
-              <Check className={`${iconSizes} stroke-[3] shrink-0`} />
-            </motion.span>
-            <span className={compactOnMobile ? "hidden md:inline" : ""}>COPIED!</span>
+            <Check className={`${iconSizes} stroke-[2.4] shrink-0`} />
           </motion.span>
         ) : (
           <motion.span
             key="copy"
-            initial={{ y: 14, opacity: 0, filter: "blur(2px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: -14, opacity: 0, filter: "blur(2px)" }}
+            initial={{ y: 12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -12, opacity: 0 }}
             transition={{ type: "spring", stiffness: 450, damping: 26, mass: 0.6 }}
-            className={`font-mono font-bold tracking-wider whitespace-nowrap inline-flex items-center justify-center ${sizeClasses}`}
+            className="inline-flex items-center justify-center"
             style={textColor ? { color: textColor } : undefined}
+            aria-label="Copy hex color"
           >
-            <Copy className={`${iconSizes} stroke-[2.2] shrink-0 opacity-80`} />
-            <span className={compactOnMobile ? "hidden md:inline" : ""}>COPY HEX</span>
+            <Copy className={`${iconSizes} stroke-[2] shrink-0 opacity-85`} />
           </motion.span>
         )}
       </AnimatePresence>
@@ -403,14 +389,11 @@ export default function ColorSwatchesShowcase() {
 
   return (
     <section id="colors" className="scroll-mt-24">
-      <div className="flex flex-col gap-1.5 mb-5">
-        <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-black">
-          Color Tokens &amp; Swatches
+      <header className="mb-6 sm:mb-7">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          Color
         </h1>
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-3xl">
-          The palette is inspired by coastal landscapes, oceanic navy waters, and coastal mangroves. Click any swatch or Hex code to copy directly to your clipboard.
-        </p>
-      </div>
+      </header>
 
       <div className="sticky top-[47px] lg:top-0 z-20 -mx-2 px-2 sm:-mx-3 sm:px-3 bg-[#FFFFFF] py-2.5 mb-5 border-b border-gray-100">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

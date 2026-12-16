@@ -23,15 +23,12 @@ function SectionNumber({ num }: { num: string }) {
 export default function BrandArchitectureShowcase() {
   return (
     <section id="brand-architecture" className="scroll-mt-24 flex flex-col gap-7 sm:gap-8">
-      {/* Page Title & Intro */}
-      <div className="flex flex-col gap-2 pb-2 border-b border-gray-200">
-        <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold text-[#2A2728] tracking-tight leading-tight">
+      {/* Page Title */}
+      <header className="pb-2 border-b border-gray-200">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold text-[#2A2728] tracking-[-0.028em] leading-[1.08]">
           Brand Architecture
         </h1>
-        <p className="text-[14px] sm:text-[15px] text-gray-600 max-w-3xl leading-relaxed">
-          The CarbonEthics brand architecture defines how the master brand connects with its organizational ecosystem, initiative projects, and digital products to maintain unified brand equity and coherent visual recognition.
-        </p>
-      </div>
+      </header>
 
       {/* 1. Organization Ecosystem Explanation */}
       <div

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { SPACING_TOKENS, RADIUS_TOKENS } from "@/config/designTokens";
-import { Check, Copy } from "lucide-react";
+import { CopyIconButton } from "./CopyIconButton";
 
 const SPACING_NAMES: Record<string, string> = {
   "spacing.none": "None",
@@ -39,25 +39,22 @@ export default function SpacingRadiusVisualizer() {
   };
 
   return (
-    <section id="spacing-radius" className="scroll-mt-24 flex flex-col gap-10">
+    <section className="flex flex-col gap-10">
       {/* ================= SPACING SCALE ================= */}
       <div>
-        <div className="flex flex-col gap-1.5 mb-6">
-          <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-black">
-            Spacing Scale (0px – 128px)
-          </h1>
-          <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-3xl">
-            A standardized linear-to-geometric spacing rhythm based on 4px increments. Maintains structural consistency across micro UI padding, component margins, and page containers.
-          </p>
+        <div className="mb-6">
+          <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+            Spacing &amp; Radius
+          </h2>
         </div>
 
         <div className="bg-white rounded-[12px] border border-gray-300 overflow-hidden">
-          <div className="px-4 py-3.5 sm:px-5 sm:py-4 border-b border-[#083258] bg-[#0A3E6D] text-white flex items-center justify-between">
+          <div className="px-4 py-3.5 sm:px-5 sm:py-4 border-b border-[#9DC1D5] bg-[#BCDEED] text-[#0A3E6D] flex items-center justify-between">
             <div>
-              <h2 className="text-[17px] sm:text-[19px] text-white font-semibold">
+              <h3 className="text-[17px] sm:text-[19px] text-[#0A3E6D] font-semibold">
                 13 Spacing Increments
-              </h2>
-              <p className="type-label-regular text-white/75 mt-0.5">
+              </h3>
+              <p className="type-label-regular text-[#0A3E6D]/80 mt-0.5">
                 From micro hair-lines to grand section spacers.
               </p>
             </div>
@@ -79,18 +76,15 @@ export default function SpacingRadiusVisualizer() {
                       <span className="text-[14px] text-black font-semibold whitespace-nowrap">
                         {SPACING_NAMES[sp.token] || sp.token}
                       </span>
-                      <button
+                      <span className="text-xs font-mono text-gray-700 font-medium bg-gray-100 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                        .{sp.token}
+                      </span>
+                      <CopyIconButton
+                        copied={isCopied}
                         onClick={() => handleCopy(sp.token, `${sp.px}px`)}
-                        className="inline-flex items-center gap-1 text-xs font-mono text-gray-700 font-medium hover:text-navy-900 bg-gray-100 hover:bg-frost-200 px-2 py-0.5 rounded transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                        title="Click to copy CSS token"
-                      >
-                        {isCopied ? (
-                          <Check className="w-3 h-3 text-navy-900" />
-                        ) : (
-                          <Copy className="w-3 h-3 text-gray-500" />
-                        )}
-                        <span>.{sp.token}</span>
-                      </button>
+                        ariaLabel={`Copy .${sp.token}`}
+                        size="sm"
+                      />
                     </div>
 
                     <div className="flex items-center gap-1 font-mono text-xs text-gray-700 whitespace-nowrap shrink-0 ml-auto xl:ml-0">

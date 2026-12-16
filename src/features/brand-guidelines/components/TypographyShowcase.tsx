@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { TYPOGRAPHY_TOKENS } from "@/config/designTokens";
 import { ArrowButton } from "@/features/shared/components/ArrowButton";
-import { Check, Copy, RefreshCw, Type } from "lucide-react";
+import { CopyIconButton } from "./CopyIconButton";
 
 export default function TypographyShowcase() {
   const [globalPreviewText, setGlobalPreviewText] = useState("");
@@ -72,14 +72,11 @@ export default function TypographyShowcase() {
   return (
     <section id="typography" className="scroll-mt-24">
       {/* Section Header */}
-      <div className="flex flex-col gap-1.5 mb-6">
-        <h1 className="text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-tight leading-tight text-black">
-          Typeface &amp; Scale Hierarchy
+      <header className="mb-6 sm:mb-7">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          Typography
         </h1>
-        <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-3xl">
-          CarbonEthics uses <strong className="font-semibold text-black">Public Sans</strong> as its primary typeface. It delivers clean geometric proportion, excellent screen legibility across dense data tables, and a grounded human tone.
-        </p>
-      </div>
+      </header>
 
       {/* Typeface Overview Card */}
       <div className="bg-white rounded-[12px] border border-gray-300 p-5 sm:p-6 mb-6">
@@ -95,7 +92,7 @@ export default function TypographyShowcase() {
               Primary brand font • Designed for optimal digital clarity
             </div>
 
-            {/* Download Public Sans Font Files Button */}
+            {/* Download Font Button */}
             <ArrowButton
               variant="navy"
               href="https://drive.google.com/drive/folders/1o2Q10wz_EZnIFWhVMpoih7LRs46KElBf"
@@ -103,12 +100,12 @@ export default function TypographyShowcase() {
               rel="noopener noreferrer"
               className="!rounded-[16px] h-[44px] !text-[14px] whitespace-nowrap"
             >
-              <span>Download Public Sans</span>
+              <span>Download Font</span>
             </ArrowButton>
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
-            <div className="type-label-medium uppercase text-gray-700 font-semibold tracking-wider">
-              Character Set Preview
+            <div className="text-[13px] text-gray-700 font-semibold">
+              Character set preview
             </div>
             <div className="text-[16px] sm:text-[18px] font-normal tracking-wide text-gray-700 leading-relaxed font-sans break-all">
               ABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -132,31 +129,65 @@ export default function TypographyShowcase() {
         </div>
       </div>
 
+      {/* Typography Usage Rules (Font fallback, Text alignment, Capitalisation) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 border-y border-[#E2E8F0] divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] mb-8">
+        <div className="py-5 md:py-6 md:pr-6 flex flex-col gap-1.5">
+          <h2 className="text-[15.5px] font-bold text-[#0A3E6D]">
+            Font fallback
+          </h2>
+          <p className="text-[14px] sm:text-[14.5px] leading-[1.68] text-[#2A2728]">
+            If the primary typeface is unavailable, use Arial as the alternative.
+          </p>
+        </div>
+
+        <div className="py-5 md:py-6 md:px-6 flex flex-col gap-1.5">
+          <h2 className="text-[15.5px] font-bold text-[#0A3E6D]">
+            Text alignment
+          </h2>
+          <p className="text-[14px] sm:text-[14.5px] leading-[1.68] text-[#2A2728]">
+            Left alignment as the default, avoid justified text. Centre and right alignment may be used occasionally, depending on the design intention.
+          </p>
+        </div>
+
+        <div className="py-5 md:py-6 md:pl-6 flex flex-col gap-1.5">
+          <h2 className="text-[15.5px] font-bold text-[#0A3E6D]">
+            Capitalisation
+          </h2>
+          <p className="text-[14px] sm:text-[14.5px] leading-[1.68] text-[#2A2728]">
+            Avoid using all caps. Use sentence case or title case to maintain readability and a consistent brand expression.
+          </p>
+        </div>
+      </div>
+
+      {/* Scale Hierarchy Heading */}
+      <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight mb-4">
+        Scale Hierarchy
+      </h2>
+
       {/* Typography Tokens Table & Live Renderers */}
       <div className="bg-white rounded-[12px] border border-gray-300 overflow-hidden">
-        {/* Header: Hanya bagian ini yang warna background-nya biru */}
-        <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#0A3E6D] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#083258]">
+        {/* Header: Frost Blue background with Navy text */}
+        <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#BCDEED] text-[#0A3E6D] flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#9DC1D5]">
           <div>
-            <h2 className="text-[17px] sm:text-[19px] text-white font-semibold">
+            <h3 className="text-[17px] sm:text-[19px] text-[#0A3E6D] font-semibold">
               16 Strict Typography Tokens
-            </h2>
-            <p className="type-label-regular text-white/80 mt-0.5">
+            </h3>
+            <p className="type-label-regular text-[#0A3E6D]/80 mt-0.5">
               Exact sizes, line heights, letter spacings, and token aliases.
             </p>
           </div>
         </div>
 
-        {/* Global Live Preview Bar (updates all sizes & styles simultaneously) */}
-        <div className="px-4 py-3.5 sm:px-5 bg-[#F8FAFC] border-b border-gray-200">
+        {/* Global Live Preview Bar (clean crisp white surface) */}
+        <div className="px-4 py-3.5 sm:px-5 bg-white border-b border-[#D6DCE2]">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <div className="relative flex-1 flex items-center">
-              <Type className="w-4 h-4 text-[#0A3E6D] absolute left-3.5 pointer-events-none" />
               <input
                 type="text"
                 value={globalPreviewText}
                 onChange={(e) => setGlobalPreviewText(e.target.value)}
                 placeholder="Type here to preview all 16 sizes & styles at once..."
-                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-white border border-gray-300 rounded-[10px] text-black focus:border-[#0A3E6D] focus:ring-2 focus:ring-[#0A3E6D]/10 focus:outline-none transition-all placeholder:text-gray-400"
+                className="w-full h-10 px-3.5 text-[13.5px] bg-white border border-[#9DC1D5] rounded-[10px] text-[#2A2728] focus:border-[#0A3E6D] focus:ring-2 focus:ring-[#0A3E6D]/10 focus:outline-none transition-all placeholder:text-[#587185]"
               />
             </div>
 
@@ -164,9 +195,8 @@ export default function TypographyShowcase() {
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="h-10 px-3.5 text-xs text-[#0A3E6D] hover:text-white bg-white hover:bg-[#0A3E6D] border border-[#0A3E6D]/30 hover:border-[#0A3E6D] rounded-[10px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0 font-semibold"
+                className="h-10 px-3.5 text-xs text-[#0A3E6D] hover:text-white bg-white hover:bg-[#0A3E6D] border border-[#0A3E6D]/30 hover:border-[#0A3E6D] rounded-[10px] transition-colors cursor-pointer flex items-center justify-center shrink-0 font-semibold"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
                 <span>Reset All</span>
               </button>
             )}
@@ -190,18 +220,15 @@ export default function TypographyShowcase() {
                 {/* Token Specs Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
-                    <button
+                    <span className="font-mono text-[#0A3E6D] text-xs font-semibold">
+                      .{item.className}
+                    </span>
+                    <CopyIconButton
+                      copied={copiedToken === item.token}
                       onClick={() => handleCopy(`.${item.className}`, item.token)}
-                      title="Copy CSS class"
-                      className="inline-flex items-center gap-1.5 font-mono text-gray-700 hover:text-navy-900 transition-colors cursor-pointer text-xs font-semibold"
-                    >
-                      {copiedToken === item.token ? (
-                        <Check className="w-3.5 h-3.5 text-navy-900 stroke-[2.5]" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5 text-gray-400 hover:text-navy-900" />
-                      )}
-                      <span>.{item.className}</span>
-                    </button>
+                      ariaLabel={`Copy .${item.className}`}
+                      size="sm"
+                    />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-gray-700 font-mono text-[11px] sm:text-xs">
@@ -250,21 +277,20 @@ export default function TypographyShowcase() {
                 </div>
 
                 {/* Interactive Custom Preview Input Per Scale */}
-                <div className="flex items-center gap-2 pt-2 border-t border-gray-100">
+                <div className="flex items-center gap-2 pt-1">
                   <input
                     type="text"
                     value={customTexts[item.token] || ""}
                     onChange={(e) => handleCustomTextChange(item.token, e.target.value)}
                     placeholder={`Type custom text to preview ${getStyleName(item.token)} live...`}
-                    className="flex-1 h-8.5 px-3 text-xs bg-gray-50 border border-gray-200 rounded-[6px] text-black focus:bg-white focus:border-navy-900 focus:outline-none transition-all placeholder:text-gray-500"
+                    className="flex-1 h-9 px-3 text-xs bg-white border border-[#CBD5E1] rounded-[8px] text-[#2A2728] focus:border-[#0A3E6D] focus:ring-2 focus:ring-[#0A3E6D]/10 focus:outline-none transition-all placeholder:text-[#587185]"
                   />
                   {customTexts[item.token] && (
                     <button
                       onClick={() => handleCustomTextChange(item.token, "")}
                       title="Reset to default text"
-                      className="h-8.5 px-3 text-xs text-gray-700 hover:text-navy-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-[6px] transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 font-medium"
+                      className="h-8.5 px-3 text-xs text-gray-700 hover:text-navy-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-[6px] transition-colors cursor-pointer flex items-center shrink-0 font-medium"
                     >
-                      <RefreshCw className="w-3.5 h-3.5" />
                       <span>Reset</span>
                     </button>
                   )}
@@ -349,7 +375,7 @@ export default function TypographyShowcase() {
             {/* Spec 1: Eyebrow Badge */}
             <div className="px-3 py-2 rounded-[8px] bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
               <div className="flex flex-col min-w-0">
-                <span className="text-[10.5px] font-semibold text-navy-900 uppercase tracking-wider truncate">
+                <span className="text-[11px] font-semibold text-navy-900 truncate">
                   Badge: &ldquo;About CarbonEthics&rdquo;
                 </span>
                 <span className="text-[11px] text-gray-700 font-mono font-medium truncate">
@@ -362,7 +388,7 @@ export default function TypographyShowcase() {
             {/* Spec 2: H1 Title */}
             <div className="px-3 py-2 rounded-[8px] bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
               <div className="flex flex-col min-w-0">
-                <span className="text-[10.5px] font-semibold text-navy-900 uppercase tracking-wider truncate">
+                <span className="text-[11px] font-semibold text-navy-900 truncate">
                   H1: &ldquo;Welcome To CarbonEthics&rdquo;
                 </span>
                 <span className="text-[11px] text-gray-700 font-mono font-medium truncate">
@@ -375,7 +401,7 @@ export default function TypographyShowcase() {
             {/* Spec 3: Subtitle Body */}
             <div className="px-3 py-2 rounded-[8px] bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
               <div className="flex flex-col min-w-0">
-                <span className="text-[10.5px] font-semibold text-navy-900 uppercase tracking-wider truncate">
+                <span className="text-[11px] font-semibold text-navy-900 truncate">
                   Lead: &ldquo;Your Climate Solution...&rdquo;
                 </span>
                 <span className="text-[11px] text-gray-700 font-mono font-medium truncate">
