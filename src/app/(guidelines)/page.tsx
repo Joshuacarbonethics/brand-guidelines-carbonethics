@@ -131,11 +131,11 @@ export default function BrandGuidelinesHomePage() {
             href={DOWNLOAD_LOGO_LINK.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group lg:col-span-4 relative overflow-hidden flex flex-col justify-between gap-8 min-h-[190px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
+            className="group lg:col-span-4 relative isolate overflow-hidden flex flex-col justify-between gap-8 min-h-[190px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-white -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              className="pointer-events-none absolute inset-0 bg-white origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]"
             />
 
             <div className="relative z-10 flex items-start justify-between gap-4">
@@ -161,11 +161,11 @@ export default function BrandGuidelinesHomePage() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden flex-1 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 bg-white text-[#0A3E6D] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white min-w-0"
+                className="group relative isolate overflow-hidden flex-1 px-5 sm:px-6 py-4 flex items-center justify-between gap-4 bg-white text-[#0A3E6D] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white min-w-0"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[#0A3E6D] -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                  className="pointer-events-none absolute inset-0 bg-[#0A3E6D] origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]"
                 />
 
                 <span className="relative z-10 text-[14.5px] sm:text-[15.5px] font-semibold truncate pr-16 sm:pr-24">

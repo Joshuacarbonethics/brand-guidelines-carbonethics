@@ -405,7 +405,14 @@ ${typoRows}
 
 ---
 
-## 8. Brand Architecture
+## 8. Imageries & Curated Photo Library
+
+- **CarbonEthics Image Assets (Curated Photos):** https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S
+- **Photography Direction:** Prioritize authentic, un-staged photography of real people, restored blue carbon ecosystems, coastal mangrove nurseries, community livelihoods, biodiversity, and field monitoring across Indonesia rather than generic stock visuals.
+
+---
+
+## 9. Brand Architecture
 
 ### Organizational Ecosystem Principle
 All initiatives and digital products operate under the **CarbonEthics master brand** as extensions rather than independent standalone logos. Each initiative or digital product is identified through a typographic lockup alongside the CarbonEthics logo, preserving the strength and recognition of the master brand.
@@ -441,14 +448,14 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 
 ---
 
-## 9. UI Elements — Code, SVGs, Animations & Visual Recipes
+## 10. UI Elements — Code, SVGs, Animations & Visual Recipes
 
-### 9.1 Buttons & Interactive Links
+### 10.1 Buttons & Interactive Links
 
 #### Dimensions & Archetypes (Exact Project Specs)
 - **ArrowButton Dimensions:** Standard \`pl-5 pr-4 py-3\` (\`~48–52px\` height), Border Radius \`17px\` (compact \`h-[44px]\` with \`16px\` radius), Typography \`Public Sans 15–16px SemiBold\` (compact \`14px\`), \`28px × 28px\` circular arrow badge (\`18px\` SVG arrow, \`stroke-width: 2\`).
 - **4 Button Variants (\`ArrowButton\`):**
-  1. **\`navy\` / \`frost\` (Primary Solid):** Fill \`#0A3E6D\`, Border \`1px #0A3E6D\`, Text \`#FFFFFF\`. Hover slides White \`#FFFFFF\` fill left-to-right via GPU \`transform: translateX(-101% -> 0)\` (\`300ms cubic-bezier(0.22,1,0.36,1)\`) and flips text to \`#0A3E6D\`. Arrow circle flips from White circle + Navy arrow to Navy circle + White arrow (arrow stays stationary).
+  1. **\`navy\` / \`frost\` (Primary Solid):** Fill \`#0A3E6D\`, Border \`1px #0A3E6D\`, Text \`#FFFFFF\`. Hover sweeps White \`#FFFFFF\` fill left-to-right via GPU \`scaleX(0 -> 1)\` from \`origin-left\` with hidden rest visibility (\`300ms cubic-bezier(0.22,1,0.36,1)\`) and flips text to \`#0A3E6D\`. Arrow circle flips from White circle + Navy arrow to Navy circle + White arrow (arrow stays stationary).
   2. **\`outline\` (On Dark):** Transparent fill, Border \`1px #FFFFFF\`, Text \`#FFFFFF\`. Hover slides White \`#FFFFFF\` fill left-to-right and flips text to \`#0A3E6D\`.
   3. **\`secondary\` (On Light):** Fill \`#FFFFFF\`, Border \`transparent\` (or \`1px #0A3E6D\` when outlined), Text \`#0A3E6D\`. Hover slides Navy \`#0A3E6D\` fill left-to-right and flips text to \`#FFFFFF\`.
   4. **Text Button (Inline Links):** Text \`#0A3E6D\`, with either \`underline-fill-link\` (1px bottom line expands upward to 100% fill on hover, flipping text white) or \`underline-appear-link\` (0% -> 100% left-to-right 1px underline on hover).
@@ -495,11 +502,11 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 <!-- Primary Navy ArrowButton (GPU-composited left-to-right slide, stationary arrow) -->
 <button
   type="button"
-  class="group relative overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D]"
+  class="group relative isolate overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D]"
 >
   <span
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-white -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+    class="pointer-events-none absolute inset-0 bg-white origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]"
   ></span>
   <span class="relative z-10 flex items-center gap-2 w-full justify-between">
     <span>Explore Projects</span>
@@ -554,7 +561,7 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 
 ---
 
-### 9.2 Cards (Image, Outline, Usage & Specifications)
+### 10.2 Cards (Image, Outline, Usage & Specifications)
 
 #### Card Rules & Specifications
 - **One Topic Per Card:** Never mix unrelated topics in a single card. Every card requires a Title; media, supporting subtitle, body, and footer CTA are optional.
@@ -625,7 +632,7 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 
 ---
 
-### 9.3 Modals (Navy & White Variants)
+### 10.3 Modals (Navy & White Variants)
 
 #### Variants & Usage
 - **Backdrop Overlay:** \`rgba(64, 59, 60, 0.60)\` with \`backdrop-filter: blur(6px)\`.
@@ -653,7 +660,7 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 
 ---
 
-### 9.4 Spacing & Corner Radius Scales
+### 10.4 Spacing & Corner Radius Scales
 
 #### 13 Spacing Increments (8pt / 4px Grid)
 | Token | Pixels (\`px\`) | Rem | Slide/Print (\`pt\`) | Usage |
@@ -667,7 +674,7 @@ ${radiusRows}
 
 ---
 
-## 10. Non-Code Translation Cheat Sheet (PowerPoint, Google Slides, Canva, Word, PDF)
+## 11. Non-Code Translation Cheat Sheet (PowerPoint, Google Slides, Canva, Word, PDF)
 
 | Element | PowerPoint / Google Slides (16:9) | Canva / Figma | Word / PDF Documents |
 |---|---|---|---|

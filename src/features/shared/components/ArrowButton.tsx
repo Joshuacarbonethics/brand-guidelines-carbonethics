@@ -80,7 +80,7 @@ export function ArrowButton({
   };
 
   const buttonClasses = cn(
-    "group relative overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] w-full sm:w-max border text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+    "group relative isolate overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] w-full sm:w-max border text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
     !showArrow && "justify-center px-6",
     animate && "active:scale-[0.98]",
     buttonVariant[variant],
@@ -101,7 +101,7 @@ export function ArrowButton({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-0 -translate-x-[101%] group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+          "pointer-events-none absolute inset-0 origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]",
           slideFillVariant[variant],
         )}
       />

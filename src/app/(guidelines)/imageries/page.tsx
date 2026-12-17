@@ -1,18 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import SectionPlaceholderPage from "@/features/brand-guidelines/components/SectionPlaceholderPage";
+import ImageriesShowcase from "@/features/brand-guidelines/components/ImageriesShowcase";
 
 export const metadata: Metadata = {
   title: "Imageries | CarbonEthics Brand Guidelines",
-  description: "CarbonEthics Imageries: visual direction, field photography, and curated photo assets.",
+  description: "CarbonEthics Imageries: visual direction, field photography, and curated CarbonEthics Image Assets.",
 };
 
 export default function ImageriesPage() {
-  return (
-    <SectionPlaceholderPage
-      title="Imageries"
-      subtitle=""
-      sections={[]}
-    />
-  );
+  return <ImageriesShowcase />;
 }
