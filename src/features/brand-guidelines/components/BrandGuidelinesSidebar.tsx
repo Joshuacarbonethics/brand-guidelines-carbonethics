@@ -121,7 +121,7 @@ export default function BrandGuidelinesSidebar() {
 
   const isSameRoute = navState.fromPath === pathname;
   const effectivePath = isSameRoute && navState.pendingPath ? navState.pendingPath : pathname;
-  const { main: activeMain, sub: activeSub } = getActiveSection(effectivePath);
+  const { main: activeMain } = getActiveSection(effectivePath);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [exportModalOpen, setExportModalOpen] = useState<boolean>(false);
@@ -179,20 +179,21 @@ export default function BrandGuidelinesSidebar() {
   ) => {
     setMobileMenuOpen(false);
     setManualToggle({ main: parentId, open: true });
-    setNavState({
-      fromPath: pathname,
-      pendingPath: sub.href,
-    });
 
-    if (sub.href.includes("#")) {
-      const [basePath, hashId] = sub.href.split("#");
-      if (pathname === basePath || activeMain === parentId) {
-        const el = document.getElementById(hashId);
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth" });
-          window.history.replaceState(null, "", sub.href);
-        }
+    const [basePath, hashId] = sub.href.split("#");
+    if (pathname !== basePath) {
+      setNavState({
+        fromPath: pathname,
+        pendingPath: basePath,
+      });
+    }
+
+    if (hashId && (pathname === basePath || activeMain === parentId)) {
+      const el = document.getElementById(hashId);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+        window.history.replaceState(null, "", sub.href);
       }
     }
   };
@@ -239,25 +240,18 @@ export default function BrandGuidelinesSidebar() {
             >
               <div className="overflow-hidden">
                 <div className="flex flex-col gap-0.5 pl-3 ml-3 mt-1 mb-1 border-l border-white/20">
-                  {item.subItems!.map((sub) => {
-                    const isSubActive = activeSub === sub.id;
-                    return (
-                      <Link
-                        key={sub.id}
-                        href={sub.href}
-                        prefetch={true}
-                        tabIndex={isOpen ? undefined : -1}
-                        onClick={(e) => handleSubLinkClick(e, item.id, sub)}
-                        className={`w-full text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
-                          isSubActive
-                            ? "bg-[#587185] text-white font-semibold"
-                            : "text-white/80 hover:text-white hover:bg-[#587185]"
-                        }`}
-                      >
-                        {sub.label}
-                      </Link>
-                    );
-                  })}
+                  {item.subItems!.map((sub) => (
+                    <Link
+                      key={sub.id}
+                      href={sub.href}
+                      prefetch={true}
+                      tabIndex={isOpen ? undefined : -1}
+                      onClick={(e) => handleSubLinkClick(e, item.id, sub)}
+                      className="w-full text-left px-3 py-1.5 rounded-[8px] text-[12.5px] font-normal text-white/80 hover:text-white hover:bg-[#587185] cursor-pointer truncate"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -265,24 +259,17 @@ export default function BrandGuidelinesSidebar() {
 
           {hasSubItems && variant === "mobile" && isOpen && (
             <div className="flex flex-col gap-1 pl-3 ml-3 mt-1 mb-1 border-l border-white/20">
-              {item.subItems!.map((sub) => {
-                const isSubActive = activeSub === sub.id;
-                return (
-                  <Link
-                    key={sub.id}
-                    href={sub.href}
-                    prefetch={true}
-                    onClick={(e) => handleSubLinkClick(e, item.id, sub)}
-                    className={`text-left px-3 py-1.5 rounded-[8px] text-[12.5px] transition-colors cursor-pointer truncate ${
-                      isSubActive
-                        ? "bg-[#587185] text-white font-semibold"
-                        : "text-white/80 hover:text-white hover:bg-[#587185]"
-                    }`}
-                  >
-                    {sub.label}
-                  </Link>
-                );
-              })}
+              {item.subItems!.map((sub) => (
+                <Link
+                  key={sub.id}
+                  href={sub.href}
+                  prefetch={true}
+                  onClick={(e) => handleSubLinkClick(e, item.id, sub)}
+                  className="text-left px-3 py-1.5 rounded-[8px] text-[12.5px] font-normal text-white/80 hover:text-white hover:bg-[#587185] cursor-pointer truncate"
+                >
+                  {sub.label}
+                </Link>
+              ))}
             </div>
           )}
         </div>
