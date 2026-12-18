@@ -11,7 +11,7 @@ export default function UIElementsShowcase() {
     <div className="w-full flex flex-col pb-12">
       {/* Page Header (enlarged title, no sub-headline) */}
       <header className="mb-6 sm:mb-7">
-        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
           UI Elements
         </h1>
       </header>

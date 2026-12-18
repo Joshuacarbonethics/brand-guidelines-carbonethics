@@ -635,7 +635,7 @@ export default function DesignSystemModalsShowcase() {
 
       {/* ================= 1. VARIANTS SECTION ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">
-        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
           Variants
         </h2>
 
@@ -1065,7 +1065,7 @@ export default function DesignSystemModalsShowcase() {
 
       {/* ================= 2. USAGE SECTION ================= */}
       <div className="w-full flex flex-col gap-6 sm:gap-8">
-        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
           Usage
         </h2>
 

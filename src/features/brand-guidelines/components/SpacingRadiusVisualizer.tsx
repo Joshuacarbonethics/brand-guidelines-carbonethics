@@ -118,7 +118,7 @@ export default function SpacingRadiusVisualizer() {
       {/* ================= CORNER RADIUS SCALE ================= */}
       <div>
         <div className="flex flex-col gap-1.5 mb-6">
-          <h2 className="text-[24px] sm:text-[28px] lg:text-[32px] font-bold tracking-tight leading-tight text-black">
+          <h2 className="text-[24px] sm:text-[28px] lg:text-[32px] font-bold tracking-tight leading-tight text-[#0A3E6D]">
             Corner Radius Scale
           </h2>
           <p className="text-[14px] sm:text-[15px] leading-relaxed text-gray-700 max-w-3xl">

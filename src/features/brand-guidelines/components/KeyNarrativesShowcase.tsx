@@ -137,7 +137,7 @@ export default function KeyNarrativesShowcase() {
       <div className="w-full flex flex-col pb-10">
         {/* Page Header (enlarged title, no sub-headline) */}
         <header className="mb-6 sm:mb-7">
-          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
             Key Narratives
           </h1>
         </header>

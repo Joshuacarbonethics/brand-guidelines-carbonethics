@@ -82,7 +82,7 @@ export default function LogoShowcase() {
     <section id="logo-assets" className="scroll-mt-24 flex flex-col gap-6 sm:gap-8">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
           Logo
         </h1>
 
@@ -187,7 +187,7 @@ export default function LogoShowcase() {
       {/* 2. VERTICAL LOCKUP VARIANTS */}
       <div>
         <div className="mb-3.5">
-          <h2 className="text-[18px] sm:text-[20px] text-gray-900 font-semibold">
+          <h2 className="text-[18px] sm:text-[20px] text-[#0A3E6D] font-semibold">
             Vertical Lockup Variants
           </h2>
           <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-gray-600 mt-0.5 max-w-2xl">
@@ -271,7 +271,7 @@ export default function LogoShowcase() {
       {/* 3. LOGOMARK / STANDALONE SYMBOL VARIANTS */}
       <div>
         <div className="mb-3.5">
-          <h2 className="text-[18px] sm:text-[20px] text-gray-900 font-semibold">
+          <h2 className="text-[18px] sm:text-[20px] text-[#0A3E6D] font-semibold">
             Logomark &amp; Standalone Symbol Variants
           </h2>
           <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-gray-600 mt-0.5 max-w-2xl">

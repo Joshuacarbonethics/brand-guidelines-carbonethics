@@ -16,21 +16,21 @@ export default function ImageriesShowcase() {
       <div className="w-full flex flex-col pb-10">
         {/* Page Header (enlarged title, no sub-headline, no icon) */}
         <header className="mb-6 sm:mb-7">
-          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
             Imageries
           </h1>
         </header>
 
-        {/* Hero Section with imageries.png Background */}
+        {/* Hero Image Section (unobstructed collage photo, editorial copy below) */}
         <section
           id="imageries-hero"
-          className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6"
+          className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6 flex flex-col gap-6 sm:gap-7"
         >
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="relative w-full min-h-[380px] sm:min-h-[430px] lg:min-h-[490px] rounded-[14px] overflow-hidden border border-[#D6DCE2] bg-[#0A3E6D] pt-36 sm:pt-20 p-4 sm:p-7 lg:p-8 flex items-end"
+            className="relative w-full aspect-[1920/895] rounded-[12px] overflow-hidden border border-[#D6DCE2] bg-[#EAF6FD] group"
           >
             <Image
               src="/images/guidelines/imageries-hero.webp"
@@ -38,27 +38,22 @@ export default function ImageriesShowcase() {
               fill
               unoptimized
               sizes="(max-width: 1024px) 100vw, 1080px"
-              className="object-cover object-[72%_25%] sm:object-center"
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               priority
             />
+          </motion.div>
 
-            {/* Subtle Navy atmospheric veil for unified foreground contrast */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[#0A3E6D]/20"
-            />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-10 pt-1">
+            <div className="flex-1 flex flex-col gap-2.5">
+              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+                CarbonEthics Image Assets
+              </h2>
+              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.74] text-[#2A2728]">
+                Our imagery documents real people, restored ecosystems, and everyday climate action across Indonesia—from coastal mangrove nurseries and field monitoring to community livelihoods and biodiversity restoration. Access our curated library of approved photographs in CarbonEthics Image Assets for presentations, reports, and digital publications.
+              </p>
+            </div>
 
-            {/* Editorial Foreground Panel */}
-            <div className="relative z-10 w-full max-w-[540px] bg-[#FDFDFD] border border-[#E0E0E0] rounded-[12px] p-5 sm:p-7 flex flex-col items-start gap-4 sm:gap-5">
-              <div className="flex flex-col gap-2">
-                <h2 className="text-[19px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-snug">
-                  CarbonEthics Image Assets
-                </h2>
-                <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#2A2728]">
-                  Our imagery documents real people, restored ecosystems, and everyday climate action across Indonesia—from coastal mangrove nurseries and field monitoring to community livelihoods and biodiversity restoration. Access our curated library of approved photographs in CarbonEthics Image Assets for presentations, reports, and digital publications.
-                </p>
-              </div>
-
+            <div className="shrink-0">
               <ArrowButton
                 variant="navy"
                 href={CURATED_PHOTOS_URL}
@@ -69,7 +64,7 @@ export default function ImageriesShowcase() {
                 <span>Curated Photos</span>
               </ArrowButton>
             </div>
-          </motion.div>
+          </div>
         </section>
       </div>
     </MotionConfig>

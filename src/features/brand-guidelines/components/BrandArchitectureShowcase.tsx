@@ -25,7 +25,7 @@ export default function BrandArchitectureShowcase() {
     <section id="brand-architecture" className="scroll-mt-24 flex flex-col gap-7 sm:gap-8">
       {/* Page Title */}
       <header className="pb-2 border-b border-gray-200">
-        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold text-[#2A2728] tracking-[-0.028em] leading-[1.08]">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold text-[#0A3E6D] tracking-[-0.028em] leading-[1.08]">
           Brand Architecture
         </h1>
       </header>
@@ -38,7 +38,7 @@ export default function BrandArchitectureShowcase() {
         <SectionNumber num="01" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col gap-1">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
               Organization Ecosystem Explanation
             </h2>
           </div>
@@ -70,7 +70,7 @@ export default function BrandArchitectureShowcase() {
         <SectionNumber num="02" />
         <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col gap-1">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
               Vertical &amp; Horizontal Logo
             </h2>
           </div>
@@ -104,7 +104,7 @@ export default function BrandArchitectureShowcase() {
       >
         <SectionNumber num="03" />
         <div className="flex flex-col gap-1">
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
             Logo Grid
           </h2>
         </div>
@@ -197,7 +197,7 @@ export default function BrandArchitectureShowcase() {
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Initiative Project
           </span>
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
             Carbon Policy Lab
           </h2>
         </div>
@@ -235,7 +235,7 @@ export default function BrandArchitectureShowcase() {
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
           </span>
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
             Falcon
           </h2>
         </div>
@@ -332,7 +332,7 @@ export default function BrandArchitectureShowcase() {
             <span className="text-[13px] italic text-[#0A3E6D] font-medium">
               Digital Product
             </span>
-            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#2A2728] leading-snug">
+            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#0A3E6D] leading-snug">
               Digital Monitoring Dashboard
             </h2>
           </div>
@@ -353,7 +353,7 @@ export default function BrandArchitectureShowcase() {
             <span className="text-[13px] italic text-[#0A3E6D] font-medium">
               Digital Product
             </span>
-            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#2A2728] leading-snug">
+            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#0A3E6D] leading-snug">
               Internal Dashboard
             </h2>
           </div>
@@ -376,7 +376,7 @@ export default function BrandArchitectureShowcase() {
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
           </span>
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#2A2728] leading-snug">
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
             Petani App
           </h2>
         </div>

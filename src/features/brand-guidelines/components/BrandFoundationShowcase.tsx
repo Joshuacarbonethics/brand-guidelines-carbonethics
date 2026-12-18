@@ -125,7 +125,7 @@ export default function BrandFoundationShowcase() {
       <div className="w-full flex flex-col pb-10">
         {/* Page Header (enlarged title, no sub-headline) */}
         <header className="mb-6 sm:mb-7">
-          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+          <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
             Brand Foundation
           </h1>
         </header>
@@ -205,7 +205,7 @@ export default function BrandFoundationShowcase() {
                       }
                     }}
                     aria-label={`Copy ${item.label} boilerplate text`}
-                    className="group grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-8 py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[8px] transition-colors duration-200 hover:bg-[#F4FBFC]/80 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A3E6D]/30"
+                    className="group grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-8 py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[8px] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#BCDEED] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A3E6D]/30"
                   >
                     {/* Left Spec Rail */}
                     <div className="lg:col-span-3 flex flex-row lg:flex-col items-baseline lg:items-start justify-between lg:justify-start gap-2">
@@ -213,7 +213,7 @@ export default function BrandFoundationShowcase() {
                         <h3 className="text-[18px] sm:text-[19px] font-bold text-[#0A3E6D] tracking-[-0.01em] leading-snug">
                           {item.label}
                         </h3>
-                        <p className="text-[13px] font-medium text-[#587185] mt-0.5">
+                        <p className="text-[13px] font-medium text-[#587185] group-hover:text-[#0A3E6D] mt-0.5 transition-colors duration-300">
                           {item.lengthNote}
                         </p>
                       </div>
@@ -229,7 +229,7 @@ export default function BrandFoundationShowcase() {
                             className={`h-[3px] transition-all duration-300 ${
                               step <= item.segments
                                 ? "w-6 group-hover:w-7 bg-[#0A3E6D]"
-                                : "w-6 bg-[#D9E4EC]"
+                                : "w-6 bg-[#D9E4EC] group-hover:bg-white"
                             }`}
                           />
                         ))}
@@ -238,7 +238,7 @@ export default function BrandFoundationShowcase() {
 
                     {/* Approved Verbatim Copy + Icon-Only Copy Indicator */}
                     <div className="lg:col-span-9 flex items-start justify-between gap-4">
-                      <p className="text-[15px] sm:text-[15.5px] leading-[1.76] text-[#2A2728] font-normal">
+                      <p className="text-[15px] sm:text-[15.5px] leading-[1.76] text-[#2A2728] group-hover:text-[#0A3E6D] font-normal transition-colors duration-300">
                         {item.copy}
                       </p>
                       <CopyIconButton
@@ -336,7 +336,7 @@ export default function BrandFoundationShowcase() {
                   </h3>
                 </div>
 
-                <div className="lg:col-span-9">
+                <div className="lg:col-span-9 flex flex-col gap-5">
                   <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-3">
                     {PREFERRED_TERMS.map((term) => (
                       <li
@@ -351,11 +351,14 @@ export default function BrandFoundationShowcase() {
                       </li>
                     ))}
                   </ul>
+                  <p className="text-[14.5px] sm:text-[15px] leading-[1.72] text-[#403B3C]">
+                    Keep terminology consistent across English and Bahasa Indonesia, and keep the brand name in its correct form in both languages.
+                  </p>
                 </div>
               </div>
 
               {/* Row 3 & 4: Use with care. & Avoid. */}
-              <div className="py-6 sm:py-7">
+              <div className="pt-6 sm:pt-7">
                 <div className="grid grid-cols-1 lg:grid-cols-2 rounded-[12px] overflow-hidden border border-[#D6DCE2]">
                   {/* Use with care */}
                   <div className="bg-white p-6 sm:p-8 flex flex-col gap-3.5">
@@ -393,21 +396,6 @@ export default function BrandFoundationShowcase() {
                       ))}
                     </ul>
                   </div>
-                </div>
-              </div>
-
-              {/* Row 5: Spelling and style. */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 pt-6 sm:pt-7">
-                <div className="lg:col-span-3">
-                  <h3 className="text-[17px] sm:text-[18px] font-bold text-[#0A3E6D] tracking-[-0.01em]">
-                    Spelling and style.
-                  </h3>
-                </div>
-
-                <div className="lg:col-span-9">
-                  <p className="text-[15px] sm:text-[15.5px] leading-[1.72] text-[#2A2728]">
-                    Keep terminology consistent across English and Bahasa Indonesia, and keep the brand name in its correct form in both languages.
-                  </p>
                 </div>
               </div>
             </div>

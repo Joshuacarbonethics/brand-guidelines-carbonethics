@@ -32,89 +32,43 @@ export const BRAND_EXPORT_FILENAMES = {
 
 const OFFICIAL_LINKS = {
   website: "https://www.carbonethics.co",
-  linkedin: "https://www.linkedin.com/company/carbonethics",
-  instagram: "https://www.instagram.com/carbonethics",
-  email: "mailto:hello@carbonethics.co",
   emailPlain: "hello@carbonethics.co",
   logoFolder:
     "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
   fontFolder:
     "https://drive.google.com/drive/folders/1o2Q10wz_EZnIFWhVMpoih7LRs46KElBf",
-  foundersFolder:
-    "https://drive.google.com/drive/folders/1rM4zKvjfmjDtBQU_ZpIFOIn1TBBFHXn5?usp=drive_link",
+  imageriesFolder:
+    "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S",
 } as const;
-
-const READY_TO_USE_RESOURCES = [
-  {
-    num: "01",
-    name: "Download Logo (Master Folder)",
-    url: "https://drive.google.com/drive/folders/18B23mJYCYEgZIF2ZMPpCvDKLJvk0NTdV?usp=drive_link",
-  },
-  {
-    num: "02",
-    name: "BCP Background Visual",
-    url: "https://drive.google.com/drive/folders/15WYykrNVMe1o_U0hYTSazH02vaIKEfZt?usp=drive_link",
-  },
-  {
-    num: "03",
-    name: "Key Visuals",
-    url: "https://drive.google.com/drive/folders/11Ovihjmnh0qtpW367NvKGc9wiOHp715l?usp=drive_link",
-  },
-  {
-    num: "04",
-    name: "Curated Photos",
-    url: "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S?usp=sharing",
-  },
-  {
-    num: "05",
-    name: "Introduction Video",
-    url: "https://drive.google.com/file/d/186nyVQCJSmRxEpQjt8Yw1qddE43zMop3/view?usp=sharing",
-  },
-  {
-    num: "06",
-    name: "One-pager Brochure",
-    url: "https://drive.google.com/file/d/1mqHfPgSzgPVMzDDkDXhQ7koGBPPQO-W6/view?usp=sharing",
-  },
-  {
-    num: "07",
-    name: "Impact Report",
-    url: "https://drive.google.com/file/d/1jH5pIWpQpqMm7e9nyCB2dUDxv4yJEUbJ/view?usp=drive_link",
-  },
-  {
-    num: "08",
-    name: "Pulang Pisau PRESERVE Brand Kit",
-    url: "https://drive.google.com/drive/folders/1IGDUGIgSrwkXPit7WXiCc8NZ2Gfb0o5W?usp=drive_link",
-  },
-] as const;
 
 const LOGO_ASSETS = [
   {
     name: "CarbonEthics Primary Logo - Navy",
-    surface: "Light / White (#FFFFFF, #FAF9F9, #EAF6FD)",
+    surface: "Pure White (#FFFFFF / #FDFDFD)",
     url: "https://drive.google.com/file/d/1E1CtK3rOFnCH1Fp8QszIXmAGCIY_3V8f/view?usp=drive_link",
-    usage: "Default primary horizontal lockup for light backgrounds, decks, documents, and web headers.",
+    usage: "Default horizontal lockup for light surfaces, decks, documents, and headers.",
   },
   {
     name: "CarbonEthics Primary Logo - White",
-    surface: "Primary Navy (#0A3E6D) or high-contrast dark photography",
+    surface: "Primary Navy (#0A3E6D) or high-contrast dark imagery",
     url: "https://drive.google.com/file/d/1Phh3tGEB_q-optm8pQ1Zh4jauGcZgxbK/view?usp=drive_link",
-    usage: "Inverted primary horizontal lockup for dark navy sidebars, footers, covers, and dark overlays.",
+    usage: "Inverted horizontal lockup for dark navy backgrounds, footers, covers, and dark overlays.",
   },
   {
     name: "CarbonEthics Vertical Logo - Navy",
-    surface: "Light / White backgrounds",
+    surface: "Pure White (#FFFFFF / #FDFDFD)",
     url: "https://drive.google.com/file/d/1-IETG-jApMZ-Rk_MrrfUZgk_j2wjvB9z/view?usp=drive_link",
-    usage: "Stacked vertical format for center-aligned layouts, portrait banners, stories, and merchandise.",
+    usage: "Stacked vertical lockup for center-aligned layouts, portrait banners, stories, and merchandise.",
   },
   {
     name: "CarbonEthics Vertical Logo - White",
-    surface: "Primary Navy (#0A3E6D) or dark photography",
+    surface: "Primary Navy (#0A3E6D) or dark imagery",
     url: "https://drive.google.com/file/d/1YDIwII7a2XN8rwMu6_JwR02ZQcfxIS7H/view?usp=drive_link",
-    usage: "Inverted stacked vertical lockup for dark surfaces and vertical visual covers.",
+    usage: "Inverted stacked vertical lockup for dark backgrounds and portrait covers.",
   },
   {
     name: "CarbonEthics Logomark - Navy",
-    surface: "Light / White backgrounds",
+    surface: "Pure White (#FFFFFF / #FDFDFD)",
     url: "https://drive.google.com/file/d/1YhQpiHCB9yddULNhG8JJM3ZTGjFU-QHP/view?usp=drive_link",
     usage: "Standalone symbol for avatars, app icons, favicons, callout cards, and compact marks.",
   },
@@ -122,19 +76,39 @@ const LOGO_ASSETS = [
     name: "CarbonEthics Logomark - White",
     surface: "Primary Navy (#0A3E6D) or dark surfaces",
     url: "https://drive.google.com/file/d/1AGLl_c6bEO9IpIjxUGdPJESWzDGqCYfj/view?usp=drive_link",
-    usage: "Inverted standalone symbol for dark surfaces, watermarks, and dark-theme product icons.",
+    usage: "Inverted standalone symbol for dark surfaces, watermarks, and dark-theme icons.",
   },
 ] as const;
 
-const MAIN_SWATCH_HIGHLIGHTS = [
-  { role: "Primary Navy (Hero / CTA / Anchor)", hex: "#0A3E6D", textPairing: "#FDFDFD (White)" },
-  { role: "Frost Blue 400 (Main Accent / Table Headers)", hex: "#BCDEED", textPairing: "#0A3E6D (Navy) or #2A2728" },
-  { role: "Dark Frost 800 (Sidebar Hover / Secondary Headings)", hex: "#587185", textPairing: "#FDFDFD (White)" },
-  { role: "Sands 400 (Warm Accent / Badge Highlight)", hex: "#E6D29E", textPairing: "#2A2728 or #0A3E6D" },
-  { role: "Dark Sands 800 (Warm Editorial Text)", hex: "#806D48", textPairing: "#FDFDFD (White)" },
-  { role: "White (Default Canvas / Inverted Text)", hex: "#FDFDFD", textPairing: "#2A2728 or #0A3E6D" },
-  { role: "Ink Black (Primary Headings & Body Ink)", hex: "#2A2728", textPairing: "#FDFDFD (White)" },
-  { role: "Base Gray 300 (Hairline Borders & Dividers)", hex: "#E0E0E0", textPairing: "#2A2728" },
+const CORE_BRAND_PALETTE = [
+  {
+    priority: "Primary Majority (Dominant)",
+    role: "White / Ink Black (#FDFDFD / #2A2728)",
+    hex: "#FDFDFD",
+    rgb: "RGB(253, 253, 253)",
+    rule: "Clean pure/crisp White canvas paired with high-contrast Ink Black (#2A2728) body copy—forms the majority of every layout.",
+  },
+  {
+    priority: "Primary Majority (Brand Anchor)",
+    role: "Primary Navy (color.navy.900)",
+    hex: "#0A3E6D",
+    rgb: "RGB(10, 62, 109)",
+    rule: "Dominant brand color alongside White for heroes, CTAs, dark sections, headings, and key visual anchors (paired strictly with crisp White text).",
+  },
+  {
+    priority: "Supporting High-Contrast Accent",
+    role: "Dark Frost 800 (color.frost.800)",
+    hex: "#587185",
+    rgb: "RGB(88, 113, 133)",
+    rule: "Primary Frost Blue tone for high contrast—always use bold 800 instead of washed pastel Frost 100/200 surfaces; pairs cleanly with White text or White canvas.",
+  },
+  {
+    priority: "Supporting Warm High-Contrast Accent",
+    role: "Dark Sands 800 (color.sand.800)",
+    hex: "#806D48",
+    rgb: "RGB(128, 109, 72)",
+    rule: "Primary Sands warm tone for strong editorial contrast against White backgrounds or carrying crisp White text.",
+  },
 ] as const;
 
 export function buildBrandMarkdown(): string {
@@ -143,8 +117,8 @@ export function buildBrandMarkdown(): string {
       `| \`${c.token}\` | ${c.category} | ${c.name} | \`${c.hex}\` | \`${hexToRgb(c.hex)}\` | \`${c.textColor || "#2A2728"}\` | ${c.usage} |`
   ).join("\n");
 
-  const mainPaletteRows = MAIN_SWATCH_HIGHLIGHTS.map(
-    (m) => `| ${m.role} | \`${m.hex}\` | \`${hexToRgb(m.hex)}\` | ${m.textPairing} |`
+  const corePaletteRows = CORE_BRAND_PALETTE.map(
+    (m) => `| ${m.priority} | ${m.role} | \`${m.hex}\` | \`${m.rgb}\` | ${m.rule} |`
   ).join("\n");
 
   const typoRows = TYPOGRAPHY_TOKENS.map(
@@ -161,187 +135,137 @@ export function buildBrandMarkdown(): string {
     (r) => `| \`${r.token}\` | ${r.value} | ${pxToPt(r.value)} | ${r.usage} |`
   ).join("\n");
 
-  const readyLinksRows = READY_TO_USE_RESOURCES.map(
-    (r) => `| ${r.num} | ${r.name} | ${r.url} |`
-  ).join("\n");
-
   const logoRows = LOGO_ASSETS.map(
     (l) => `| ${l.name} | ${l.surface} | ${l.usage} | ${l.url} |`
   ).join("\n");
 
   return `---
 name: carbonethics-brand-guidelines
-description: Complete CarbonEthics Brand Guidelines, Verbal Identity, Visual Tokens, Component Code, SVGs, Animations, Asset Links, and Non-Code Recreation Specs (PowerPoint, Canva, Word, PDF, Figma).
+description: Strict CarbonEthics Brand Guidelines covering verbal copywriting & glossary, official Logo & Imageries Google Drive links, high-contrast color discipline (White, Primary Navy, Ink Black, Dark Frost 800, Dark Sands 800), typography, brand architecture, and reusable UI Elements including the 3-card Leaf expand/shrink animation.
 official_website: ${OFFICIAL_LINKS.website}
 contact: ${OFFICIAL_LINKS.emailPlain}
 ---
 
-# CarbonEthics Brand Guidelines — Complete Reference & AI Skill
+# CarbonEthics Brand Guidelines — Skill & Reference
 
-> **Purpose:** This single file is the authoritative, complete CarbonEthics brand system. Use it to build web apps/UI components in code **and** to produce on-brand presentations (PowerPoint, Google Slides), designs (Canva, Figma), documents (Word), and publications (PDF) with identical consistency.
+> **How to use this skill:** Sections 1–8 define **CarbonEthics copywriting, principles, downloadable official logo & image Google Drive links, high-contrast color discipline, and typography**. Section 9 defines **reusable UI Elements** (Buttons, Cards including the 3-Card Leaf Expand/Shrink animation, Modals, Spacing & Radius)—adapt card/button text to your content while preserving the exact CarbonEthics component structure and strict visual discipline.
 
 ---
 
-## 0. Quick Compliance Checklist (Do's & Don'ts)
+## Core Compliance & Anti-AI-Slop Rules
 
 ### Always Do
 - Write the brand name strictly as **CarbonEthics** (one word, capital C and E) or **CE**.
-- Use the exact tagline verbatim without rewording: **"Your climate solution in blue carbon and beyond."**
-- Use **Public Sans** as the primary font (or **Arial** as the approved fallback in Office/Word/PowerPoint when Public Sans is unavailable).
-- Use **left alignment** as the default and **sentence case or title case** for headings and labels.
-- Anchor visual hierarchy on **Primary Navy (\`#0A3E6D\`)**, crisp **White (\`#FDFDFD\` / \`#FFFFFF\`)**, **Ink Black (\`#2A2728\`)**, and **Frost Blue (\`#BCDEED\` / \`#EAF6FD\`)**.
-- Keep layouts **simplistic, editorial, and free of AI slop**: use \`2px\` solid Navy (\`#0A3E6D\`) top section dividers, \`1px\` hairline borders (\`#D6DCE2\` / \`#E0E0E0\`), \`#BCDEED\` Frost Blue table/token headers with \`#0A3E6D\` text, and zero heavy drop shadows (shadows reserved only for floating modals).
-- Keep sidebar and section navigation **text-only (zero decorative icons)**, with Dark Frost 800 (\`#587185\`) hover on Navy sidebars.
-- Keep Copy & Download action icons **borderless and background-free** (\`16px\`, \`#0A3E6D\` on light, \`#FFFFFF\` on dark), except the \`36px\` white circular download badge at the bottom-right of Founder portraits.
-- Use **4px increments** for spacing and card corner radiuses (\`4px\` to \`80px\`).
-- Keep card hierarchy focused on **one topic per card** with a required title.
-- Ground every claim in verified, measurable impact and evidence rather than vague superlatives.
+- Use the tagline verbatim without rewording: **"Your climate solution in blue carbon and beyond."**
+- Enforce **bold, high contrast** across every layout—**White (\`#FDFDFD\` / \`#FFFFFF\`)** and **Primary Navy (\`#0A3E6D\`)** form the clear majority, supported by **Ink Black (\`#2A2728\`)**, **Dark Frost 800 (\`#587185\`)**, and **Dark Sands 800 (\`#806D48\`)**.
+- Whenever placing a CarbonEthics logo, **ALWAYS provide/reference and download from the official Logo Google Drive links in Section 4**—never invent or approximate a logo.
+- Whenever using photography/imagery, **ALWAYS source images from the official Imageries Google Drive link in Section 7**—never use generic stock photography.
+- Use **Public Sans** (downloadable in Section 6), with **Arial** as fallback when unavailable.
+- Default to **left alignment** and **sentence case or title case**.
+- Keep UI cards focused on **one topic per card** with a clean **Card Title** and zero clutter.
 
-### Never Do
+### Never Do (Strict Anti-AI-Slop Rules)
+- **Never put eyebrow tags, pills, or category labels directly above titles/headings** (e.g., never stack small badge chips like \`01 / FEATURE\` or \`ECOSYSTEM\` above a heading).
+- **Never place floating tags, status pills, or badges over photographs or card images** (let real CarbonEthics imagery remain clean and unobstructed).
+- **Never use low-contrast subtle/washed backgrounds** such as **Frost Blue 100 (\`#F4FBFC\`)** or pale pastel boxes paired with low-contrast ink—every container and text pairing must be crisp and high-contrast.
+- **Never include Founders profiles, individual founder names, or founder portrait photos** in external materials (Founder data is strictly internal to CarbonEthics).
 - Never write "Carbon Ethics", "carbonethics", "Carbonethics", or "CARBON ETHICS".
-- Never use **ALL CAPS** styling on headings, sub-headlines, labels, buttons, or table headers.
+- Never use **ALL CAPS** on headings, labels, buttons, or body copy.
 - Never use justified text alignment as default.
-- Never add decorative icons to sidebar navigation items, section titles, or callout boxes, and never put rounded borders/backgrounds around inline copy icons.
-- Never shift arrow icons horizontally on button hover; keep arrows stationary inside their circular badge while the background slides left-to-right.
-- Never use greenwashing language, unverifiable superlatives, buzzwords (*game-changer, unlock, leverage, robust, crucial, powerful*), fear/doom framing, or saviour/charity-only framing of CE.
-- Never use casual phrasing in formal government or carbon buyer contexts.
-- Never use "offset" casually where it reads as a buy-your-way-out shortcut; prefer *"high-integrity carbon credits"* or *"carbon solutions"*, and use *"offset"* only where technically accurate.
-- Never apply the leaf-shaped \`80px\` diagonal corner radius more than **once per page**, and only for rows of **exactly 3 Image cards**.
-- Never use unbranded purple/neon gradients, heavy glassmorphism everywhere, drop-shadowed stretched logos, or standalone unanchored sub-brand logos.
+- Never add decorative icons beside headings/nav links, purple/neon gradients, heavy glassmorphism everywhere, or unnecessary drop shadows.
+- Never use greenwashing, unverifiable superlatives, buzzwords (*game-changer, unlock, leverage, robust, crucial, powerful*), fear/doom framing, or saviour/charity-only framing of CE, and never misuse "offset" where *"high-integrity carbon credits"* or *"carbon solutions"* is more accurate.
+- Never use the leaf-shaped diagonal card corners more than **once per page**, and only on a row of **exactly 3 Image cards**.
 
 ---
 
-## 1. Introduction & Ready-to-Use Official Links
-
-### Preface
-**Lead statement:**
-Our brand is more than how we look. It's how we communicate and express our purpose or values. Rooted in our commitment to nature, the environment, and the communities we work alongside, the CarbonEthics identity helps us tell a consistent story about our impact and our role in shaping a better future for people and planet.
-
-**Context & usage:**
-These guidelines are the shared foundation for everything we deliver under the CarbonEthics name: how we look, feel, and sound across different touchpoints. More than a collection of rules, they are a practical reference for anyone creating, communicating, or representing CarbonEthics.
-
-Consistency gives our brand recognition; integrity gives it meaning. But remember, this is not a limitation. Use these guidelines to make informed creative decisions, explore possibilities, and bring CarbonEthics to life with confidence!
-
-### Official Channels
-- **Website:** ${OFFICIAL_LINKS.website}
-- **LinkedIn:** ${OFFICIAL_LINKS.linkedin}
-- **Instagram:** ${OFFICIAL_LINKS.instagram}
-- **Email:** ${OFFICIAL_LINKS.emailPlain}
-
-### Ready-to-Use Materials (Google Drive Links)
-| No | Resource | Official Link |
-|---|---|---|
-${readyLinksRows}
-
----
-
-## 2. Brand Foundation
+## 1. Brand Foundation (Copywriting & Glossary)
 
 ### About CarbonEthics
 CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, with deep roots in the blue carbon ecosystem. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions, developing high-quality nature-based projects that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.
 
 ### Boiler Plate
-> **Usage rule:** For consistency, use one of the three approved descriptions below rather than writing a new one each time. Pick the length that fits the space.
+> Choose the approved description length that fits your space rather than inventing a new one each time.
 
 - **Short (One line):**
   CarbonEthics is a tech-enabled ecosystem restoration company developing high-integrity, nature-based carbon projects, pioneering in blue carbon.
 - **Medium (Two to three sentences):**
   CarbonEthics is a tech-enabled ecosystem restoration company specializing in carbon project development, with deep roots in blue carbon. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.
-- **Long (Full Paragraph):**
+- **Long (Full paragraph):**
   CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions. CarbonEthics develops high-quality nature-based projects to restore the climate balance while improving the livelihood of local communities and supporting biodiversity. Founded in May 2019, we started as a not-for-profit organization and now also operate a social enterprise arm, partnering with businesses and institutions to accelerate the race to net zero.
 
-### Glossary
+### Glossary & Verbal Rules
 - **Brand name:**
   - **Approved:** \`CarbonEthics\`, \`CE\`
-  - **Do not write:** \`Carbon Ethics\`, \`carbonethics\`, \`Carbonethics\`, \`CARBON ETHICS\`
-  - If you see the name written incorrectly, correct it.
-- **Preferred terms:**
-  Blue carbon; nature-based solutions; ecosystem restoration; high-integrity carbon projects; carbon credits; carbon buyers; local communities; livelihoods; biodiversity; net zero; MRV; additionality; permanence.
-- **Use with care:**
-  "Offset" can read as a buy-your-way-out shortcut, so prefer "high-integrity carbon credits" or "carbon solutions," and use "offset" only where technically accurate. Describe impact in verified, specific terms rather than vague superlatives.
-- **Avoid:**
-  - Greenwashing language and unverifiable superlatives;
-  - Buzzwords such as *game-changer*, *unlock*, *leverage*, *robust*, *crucial*, and *powerful*;
-  - Fear or doom framing;
-  - Saviour or charity-only framing of CE;
-  - Casual phrasing in formal government or buyer contexts.
-- **Spelling and style:**
-  Keep terminology consistent across English and Bahasa Indonesia, and keep the brand name in its correct form in both languages.
+  - **Do not write:** \`Carbon Ethics\`, \`carbonethics\`, \`Carbonethics\`, \`CARBON ETHICS\` (always correct if written wrongly).
+- **Preferred terms:** Keep terminology consistent across English and Bahasa Indonesia, preserving \`CarbonEthics\` / \`CE\` in the correct form in both languages: Blue carbon; nature-based solutions; ecosystem restoration; high-integrity carbon projects; carbon credits; carbon buyers; local communities; livelihoods; biodiversity; net zero; MRV; additionality; permanence.
+- **Use with care:** "Offset" can sound like a buy-your-way-out shortcut—prefer *"high-integrity carbon credits"* or *"carbon solutions"*, and use *"offset"* only where technically accurate. State impact in verified, specific terms.
+- **Avoid:** Greenwashing and unverifiable superlatives; buzzwords (*game-changer, unlock, leverage, robust, crucial, powerful*); fear/doom framing; saviour or charity-only framing of CE; casual phrasing in formal government or buyer contexts.
 
 ---
 
-## 3. Brand Voice
+## 2. Brand Voice
 
-CarbonEthics communicates through three paired qualities. They describe as the brand voice rather than serving as slogans. Together, these qualities give CarbonEthics the personality of a **trusted, optimistic expert**: someone who understands the science, cares about people and nature, and believes meaningful action is within reach.
+CarbonEthics' 3-quality Brand Voice mark expresses the personality of a **trusted, optimistic expert**—grounded in science, caring about people and nature, and focused on constructive action:
 
-1. **Expert and reachable.**
-   We hold deep climate and ecosystem knowledge, and we make it understandable. We explain rather than impress, and we keep jargon to a minimum.
-2. **Concise and empathetic.**
-   We get to the point while keeping sight of the human and emotional weight of climate issues. We respect people's time and their feelings.
-3. **Mindful and positive.**
-   We acknowledge the urgency and complexity of the climate crisis while leaning toward what is constructive and possible. We motivate through hope rather than fear.
+1. **Expert and reachable** — Explain climate and ecosystem science clearly with minimal jargon.
+2. **Concise and empathetic** — Get to the point while respecting people's time and the human reality of climate issues.
+3. **Mindful and positive** — Acknowledge urgency without fear-mongering; motivate through credible hope.
 
 ---
 
-## 4. Key Narratives
+## 3. Key Narratives (Identity, Story & Pillars)
 
 ### Vision, Mission & Tagline
 - **Our vision:** To provide Climate Solutions that regenerate lives.
 - **Our mission:** Catalyze nature-based economies by 2030, where thriving communities and ecosystems prove that environmental healing is the foundation of lasting wealth.
 - **Our tagline (exact form — never reword):** Your climate solution in blue carbon and beyond.
-- **How to apply:** Everything we communicate traces back to these statements. The vision sets our purpose, the mission sets the 2030 goal we are working toward, and the tagline captures our distinct space: a partner rooted in blue carbon, with expertise that reaches beyond it. When you write or speak for CarbonEthics, you are helping make this vision and mission legible to the people we want to reach. Use the tagline in its exact form, "Your climate solution in blue carbon and beyond," without rewording.
+- **Principle:** Everything we communicate traces back to these statements. The vision defines our purpose, the mission sets the 2030 goal, and the tagline defines our unique space (rooted in blue carbon, reaching beyond it).
 
-### Founders & Origin Story
-- **Founders:**
-  - **Bimo Soewadji** — Chief Executive Officer
-  - **Jessica Novia** — Chief Product Officer
-  - **Innandya Kusumawardhani** — Chief Operation Officer
-  - **Official Founder Portraits Folder:** ${OFFICIAL_LINKS.foundersFolder}
-- **Story:**
-  CarbonEthics was founded in May 2019 by Bimo Soewadji, Jessica Novia, and Innandya Kusumawardhani. The three first met at the One Young World Summit 2018 in the Netherlands, where they represented their respective organizations and connected over a shared commitment to addressing one of the world's most pressing challenges: climate change. That shared purpose became the foundation of CarbonEthics.
-
-  Since then, CarbonEthics has grown into a leading ecosystem restoration company, partnering with businesses, institutions, and communities to develop high-quality nature-based climate projects across Indonesia. Through science-based restoration and long-term stewardship, we restore ecosystems, empower local communities, and support biodiversity, creating lasting value for people, nature, and the climate.
+### Company Origin Story
+CarbonEthics was founded in May 2019 in Indonesia after a shared commitment to climate action formed at the One Young World Summit 2018 in the Netherlands. Since then, CarbonEthics has grown into an ecosystem restoration company partnering with businesses, institutions, and communities to develop high-quality nature-based climate projects across Indonesia—restoring ecosystems, empowering local communities, and supporting biodiversity through science-based restoration and long-term stewardship. *(Note: Individual founder profiles are internal only and omitted from this skill.)*
 
 ### Master Narrative & Message Pillars
 - **Master narrative:**
   CarbonEthics exists to provide climate solutions that regenerate lives. The climate challenge is urgent, and one of the most effective and overlooked responses lies in nature itself, especially in blue carbon ecosystems like mangroves and seagrass that store carbon, protect coastlines, and sustain communities. CarbonEthics is a tech-enabled ecosystem restoration company that develops high-integrity, nature-based carbon projects, with deep roots in blue carbon and a community-first approach. We bring together restoration science, climate finance, and regulatory expertise so that organizations can act on climate with confidence, communities can build lasting livelihoods, and ecosystems can recover. This is our story in one line: your climate solution in blue carbon and beyond, working toward nature-based economies by 2030 where environmental healing is the foundation of lasting wealth.
-- **Editorial governance rule:**
-  Every message we publish should ladder up to this narrative. If a piece of content does not connect to it, question whether we should be saying it. Four pillars carry the narrative, most communication should reinforce at least one of them.
-
-1. **Pillar 1 — High-integrity blue carbon.**
-   We are specialists in blue carbon, and our projects are built to high standards of quality, verification, and transparency. This is what sets us apart from generalist or low-quality offerings.
-2. **Pillar 2 — Community at the core.**
-   Restoration works when the people who steward the land and sea are genuine partners. Our projects regenerate livelihoods alongside ecosystems, and communities are central to both the work and the impact.
-3. **Pillar 3 — Science, technology, and credibility.**
-   We combine restoration science, technology, MRV, and regulatory expertise to make our impact measurable and trustworthy. We can show our work.
-4. **Pillar 4 — Climate action that builds lasting value.**
-   Acting on climate through nature is not a cost with nothing in return. It restores ecosystems, strengthens communities, and supports a nature-based economy, the foundation of lasting wealth in our mission.
+- **Governance principle:** Every message published should ladder up to this Master Narrative and reinforce at least one of the 4 pillars below:
+  1. **Pillar 1 — High-integrity blue carbon:** Specialists in blue carbon built to high standards of quality, verification, and transparency—setting CE apart from generalist or low-quality offerings.
+  2. **Pillar 2 — Community at the core:** Local stewards are genuine partners; projects regenerate livelihoods alongside ecosystems.
+  3. **Pillar 3 — Science, technology, and credibility:** Restoration science, technology, MRV, and regulatory expertise make impact measurable and trustworthy.
+  4. **Pillar 4 — Climate action that builds lasting value:** Climate action through nature is not a sunken cost—it restores ecosystems, strengthens communities, and builds a nature-based economy.
 
 ---
 
-## 5. Logo System
+## 4. Logo & Mandatory Asset Links
 
-- **Master Logo Folder:** ${OFFICIAL_LINKS.logoFolder}
+> **Mandatory Directive:** Whenever any output uses a CarbonEthics logo (websites, decks, documents, code, or design specs), **ALWAYS include and download from the official Google Drive links below** for each matching variant. Never recreate a custom SVG logo from memory or omit the Drive source links.
 
-| Official Logo Name | Recommended Surface | Usage | Direct Download Link |
+- **Master Logo Folder (All Variants):** ${OFFICIAL_LINKS.logoFolder}
+
+| Official Logo Name | Recommended Surface | When to Use | Direct Google Drive Download Link |
 |---|---|---|---|
 ${logoRows}
 
 ### Logo Usage Rules
-- Always maintain aspect ratio; never stretch, skew, rotate, or apply unapproved colors/drop shadows.
-- Always pair **Navy logos** on white/light backgrounds and **White logos** on Primary Navy (\`#0A3E6D\`) or dark, uncluttered imagery.
-- Ensure generous clear space around the logo equivalent to the height/width of the logomark leaf element.
+- Always maintain aspect ratio; never stretch, skew, rotate, or add drop shadows.
+- Pair **Navy logos** on White backgrounds and **White logos** on Primary Navy (\`#0A3E6D\`) or dark imagery.
+- Keep generous clear space around the logo (at least the height/width of the logomark leaf).
 
 ---
 
-## 6. Color System (HEX + RGB)
+## 5. Color System (High-Contrast Majority Discipline + All Tokens)
 
-### Primary / Main Brand Palette
-| Role | HEX | RGB (PowerPoint / Word / Canva) | Recommended Text Pairing |
-|---|---|---|---|
-${mainPaletteRows}
+### High-Contrast Brand Color Mindset (Mandatory)
+- **Majority Palette (Use for ~90% of any design):** Pure/crisp **White (\`#FDFDFD\`)**, **Ink Black (\`#2A2728\`)**, and **Primary Navy (\`#0A3E6D\`)**.
+- **Primary Supporting Accents (High Contrast Only):** **Dark Frost 800 (\`#587185\`)** and **Dark Sands 800 (\`#806D48\`)**.
+- **Strictly Avoid Low-Contrast Subtle Surfaces:** Do **NOT** use pale washed-out tints like **Frost Blue 100 (\`#F4FBFC\`)**, faded Frost 200, or light-grey-on-light-tint combinations as major section/card backgrounds—keep contrast decisive and sharp.
 
-### Complete Extended Color Scales (All Design Tokens)
+| Priority | Primary Color Role | HEX | RGB (PowerPoint / Word / Canva) | Usage & Contrast Rule |
+|---|---|---|---|---|
+${corePaletteRows}
+
+### Complete Color Scales (Full Reference Table)
+> Even when referencing light/mid stops in technical tokens below, verify strong contrast with Ink Black (\`#2A2728\`) or Primary Navy (\`#0A3E6D\`), and prefer **White, Primary Navy, Ink Black, Dark Frost 800, and Dark Sands 800** for primary UI and slides.
+
 | Token | Category | Name | HEX | RGB | Paired Text | Usage |
 |---|---|---|---|---|---|---|
 ${colorRows}
@@ -388,128 +312,69 @@ ${colorRows}
 
 ---
 
-## 7. Typography System (\`px\` + \`pt\`)
+## 6. Typography System
 
-- **Primary Typeface:** **Public Sans** (Weights: 300 Light, 400 Regular, 500 Medium, 600 SemiBold, 700 Bold)
-- **Download Font Folder:** ${OFFICIAL_LINKS.fontFolder}
+- **Primary Font:** **Public Sans** (300 Light, 400 Regular, 500 Medium, 600 SemiBold, 700 Bold)
+- **Download Font (Google Drive):** ${OFFICIAL_LINKS.fontFolder}
 
-### Mandatory Typography Rules
-1. **Font fallback:** If the primary typeface (\`Public Sans\`) is unavailable, use **Arial** as the alternative.
-2. **Text alignment:** Left alignment as the default, avoid justified text. Centre and right alignment may be used occasionally, depending on the design intention.
-3. **Capitalisation:** Avoid using all caps. Use sentence case or title case to maintain readability and a consistent brand expression.
+### Mandatory Font Usage Rules
+1. **Font fallback:** If \`Public Sans\` is unavailable, use **Arial** as the approved fallback.
+2. **Text alignment:** Left-aligned by default; avoid justified text. Center or right alignment may be used intentionally in specific components.
+3. **Capitalisation:** Avoid \`ALL CAPS\`. Always use sentence case or title case.
 
-### 16 Strict Typography Tokens
+### 16 Typography Types & Tokens
 | Token | CSS Class | Web Size (\`px\`) | Slide/Print (\`pt\`) | Weight | Line Height | Letter Spacing | Usage |
 |---|---|---|---|---|---|---|---|
 ${typoRows}
 
 ---
 
-## 8. Imageries & Curated Photo Library
+## 7. Imageries (Mandatory Curated Photo Source)
 
-- **CarbonEthics Image Assets (Curated Photos):** https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S
-- **Photography Direction:** Prioritize authentic, un-staged photography of real people, restored blue carbon ecosystems, coastal mangrove nurseries, community livelihoods, biodiversity, and field monitoring across Indonesia rather than generic stock visuals.
+> **Mandatory Directive:** Whenever any deliverable needs photography (hero photos, card thumbnails, brochures, decks, or web UI), **ALWAYS source and reference real photographs directly from the official CarbonEthics Image Assets Google Drive link below**—never invent external image URLs or use generic stock photos.
 
----
-
-## 9. Brand Architecture
-
-### Organizational Ecosystem Principle
-All initiatives and digital products operate under the **CarbonEthics master brand** as extensions rather than independent standalone logos. Each initiative or digital product is identified through a typographic lockup alongside the CarbonEthics logo, preserving the strength and recognition of the master brand.
-
-### Logo Grid Construction Rules
-1. **Vertical Lockup:**
-   - The divider line matches the width of the CarbonEthics logotype.
-   - The divider line uses the same stroke weight as the "Organization Ecosystem" logotype.
-   - The maximum width of the project name extends one "C" width beyond the CarbonEthics logotype on each side.
-   - The Organization Ecosystem name uses a letter spacing value of \`50\` (\`0.05em\`).
-   - Always presented in **Title Case**.
-2. **Horizontal Lockup:**
-   - The divider line matches the width of the "E" in the CarbonEthics logotype.
-   - The divider line uses the same stroke weight as the Organization Ecosystem name.
-   - The maximum width of the Organization Ecosystem name must not exceed the width of the CarbonEthics logo.
-   - Letter spacing value of \`50\` (\`0.05em\`), always in **Title Case**.
-3. **Stacked Lockup:**
-   - The divider line matches the height of the Organization Ecosystem name.
-   - The divider line uses the same stroke weight as the Organization Ecosystem name.
-   - The leading between the two lines of the Organization Ecosystem name is \`1/2\` of the CarbonEthics logotype height.
-   - Letter spacing value of \`50\` (\`0.05em\`), always in **Title Case**.
-
-### Official Initiatives & Digital Products
-- **Carbon Policy Lab (Initiative Project):** Research and advisory unit supporting businesses, policymakers, and advocates on climate policy, legal compliance enhancement, and carbon regulatory studies.
-- **Falcon (Digital Product — DMRV):** CarbonEthics' aerial-perspective DMRV monitoring platform built around 4 core capabilities:
-  1. *Sharp vision* — Detecting and documenting landscape changes with high-resolution aerial data.
-  2. *Precision* — Generating consistent, measurable evidence for monitoring credibility.
-  3. *Speed* — Frequent, responsive monitoring closer to real time.
-  4. *Clarity* — Turning spatial and environmental data into clear evidence for reporting and verification.
-- **Digital Monitoring Dashboard (Digital Product):** Live view of planting and monitoring data from CSR sites bridging field activities with clients for transparent progress tracking and report downloads.
-- **Internal Dashboard (Digital Product):** Centralizes internal workflows and operational information across CarbonEthics teams as a single source of truth.
-- **Petani App (Digital Product):** Mobile app supporting CSR mangrove farmers in collecting and submitting field planting data that feeds into the Digital Monitoring Dashboard.
+- **CarbonEthics Image Assets (Curated Photos Google Drive):** ${OFFICIAL_LINKS.imageriesFolder}
+- **Visual Direction:** Use authentic, un-staged photographs of coastal communities, mangrove nurseries, restored blue carbon ecosystems, field monitoring, and local livelihoods across Indonesia. **Never overlay category chips, badges, or tags on top of photos.**
 
 ---
 
-## 10. UI Elements — Code, SVGs, Animations & Visual Recipes
+## 8. Brand Architecture (Overview)
 
-### 10.1 Buttons & Interactive Links
+- **Core Principle:** Initiatives and digital products are extensions of the **CarbonEthics master brand**—they pair typographically with the CarbonEthics logo (Title Case) rather than forming independent standalone brands.
+- **Official Ecosystem Initiatives & Digital Products:**
+  - **Carbon Policy Lab** — Climate policy research and regulatory advisory unit.
+  - **Falcon** — Aerial-perspective DMRV monitoring platform (*Sharp vision, Precision, Speed, Clarity*).
+  - **Digital Monitoring Dashboard** — Client portal for transparent CSR planting data, geotags, and downloadable reports.
+  - **Internal Dashboard** — Operational workspace centralizing internal workflows.
+  - **Petani App** — Mobile field app enabling coastal farmers to record and submit planting data.
 
-#### Dimensions & Archetypes (Exact Project Specs)
-- **ArrowButton Dimensions:** Standard \`pl-5 pr-4 py-3\` (\`~48–52px\` height), Border Radius \`17px\` (compact \`h-[44px]\` with \`16px\` radius), Typography \`Public Sans 15–16px SemiBold\` (compact \`14px\`), \`28px × 28px\` circular arrow badge (\`18px\` SVG arrow, \`stroke-width: 2\`).
-- **4 Button Variants (\`ArrowButton\`):**
-  1. **\`navy\` / \`frost\` (Primary Solid):** Fill \`#0A3E6D\`, Border \`1px #0A3E6D\`, Text \`#FFFFFF\`. Hover sweeps White \`#FFFFFF\` fill left-to-right via GPU \`scaleX(0 -> 1)\` from \`origin-left\` with hidden rest visibility (\`300ms cubic-bezier(0.22,1,0.36,1)\`) and flips text to \`#0A3E6D\`. Arrow circle flips from White circle + Navy arrow to Navy circle + White arrow (arrow stays stationary).
-  2. **\`outline\` (On Dark):** Transparent fill, Border \`1px #FFFFFF\`, Text \`#FFFFFF\`. Hover slides White \`#FFFFFF\` fill left-to-right and flips text to \`#0A3E6D\`.
-  3. **\`secondary\` (On Light):** Fill \`#FFFFFF\`, Border \`transparent\` (or \`1px #0A3E6D\` when outlined), Text \`#0A3E6D\`. Hover slides Navy \`#0A3E6D\` fill left-to-right and flips text to \`#FFFFFF\`.
-  4. **Text Button (Inline Links):** Text \`#0A3E6D\`, with either \`underline-fill-link\` (1px bottom line expands upward to 100% fill on hover, flipping text white) or \`underline-appear-link\` (0% -> 100% left-to-right 1px underline on hover).
+---
 
-#### Form Inputs & Dropdown States (\`38px\` Height, \`8px\` Radius)
-- **Geometry:** Height \`38px\`, Padding \`8px 16px\`, Radius \`8px\`, Input text \`14px Medium\` (\`type.body3.medium\`), Label above \`12px Regular\` (\`type.label.regular\`, \`#403B3C\`).
-- **5 Strict States:**
-  - **Default:** \`border: 1px solid #E0E0E0\`, \`bg: #FDFDFD\`, \`text: #2A2728\`
-  - **Active / Focus:** \`border: 2px solid #0A3E6D\`, \`bg: #FDFDFD\`, label \`#0A3E6D\`
-  - **Disabled:** \`border: 1px solid #E0E0E0\`, \`bg: #E0E0E0\`, \`text: #706E6B\`
-  - **Success:** \`border: 1px solid #5EB7A9\`, \`text: #5EB7A9\`
-  - **Error:** \`border: 1px solid #BC787A\`, \`text: #BC787A\`
+## 9. UI Elements (Component Styles, Interactions & Reusable Code)
 
-#### Inline SVG Assets (Copy-Paste Ready)
+> **Note:** Example titles and copy inside buttons and cards show **component shape, hierarchy, and interaction**. Always replace placeholder copy with context-appropriate text, keep **no eyebrow tags above titles**, **no tags over images**, and enforce **high-contrast Navy/White/Dark Frost 800/Dark Sands 800** colors.
+
+### 9.1 Buttons (4 Variants)
+
+1. **Primary Button:** Solid Navy (\`#0A3E6D\`) fill with crisp White text; sweeps smoothly left-to-right into a White fill with Navy text on hover. Supports **Arrow** (with circular badge) or **No Arrow**.
+2. **Secondary Button:** Crisp White (\`#FFFFFF\`) fill with Navy (\`#0A3E6D\`) text for light backgrounds; sweeps smoothly left-to-right into a Navy fill with White text on hover. Supports **Arrow** or **No Arrow**.
+3. **Outline Button:** Transparent fill with White outline & White text for Navy/dark backgrounds; sweeps left-to-right into solid White with Navy text on hover. Supports **Arrow** or **No Arrow**.
+4. **Text Button (Link):** Inline Navy (\`#0A3E6D\`) link with optional right arrow:
+   - **With underline at rest (\`underline-fill-link\`):** Bottom underline fills upward to a Navy highlight block with white text on hover.
+   - **Clean at rest (\`underline-appear-link\`):** Underline slides smoothly left-to-right on hover.
+
 \`\`\`html
-<!-- Right Arrow SVG (inside 28px ArrowButton circle or 32px index circle) -->
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M5 12h14M12 5l7 7-7 7" />
-</svg>
-
-<!-- Up Arrow SVG -->
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 19V5M5 12l7-7 7 7" />
-</svg>
-
-<!-- Down Arrow SVG -->
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 5v14M19 12l-7 7-7-7" />
-</svg>
-
-<!-- Verified Checkmark SVG (Outline Feature Cards) -->
-<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5EB7A9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M20 6 9 17l-5-5" />
-</svg>
-
-<!-- Close (X) SVG (Modals) -->
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 6 6 18M6 6l12 12" />
-</svg>
-\`\`\`
-
-#### GPU-Composited Sliding Button Code (Exact \`ArrowButton\` HTML / Tailwind CSS)
-\`\`\`html
-<!-- Primary Navy ArrowButton (GPU-composited left-to-right slide, stationary arrow) -->
+<!-- Primary / Secondary / Outline Button Archetype -->
 <button
   type="button"
-  class="group relative isolate overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[15px] md:text-[16px] font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D]"
+  class="group relative isolate overflow-hidden inline-flex items-center justify-between gap-2 pl-5 pr-4 py-3 rounded-[17px] border border-[#0A3E6D] bg-[#0A3E6D] text-white text-[15px] font-semibold transition-colors duration-300 hover:text-[#0A3E6D]"
 >
   <span
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 bg-white origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]"
   ></span>
-  <span class="relative z-10 flex items-center gap-2 w-full justify-between">
-    <span>Explore Projects</span>
+  <span class="relative z-10 flex items-center gap-2">
+    <span>Action Label</span>
     <span class="w-7 h-7 rounded-full bg-white group-hover:bg-[#0A3E6D] flex items-center justify-center shrink-0 transition-colors duration-300">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-[#0A3E6D] group-hover:stroke-white transition-colors duration-300">
         <path d="M5 12h14M12 5l7 7-7 7" />
@@ -519,9 +384,8 @@ All initiatives and digital products operate under the **CarbonEthics master bra
 </button>
 \`\`\`
 
-#### Text Link Hover Animations CSS
 \`\`\`css
-/* Upward fill link (light background) */
+/* Text Button: upward fill & sliding underline */
 .underline-fill-link {
   color: #0A3E6D;
   background-image: linear-gradient(#0A3E6D 0% 100%);
@@ -533,12 +397,8 @@ All initiatives and digital products operate under the **CarbonEthics master bra
   text-decoration: none;
   transition: background-size 0.25s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s;
 }
-.underline-fill-link:hover {
-  color: #FDFDFD;
-  background-size: 100% 100%;
-}
+.underline-fill-link:hover { color: #FDFDFD; background-size: 100% 100%; }
 
-/* Sliding underline link (no underline at rest) */
 .underline-appear-link {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
@@ -548,121 +408,168 @@ All initiatives and digital products operate under the **CarbonEthics master bra
   text-decoration: none;
   transition: background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.underline-appear-link:hover {
-  background-size: 100% 1px;
-}
+.underline-appear-link:hover { background-size: 100% 1px; }
 \`\`\`
-
-#### PowerPoint / Canva / Figma Button Recreation Guide
-- **Shape:** Rounded Rectangle, height \`52px\` (\`0.54 in\` on 16:9 slides), corner radius \`20px\` (\`15pt\`).
-- **Primary Style:** Solid Fill \`#0A3E6D\` (\`RGB 10, 62, 109\`), No Shadow, Font \`Public Sans SemiBold\` (or \`Arial Bold\`) \`13.5pt–14pt\` White \`#FDFDFD\`.
-- **Arrow Badge (optional):** Right-aligned Circle \`28px × 28px\` in White \`#FFFFFF\` with centered right arrow in Navy \`#0A3E6D\` (stroke \`2pt\`).
-- **Secondary White Style:** Solid Fill \`#FFFFFF\`, Border \`1.5pt\` Solid \`#0A3E6D\`, Text \`#0A3E6D\`, Arrow Circle \`#0A3E6D\` with White arrow.
 
 ---
 
-### 10.2 Cards (Image, Outline, Usage & Specifications)
+### 9.2 Cards (Image & Outline Archetypes + Key 3-Leaf Expand/Shrink Interaction)
 
-#### Card Rules & Specifications
-- **One Topic Per Card:** Never mix unrelated topics in a single card. Every card requires a Title; media, supporting subtitle, body, and footer CTA are optional.
-- **Corner Radius Rule:** Scale in **4px increments** from \`4px\` up to \`80px\` (standard cards \`8px–16px\`, signature large cards up to \`80px\`).
-- **Leaf-Shaped Radius Rule (Strict):** Apply alternating diagonal leaf-shaped radius (**Card 1 & 3:** top-right + bottom-left rounded \`52px–80px\`, top-left + bottom-right \`0px\`; **Card 2:** top-left + bottom-right rounded \`52px–80px\`, top-right + bottom-left \`0px\`) **ONLY** for rows of **exactly 3 Image cards** highlighting high-value content, and **maximum ONCE per page**.
-- **Spacing Rule:** Outer card padding in \`4px\` increments (\`16px\`, \`24px\`, \`32px\`), internal gaps in \`4px\` increments (\`8px\`, \`12px\`, \`16px\`), grid gutter \`20px\`.
+- **Core Card Rules:** One topic per card; **Card Title is required** (support text, body copy, media, and bold CTA are optional); spacing and radiuses strictly follow **4px increments**; **never place eyebrow tags above titles or badges over photos**.
 
-#### Card Archetypes & Code Templates
+#### A. Image Cards (3 Types: Left / Middle / Right)
+1. **Left — Container Card:** Photograph (from Imageries Drive) sits cleanly at top; an overlapping crisp White card (\`#FDFDFD\`, \`#E0E0E0\` outline) sits below with **Card Title** (\`#2A2728\`), optional **Support Text** (\`#0A3E6D\`), short body copy, and optional bold **CTA Button** with circular right arrow.
+2. **Middle — Interactive 3-Card Leaf Row (Signature CarbonEthics Motion — Key Pattern):**
+   Used on a **row of 3 Image cards** (max **1× per page**), featuring alternating diagonal leaf corners (**Card 1 & 3:** top-right + bottom-left rounded; **Card 2:** top-left + bottom-right rounded):
+   - **At rest:** Card 1 is wider (\`flex-grow: 1.6\`), Cards 2 & 3 sit at \`flex-grow: 1\`, each showing full-bleed photo with dark bottom/top scrim, white Title, and white CTA.
+   - **On hovering 1 card:** The **hovered card smoothly expands (\`flex-grow: 3.4\`)** while its image shrinks left to \`42%\` width, revealing a clean right-hand content panel (\`58%\` width) with Title, crisp high-contrast dark body copy, verified feature checkmarks, and Navy CTA. Simultaneously, the **2 non-hovered sibling cards smoothly shrink (\`flex-grow: 0.55\`)**, darken slightly, and rotate their Title vertically (\`writing-mode: vertical-rl\`) in the narrow strip!
+3. **Right — Featured Card:** Clean white bordered card with **Card Title** and concise body copy at top, plus a supporting visual/device mockup anchored flush to the bottom border.
+
+#### Signature 3-Card Leaf Expand/Shrink Row Code (React / Tailwind TSX)
+\`\`\`tsx
+// Core CarbonEthics interaction: hovering 1 leaf card expands it (flexGrow 3.4) while siblings shrink (flexGrow 0.55)
+const LEAF_RADII = [
+  "rounded-tr-[52px] rounded-bl-[52px] rounded-tl-none rounded-br-none", // Card 1 (left)
+  "rounded-tl-[52px] rounded-br-[52px] rounded-tr-none rounded-bl-none", // Card 2 (middle)
+  "rounded-tr-[52px] rounded-bl-[52px] rounded-tl-none rounded-br-none", // Card 3 (right)
+];
+
+<div
+  className="flex items-stretch gap-4 w-full h-[345px]"
+  onMouseLeave={() => setHoveredIndex(null)}
+>
+  {cards.map((item, index) => {
+    const isHovered = hoveredIndex === index;
+    const isMinimized = hoveredIndex !== null && !isHovered;
+    const flexGrow = hoveredIndex === null ? (index === 0 ? 1.6 : 1) : isHovered ? 3.4 : 0.55;
+
+    return (
+      <div
+        key={item.title}
+        onMouseEnter={() => setHoveredIndex(index)}
+        className={\`relative cursor-pointer bg-white border border-[#E0E0E0] overflow-hidden min-w-0 h-full \${LEAF_RADII[index]}\`}
+        style={{
+          flexGrow,
+          flexBasis: 0,
+          transition: "flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+      >
+        {/* Photo Layer (full width at rest -> shrinks to 42% on hover) */}
+        <div
+          className={\`absolute left-0 top-0 h-full overflow-hidden bg-[#0A3E6D] \${LEAF_RADII[index]} transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 \${isHovered ? "w-[42%]" : "w-full"}\`}
+        >
+          <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-transparent" />
+
+          {/* Resting Overlay Copy */}
+          <div className={\`absolute inset-0 p-6 flex flex-col justify-start z-20 transition-opacity duration-300 \${hoveredIndex !== null ? "opacity-0" : "opacity-100"}\`}>
+            <h4 className="text-[18px] font-medium text-white max-w-[180px]">{item.title}</h4>
+            <span className="mt-3 text-[13px] font-bold text-white inline-flex items-center gap-1.5">{item.cta} →</span>
+          </div>
+        </div>
+
+        {/* Shrunk Sibling Vertical Title */}
+        <div className={\`absolute inset-0 z-30 flex items-center justify-center pointer-events-none transition-opacity duration-500 \${isMinimized ? "opacity-100" : "opacity-0"}\`}>
+          <h4 className="text-white text-[15px] font-semibold tracking-wide drop-shadow" style={{ writingMode: "vertical-rl" }}>
+            {item.title}
+          </h4>
+        </div>
+
+        {/* Expanded Right Content Panel (high-contrast white background + Ink Black / Navy text) */}
+        <div className={\`absolute right-0 inset-y-0 w-[58%] bg-white p-6 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] \${isHovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2 pointer-events-none"}\`}>
+          <div className="flex flex-col gap-2">
+            <h4 className="text-[17px] font-semibold text-[#0A3E6D]">{item.title}</h4>
+            <p className="text-[13px] leading-[19px] text-[#2A2728]">{item.description}</p>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {item.points.map((point) => (
+              <li key={point} className="flex items-center gap-2 text-[12px] font-medium text-[#0A3E6D]">
+                <span className="w-4 h-4 rounded-full bg-[#0A3E6D] text-white inline-flex items-center justify-center text-[10px]">✓</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="text-[13px] font-bold text-[#0A3E6D]">{item.cta} →</span>
+        </div>
+      </div>
+    );
+  })}
+</div>
+\`\`\`
+
+#### B. Outline Cards (Text-First Cards, 3 Sub-Types)
+1. **Feature List Card:** Crisp white outlined card featuring optional numbered circle (\`01\`), **Card Title**, concise body copy, horizontal divider line, and verified checkmark bullet points.
+2. **Callout Card:** Minimal white outlined card pairing the CarbonEthics logomark (from Section 4 Drive link) with a prominent standalone **Card Title**.
+3. **Blur Card:** Frosted high-contrast dark-navy glass card (\`bg-[#0A3E6D]/80 backdrop-blur-md\`) over photography, displaying clean white subtitle, **Card Title**, and supporting line.
+
+#### C. Container, Featured & Outline Cards (HTML / Tailwind CSS)
 \`\`\`html
-<!-- 1. Image Container Card (overlapping content frame) -->
+<!-- Image Card (Left): Container (image top, crisp overlapping white panel below) -->
 <article class="bg-[#FDFDFD] rounded-[12px] overflow-hidden flex flex-col">
   <div class="w-full h-[155px] bg-[#0A3E6D] overflow-hidden">
     <img src="..." alt="..." class="w-full h-full object-cover" />
   </div>
   <div class="bg-[#FDFDFD] border border-[#E0E0E0] rounded-[12px] p-4 -mt-4 relative z-10 flex flex-col gap-2">
-    <h4 class="text-[15px] font-medium leading-[20px] text-[#2A2728]">Card Title</h4>
-    <span class="text-[11px] font-normal text-[#0A3E6D]">Supported Text</span>
-    <p class="text-[12px] font-light leading-[16px] text-[#403B3C]">Concise scannable description.</p>
+    <h4 class="text-[15px] font-medium text-[#2A2728]">Card Title</h4>
+    <span class="text-[11px] font-medium text-[#587185]">Support Text</span>
+    <p class="text-[12px] leading-[17px] text-[#2A2728]">Concise card body copy.</p>
     <a href="#" class="inline-flex items-center gap-1.5 pt-1 text-[12px] font-bold text-[#0A3E6D]">
-      <span>View details</span>
+      <span>CTA Button</span>
       <span class="w-4 h-4 rounded-full bg-[#0A3E6D] text-white inline-flex items-center justify-center">→</span>
     </a>
   </div>
 </article>
 
-<!-- 2. Outline Feature List Card -->
+<!-- Image Card (Right): Featured Visual Below -->
+<article class="bg-[#FDFDFD] border border-[#E0E0E0] rounded-[10px] pt-4 px-4 pb-0 flex flex-col justify-between overflow-hidden">
+  <div class="flex flex-col gap-1">
+    <h4 class="text-[15px] font-medium text-[#0A3E6D]">Card Title</h4>
+    <p class="text-[12px] text-[#2A2728]">Concise description above the anchored visual.</p>
+  </div>
+  <img src="..." alt="..." class="mt-4 w-full object-contain object-bottom" />
+</article>
+
+<!-- Outline Card: Feature List (high-contrast white card, divider, checkmark points) -->
 <article class="bg-[#FDFDFD] border border-[#E0E0E0] rounded-[14px] p-5 flex flex-col gap-3.5">
   <div class="w-6 h-6 rounded-full border border-[#0A3E6D] text-[#0A3E6D] text-[11px] flex items-center justify-center">01</div>
   <h4 class="text-[15px] font-medium text-[#0A3E6D]">Card Title</h4>
-  <p class="text-[12px] font-light text-[#403B3C]">Concise card body copy.</p>
+  <p class="text-[12px] text-[#2A2728]">Concise card body copy.</p>
   <hr class="border-[#E0E0E0]" />
   <ul class="flex flex-col gap-1.5">
-    <li class="flex items-center gap-2 text-[11px] text-[#2A2728]">
-      <span class="w-3.5 h-3.5 rounded-full bg-[#E5FCFA] text-[#5EB7A9] inline-flex items-center justify-center">✓</span>
-      <span>Verified feature point</span>
+    <li class="flex items-center gap-2 text-[11.5px] text-[#2A2728]">
+      <span class="w-4 h-4 rounded-full bg-[#0A3E6D] text-white inline-flex items-center justify-center text-[10px]">✓</span>
+      <span>Feature point text</span>
     </li>
   </ul>
 </article>
 
-<!-- 3. Leaf-Shaped Overlay Card (use ONLY in 3-card row, max 1x per page; Card 1 & 3 use tr+bl, Card 2 uses tl+br) -->
-<article class="relative h-[315px] rounded-tr-[52px] rounded-bl-[52px] rounded-tl-none rounded-br-none overflow-hidden bg-[#E9F6FE]">
-  <img src="..." alt="..." class="w-full h-full object-cover" />
-  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 flex flex-col justify-between text-white">
-    <div>
-      <h4 class="text-[20px] font-normal text-[#FDFDFD]">Card Title</h4>
-      <p class="text-[12px] font-light text-[#FDFDFD]">Short summary overlay.</p>
-    </div>
-    <span class="text-[13px] font-bold">CTA Button →</span>
-  </div>
+<!-- Outline Card: Callout & Blur -->
+<article class="bg-[#FDFDFD] border border-[#E0E0E0] rounded-[12px] p-6 flex flex-col gap-3">
+  <img src="..." alt="CarbonEthics Logomark" class="w-8 h-8 object-contain" />
+  <h4 class="text-[18px] font-medium text-[#0A3E6D]">Card Title</h4>
 </article>
 
-<!-- 4. Frosted Blur Card (over photography) -->
-<div class="bg-white/20 backdrop-blur-md border border-white/60 rounded-[10px] p-4 text-[#FDFDFD]">
-  <span class="text-[11px]">Card Subtitle</span>
+<div class="bg-[#0A3E6D]/80 backdrop-blur-md border border-white/40 rounded-[10px] p-4 text-[#FDFDFD]">
+  <span class="text-[11px] text-white/90">Card Subtitle</span>
   <h4 class="text-[20px] font-medium">Card Title</h4>
-  <span class="text-[11px]">Supporting Text</span>
-</div>
-\`\`\`
-
-#### PowerPoint / Canva / Slides Card Recreation Guide
-- **Image Container Card:** Place photo rectangle on top (rounded top corners \`12px\`); overlap a White \`#FDFDFD\` rounded rectangle (\`12px\` radius, \`1pt\` \`#E0E0E0\` border) slightly upward over the bottom \`16px\` of the photo. Keep internal padding \`16–20px\`.
-- **Outline Card:** White rectangle (\`#FDFDFD\`), \`1pt\` border \`#E0E0E0\`, \`12–14px\` corner radius, no heavy drop shadow. Optional \`24px\` Navy outline circle badge (\`01\`) at top-left, \`1pt #E0E0E0\` horizontal rule, and \`#E5FCFA\` circle bullets with \`#5EB7A9\` checkmarks.
-- **Leaf Card (3-up Hero only):** Use a 2-opposite-corners rounded shape (\`52–64px\` / \`39–48pt\`) alternating across the 3 cards (Card 1 & 3: top-right + bottom-left rounded; Card 2: top-left + bottom-right rounded) with a dark bottom gradient overlay for crisp \`#FDFDFD\` white text legibility.
-
-#### Editorial Section & Numbered Index Pattern (Matching This Project)
-- **Section Top Divider:** Every major section starts with a \`2px\` solid Navy (\`#0A3E6D\`) top border + \`20px\` top padding, followed by a clean title in \`#0A3E6D\` (no decorative icons, no ALL CAPS).
-- **Numbered Index / Pillar Pattern:** Large muted tabular watermark numerals (\`01\`–\`08\`) at \`7%\` Navy (\`#0A3E6D\`) on light cards or \`11%\` White on Navy cards, paired with crisp \`1px\` \`#D6DCE2\` dividers and Navy hover inversion (\`bg-[#0A3E6D]\` + white text). In PowerPoint/Slides, place \`01\`–\`04\` at \`48–72pt\` Bold in \`#E8EEF4\` behind clean left-aligned text without shadows.
-
----
-
-### 10.3 Modals (Navy & White Variants)
-
-#### Variants & Usage
-- **Backdrop Overlay:** \`rgba(64, 59, 60, 0.60)\` with \`backdrop-filter: blur(6px)\`.
-- **Modal Surface:** Border radius \`16px\`, soft elevation shadow \`0 10px 12px -2px rgba(16, 24, 40, 0.08)\`.
-- **Navy Variant (\`#0A3E6D\`):** High-emphasis brand dialogs (e.g., *Keep in Touch*, *Action Feedback* confirmations) with white header text \`#FDFDFD\`, circular white icon badges, and white/outline action buttons.
-- **White Variant (\`#FFFFFF\`):** Structured multi-step dialogs (e.g., *Task Completion* / Checkout flows) with \`#2A2728\` header, \`#0A3E6D\` primary CTA, and subtle \`#F8FAFC\` / \`#EAF6FD\` summary pane.
-- **When to Use:**
-  - *Task Completion:* Critical tasks requiring completion or explicit dismissal before returning to the workflow.
-  - *Action Feedback:* Immediate system feedback confirming success, reporting errors, or displaying important status updates.
-
-#### Reference Modal Code (HTML / Tailwind CSS)
-\`\`\`html
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(64,59,60,0.6)] backdrop-blur-[6px]">
-  <div class="w-full max-w-[540px] bg-white rounded-[16px] border border-[#E0E0E0] shadow-xl overflow-hidden">
-    <div class="px-6 py-5 border-b border-[#E0E0E0] flex items-center justify-between">
-      <h3 class="text-[20px] font-semibold text-[#0A3E6D]">Modal Title</h3>
-      <button type="button" aria-label="Close" class="p-1 text-[#403B3C] hover:text-[#0A3E6D]">✕</button>
-    </div>
-    <div class="p-6 text-[15px] leading-[1.68] text-[#2A2728]">
-      Modal content and form or confirmation details.
-    </div>
-  </div>
+  <span class="text-[11px] text-white/90">Supporting Text</span>
 </div>
 \`\`\`
 
 ---
 
-### 10.4 Spacing & Corner Radius Scales
+### 9.3 Modals (Navy & White Variants)
 
-#### 13 Spacing Increments (8pt / 4px Grid)
+- **Backdrop:** Blurred dark scrim (\`rgba(64, 59, 60, 0.50–0.60)\` + \`backdrop-blur-[6px]\`).
+- **Navy Variant:** Solid Navy \`#0A3E6D\` branded header frame paired with rounded white form container below.
+- **White Variant:** Crisp White \`#FDFDFD\` dialog container (\`16px\` corner radius, \`#E0E0E0\` dividers, \`#0A3E6D\` primary CTA).
+- **When to use:** *Task Completion* (critical multi-step workflows) and *Action Feedback* (success confirmations or status updates).
+
+---
+
+### 9.4 Spacing & Corner Radius Scales
+
+#### 13 Spacing Increments (4px Grid)
 | Token | Pixels (\`px\`) | Rem | Slide/Print (\`pt\`) | Usage |
 |---|---|---|---|---|
 ${spacingRows}
@@ -674,18 +581,15 @@ ${radiusRows}
 
 ---
 
-## 11. Non-Code Translation Cheat Sheet (PowerPoint, Google Slides, Canva, Word, PDF)
+## 10. Non-Code Translation Guide (PowerPoint, Google Slides, Canva, Word, PDF)
 
-| Element | PowerPoint / Google Slides (16:9) | Canva / Figma | Word / PDF Documents |
+| Element | PowerPoint / Google Slides (16:9) | Canva / Figma | Word / PDF |
 |---|---|---|---|
-| **Canvas Background** | Pure White \`#FFFFFF\` or Primary Navy \`#0A3E6D\` (for covers/dividers) | \`#FFFFFF\` / \`#FAF9F9\` / \`#0A3E6D\` | Pure White \`#FFFFFF\` |
-| **Font Family** | \`Public Sans\` (install from Drive link) or fallback \`Arial\` | \`Public Sans\` (built-in on Canva & Google Fonts) | \`Public Sans\` or \`Arial\` fallback |
-| **Slide / Page Title** | \`26–32pt\` Bold, \`#0A3E6D\` or \`#2A2728\`, Sentence/Title Case | \`34–48px\` Bold, \`#2A2728\` | \`20–24pt\` Bold, \`#0A3E6D\` |
-| **Section Rule** | \`1.5pt–2pt\` Solid Navy \`#0A3E6D\` top divider line | \`2px\` Navy \`#0A3E6D\` line | \`1.5pt\` Navy \`#0A3E6D\` rule |
-| **Body Copy** | \`11.5–13.5pt\` Regular, \`#2A2728\`, Left-aligned, 1.4–1.6 line spacing | \`15–16px\` Regular, \`#2A2728\` | \`10.5–11.5pt\` Regular, \`#2A2728\`, Left-aligned |
-| **Tables** | Header fill \`#0A3E6D\` (White bold text) OR Frost \`#BCDEED\` (Navy bold text); alternating White \`#FFFFFF\` & Frost \`#EAF6FD\` rows | Same Navy/Frost alternating row table system | Same alternating White & Frost \`#EAF6FD\` rows, \`0.75pt #D6DCE2\` borders |
-| **Highlight Callouts** | Fill Frost \`#BCDEED\` (\`RGB 188, 222, 237\`) or \`#EAF6FD\` with Navy \`#0A3E6D\` text | Rounded \`12px\` fill \`#BCDEED\` / \`#EAF6FD\` | Shaded box \`#EAF6FD\` or \`#BCDEED\`, Navy text |
-| **Footer Pattern** | \`CarbonEthics\` + vertical divider + \`Document Title\` (left, Navy \`9–10pt\`) + Page Number (right) | Logo Navy + \`www.carbonethics.co\` | \`CarbonEthics\` + vertical divider + \`Document Title\` + page number |
+| **Color & Contrast Rule** | Majority **White (\`#FDFDFD\`)** & **Primary Navy (\`#0A3E6D\`)** + **Ink Black (\`#2A2728\`)**, accented strictly with high-contrast **Dark Frost 800 (\`#587185\`)** & **Dark Sands 800 (\`#806D48\`)**. Never use washed pastel backgrounds with weak text. | Same crisp high-contrast palette | Pure White canvas, Navy \`#0A3E6D\` headers, Ink Black \`#2A2728\` text |
+| **Font Family** | **Public Sans** (from Section 6 Drive link) or **Arial** fallback | **Public Sans** | **Public Sans** or **Arial** fallback |
+| **Typography & Anti-Slop** | Hero/Section Title \`24–33pt\`; Card Title \`15–18pt\`; Body \`10.5–13.5pt\` (Left-aligned, no ALL CAPS, **never place eyebrow tags above titles**) | Same scale & zero eyebrow-tag clutter | Title \`20–24pt\` Bold \`#0A3E6D\`; Body \`10.5–11.5pt\` \`#2A2728\` |
+| **Buttons & Cards** | Rounded rectangle buttons (Primary = Solid \`#0A3E6D\` + white text; Secondary = White + Navy); Image Container & Outline Feature cards matching Section 9; **never put tags/badges over photos** | Interactive web embeds can apply the 3-Leaf Expand/Shrink pattern from Section 9.2 | Crisp \`1pt #E0E0E0\` White callout/feature frames; no heavy drop shadows |
+| **Mandatory Logo & Photo Sources** | **Always download and insert real logos from Section 4 Drive links and photos from Section 7 Drive link** | Same official Google Drive links | Navy logo on White pages, White logo on Navy covers |
 `;
 }
 

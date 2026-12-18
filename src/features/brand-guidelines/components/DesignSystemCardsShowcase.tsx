@@ -108,7 +108,7 @@ export default function DesignSystemCardsShowcase() {
 
       {/* ================= 1. VARIANTS (Overview Section with Gray Background Container) ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">
-        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+        <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
           Variants
         </h2>
 
@@ -198,7 +198,7 @@ export default function DesignSystemCardsShowcase() {
       {/* ================= 2. IMAGE SECTION (Container, Overlay, Featured) ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
             Image
           </h2>
           <p className="text-[14px] sm:text-[15px] font-light leading-relaxed text-[#2A2728] max-w-3xl">
@@ -447,7 +447,7 @@ export default function DesignSystemCardsShowcase() {
       {/* ================= 3. OUTLINE SECTION (Feature List, Callout, Blur) ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
             Outline
           </h2>
           <p className="text-[14px] sm:text-[15px] font-light leading-relaxed text-[#2A2728] max-w-3xl">
@@ -580,7 +580,7 @@ export default function DesignSystemCardsShowcase() {
       {/* ================= 4. USAGE SECTION ================= */}
       <div className="w-full flex flex-col gap-8 sm:gap-10">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
             Usage
           </h2>
           <p className="text-[14px] sm:text-[15px] font-light leading-relaxed text-[#2A2728] max-w-3xl">
@@ -752,7 +752,7 @@ export default function DesignSystemCardsShowcase() {
       {/* ================= 5. CONTENT FLEXIBILITY SECTION ================= */}
       <div className="w-full flex flex-col gap-4 sm:gap-5">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
             Content Flexibility
           </h2>
           <div className="flex flex-col gap-2 text-[14px] sm:text-[15px] font-light leading-relaxed text-[#2A2728] max-w-3xl">
@@ -857,7 +857,7 @@ export default function DesignSystemCardsShowcase() {
       {/* ================= 6. SPECIFICATIONS SECTION (Corner Radius & Spacing) ================= */}
       <div className="w-full flex flex-col gap-8 sm:gap-10">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#2A2728]">
+          <h2 className="text-[24px] sm:text-[28px] font-normal leading-[1.25] tracking-[-0.005em] text-[#0A3E6D]">
             Specifications
           </h2>
         </div>

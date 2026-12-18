@@ -84,9 +84,12 @@ export default function BrandGuidelinesHomePage() {
     <div className="w-full flex flex-col pb-8">
       {/* Main Title (no sub-headline, no icon) */}
       <header className="mb-6 sm:mb-7">
-        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#2A2728]">
+        <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
           CarbonEthics Brand Guidelines
         </h1>
+        <p className="text-[13.5px] sm:text-[14px] font-medium text-[#587185] mt-2">
+          Last updated December 2026
+        </p>
       </header>
 
       {/* Widescreen Hero Image (below main title, matching /key-narratives framing) */}
@@ -131,7 +134,7 @@ export default function BrandGuidelinesHomePage() {
             href={DOWNLOAD_LOGO_LINK.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group lg:col-span-4 relative isolate overflow-hidden flex flex-col justify-between gap-8 min-h-[190px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
+            className="group lg:col-span-4 relative isolate overflow-hidden flex flex-col justify-between gap-6 min-h-[210px] sm:min-h-[220px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
           >
             <span
               aria-hidden="true"
@@ -145,17 +148,32 @@ export default function BrandGuidelinesHomePage() {
               <CircleRightArrow inverted />
             </div>
 
-            <span
+            <div
               aria-hidden="true"
-              className="pointer-events-none select-none relative z-10 self-end -mb-3 sm:-mb-4 text-[132px] sm:text-[152px] font-bold leading-none tracking-[-0.05em] tabular-nums text-white/[0.11] group-hover:text-[#0A3E6D]/[0.09] transition-colors duration-300"
+              className="pointer-events-none select-none relative z-10 self-start -ml-2 -mb-2 w-[112px] h-[115px] sm:w-[132px] sm:h-[136px]"
             >
-              01
-            </span>
+              <Image
+                src="/logo/LogoWhite-cropped.png"
+                alt=""
+                width={1041}
+                height={1072}
+                unoptimized
+                className="w-full h-full object-contain opacity-[0.16] group-hover:opacity-0 transition-opacity duration-300"
+              />
+              <Image
+                src="/logo/LogoBlue-cropped.png"
+                alt=""
+                width={1041}
+                height={1072}
+                unoptimized
+                className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-[0.14] transition-opacity duration-300"
+              />
+            </div>
           </a>
 
           {/* Secondary Resource Index: 7 crisp interactive rows (GPU-composited left-to-right slide) */}
           <div className="lg:col-span-8 rounded-[14px] border border-[#0A3E6D] overflow-hidden divide-y divide-[#DCE6EE] bg-white flex flex-col">
-            {READY_TO_USE_MATERIALS.map((item, idx) => (
+            {READY_TO_USE_MATERIALS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
@@ -168,15 +186,8 @@ export default function BrandGuidelinesHomePage() {
                   className="pointer-events-none absolute inset-0 bg-[#0A3E6D] origin-left scale-x-0 invisible group-hover:scale-x-100 group-hover:visible [transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_300ms] group-hover:[transition:scale_300ms_cubic-bezier(0.22,1,0.36,1),visibility_0s_linear_0ms]"
                 />
 
-                <span className="relative z-10 text-[14.5px] sm:text-[15.5px] font-semibold truncate pr-16 sm:pr-24">
+                <span className="relative z-10 text-[14.5px] sm:text-[15.5px] font-semibold truncate min-w-0">
                   {item.label}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none z-0 absolute right-[72px] sm:right-[84px] top-1/2 -translate-y-1/2 w-[56px] sm:w-[68px] text-left text-[40px] sm:text-[48px] font-bold leading-none tracking-[-0.04em] tabular-nums text-[#0A3E6D]/[0.07] group-hover:text-white/[0.13] transition-colors duration-300"
-                >
-                  {String(idx + 2).padStart(2, "0")}
                 </span>
 
                 <div className="relative z-10 shrink-0">
