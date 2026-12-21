@@ -1,0 +1,31 @@
+{
+  "name": "@carbonethics/brand-skill",
+  "version": "1.0.0",
+  "description": "Install and sync the official CarbonEthics Brand Guidelines agent skill into VS Code / AI coding agent skill folders.",
+  "type": "module",
+  "bin": {
+    "ce-brand-skill": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Joshuacarbonethics/brand-guidelines-carbonethics.git",
+    "directory": "packages/ce-brand-skill"
+  },
+  "homepage": "https://github.com/Joshuacarbonethics/brand-guidelines-carbonethics",
+  "keywords": [
+    "carbonethics",
+    "brand-guidelines",
+    "agent-skills",
+    "ai-agent",
+    "skill",
+    "design-system"
+  ],
+  "license": "UNLICENSED"
+}

@@ -39,6 +39,8 @@ const OFFICIAL_LINKS = {
     "https://drive.google.com/drive/folders/1o2Q10wz_EZnIFWhVMpoih7LRs46KElBf",
   imageriesFolder:
     "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S",
+  iconographyFolder:
+    "https://drive.google.com/drive/folders/1Ua_F49iJzYtDSKla8Y-tX8wje3G3049X",
 } as const;
 
 const LOGO_ASSETS = [
@@ -334,6 +336,7 @@ ${typoRows}
 > **Mandatory Directive:** Whenever any deliverable needs photography (hero photos, card thumbnails, brochures, decks, or web UI), **ALWAYS source and reference real photographs directly from the official CarbonEthics Image Assets Google Drive link below**—never invent external image URLs or use generic stock photos.
 
 - **CarbonEthics Image Assets (Curated Photos Google Drive):** ${OFFICIAL_LINKS.imageriesFolder}
+- **CarbonEthics Iconography (Google Drive):** ${OFFICIAL_LINKS.iconographyFolder}
 - **Visual Direction:** Use authentic, un-staged photographs of coastal communities, mangrove nurseries, restored blue carbon ecosystems, field monitoring, and local livelihoods across Indonesia. **Never overlay category chips, badges, or tags on top of photos.**
 
 ---
