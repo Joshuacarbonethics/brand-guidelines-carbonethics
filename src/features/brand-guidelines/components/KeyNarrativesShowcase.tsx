@@ -34,21 +34,21 @@ interface FounderProfile {
 const FOUNDERS: FounderProfile[] = [
   {
     name: "Bimo Soewadji",
-    role: "Chief Executive Officer",
+    role: "Co-founder and Chief Executive Officer",
     image: "/images/guidelines/founder-bimo.webp",
     downloadHref: "/images/guidelines/downloads/Bimo-Soewadji-CEO-CarbonEthics.jpg",
     downloadFilename: "Bimo-Soewadji-CEO-CarbonEthics.jpg",
   },
   {
     name: "Jessica Novia",
-    role: "Chief Product Officer",
+    role: "Co-founder and Chief Product Officer",
     image: "/images/guidelines/founder-jessica.webp",
     downloadHref: "/images/guidelines/downloads/Jessica-Novia-CPO-CarbonEthics.jpg",
     downloadFilename: "Jessica-Novia-CPO-CarbonEthics.jpg",
   },
   {
     name: "Innandya Kusumawardhani",
-    role: "Chief Operation Officer",
+    role: "Co-founder and Chief Operation Officer",
     image: "/images/guidelines/founder-innandya.webp",
     downloadHref: "/images/guidelines/downloads/Innandya-Kusumawardhani-COO-CarbonEthics.jpg",
     downloadFilename: "Innandya-Kusumawardhani-COO-CarbonEthics.jpg",

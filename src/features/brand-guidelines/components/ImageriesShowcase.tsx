@@ -10,6 +10,9 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const CURATED_PHOTOS_URL =
   "https://drive.google.com/drive/folders/19a1uGHN8N3zUf3LkFTdBBxV9rLYoOc9S";
 
+const ICONOGRAPHY_URL =
+  "https://drive.google.com/drive/folders/1Ua_F49iJzYtDSKla8Y-tX8wje3G3049X";
+
 export default function ImageriesShowcase() {
   return (
     <MotionConfig reducedMotion="user">
@@ -53,15 +56,25 @@ export default function ImageriesShowcase() {
               </p>
             </div>
 
-            <div className="shrink-0">
+            <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto">
               <ArrowButton
                 variant="navy"
                 href={CURATED_PHOTOS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="!rounded-[16px] h-[44px] !text-[14px] whitespace-nowrap"
+                className="!rounded-[16px] h-[44px] !text-[14px] whitespace-nowrap md:w-full"
               >
                 <span>Curated Photos</span>
+              </ArrowButton>
+
+              <ArrowButton
+                variant="secondary"
+                href={ICONOGRAPHY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="!rounded-[16px] h-[44px] !text-[14px] !border-[#0A3E6D] whitespace-nowrap md:w-full"
+              >
+                <span>Iconography</span>
               </ArrowButton>
             </div>
           </div>

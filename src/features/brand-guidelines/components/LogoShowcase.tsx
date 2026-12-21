@@ -272,7 +272,7 @@ export default function LogoShowcase() {
       <div>
         <div className="mb-3.5">
           <h2 className="text-[18px] sm:text-[20px] text-[#0A3E6D] font-semibold">
-            Logomark &amp; Standalone Symbol Variants
+            Logomark
           </h2>
           <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-gray-600 mt-0.5 max-w-2xl">
             Independent brand symbol engineered for social avatars, app icons, favicons, watermarks, or minimal compact applications.
