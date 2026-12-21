@@ -69,7 +69,8 @@ const NAV_ITEMS: NavItem[] = [
       { id: "buttons", label: "Buttons", href: "/ui-elements#buttons" },
       { id: "cards", label: "Cards", href: "/ui-elements#cards" },
       { id: "modals", label: "Modals", href: "/ui-elements#modals" },
-      { id: "spacing-radius", label: "Spacing & Radius", href: "/ui-elements#spacing-radius" },
+      { id: "spacing", label: "Spacing", href: "/ui-elements#spacing" },
+      { id: "corner-radius-scale", label: "Corner Radius Scale", href: "/ui-elements#corner-radius-scale" },
     ],
   },
 ];

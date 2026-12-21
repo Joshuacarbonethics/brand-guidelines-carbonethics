@@ -16,7 +16,7 @@ export interface ColorToken {
   name: string;
   usage: string;
   textColor?: string;
-  category: "Neutral" | "Navy" | "Frost Blue" | "Sands" | "Grey" | "Turquoise" | "Coral";
+  category: "Neutral" | "Navy" | "Frost" | "Sands" | "Grey" | "Turquoise" | "Coral";
 }
 
 export interface SpacingToken {
@@ -241,14 +241,14 @@ export const COLOR_TOKENS: ColorToken[] = [
     category: "Navy",
   },
 
-  // Frost Blue
+  // Frost
   {
     token: "color.frost.100",
     hex: "#F4FBFC",
     name: "Frost 100",
     usage: "Soft card surfaces, CTA card background, secondary containers",
     textColor: "#0A3E6D",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.200",
@@ -256,7 +256,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 200",
     usage: "Card hover state, light accent surfaces",
     textColor: "#0A3E6D",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.300",
@@ -264,7 +264,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 300",
     usage: "Light borders, decorative panels",
     textColor: "#0A3E6D",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.400",
@@ -272,7 +272,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 400",
     usage: "Horizontal tabs light bar, subtle badge tint",
     textColor: "#0A3E6D",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.500",
@@ -280,7 +280,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 500",
     usage: "Intermediate borders, muted icons",
     textColor: "#2A2728",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.600",
@@ -288,7 +288,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 600",
     usage: "Supporting illustration fills, secondary outlines",
     textColor: "#FDFDFD",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.700",
@@ -296,7 +296,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 700",
     usage: "Sub-interactive elements, dark frost border",
     textColor: "#FDFDFD",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.800",
@@ -304,7 +304,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 800",
     usage: "Deep frost accent, secondary headings",
     textColor: "#FDFDFD",
-    category: "Frost Blue",
+    category: "Frost",
   },
   {
     token: "color.frost.900",
@@ -312,7 +312,7 @@ export const COLOR_TOKENS: ColorToken[] = [
     name: "Frost 900",
     usage: "Frost darkest tone, muted text on light backgrounds",
     textColor: "#FDFDFD",
-    category: "Frost Blue",
+    category: "Frost",
   },
 
   // Sands

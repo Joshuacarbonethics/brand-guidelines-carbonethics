@@ -41,7 +41,7 @@ const nextConfig = {
       },
       {
         source: "/spacing-radius",
-        destination: "/ui-elements#spacing-radius",
+        destination: "/ui-elements#spacing",
         permanent: true,
       },
     ];

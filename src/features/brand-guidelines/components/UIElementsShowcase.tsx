@@ -4,7 +4,7 @@ import React from "react";
 import FormButtonsShowcase from "./FormButtonsShowcase";
 import DesignSystemCardsShowcase from "./DesignSystemCardsShowcase";
 import DesignSystemModalsShowcase from "./DesignSystemModalsShowcase";
-import SpacingRadiusVisualizer from "./SpacingRadiusVisualizer";
+import { SpacingShowcase, CornerRadiusShowcase } from "./SpacingRadiusVisualizer";
 
 export default function UIElementsShowcase() {
   return (
@@ -29,8 +29,12 @@ export default function UIElementsShowcase() {
           <DesignSystemModalsShowcase />
         </div>
 
-        <div id="spacing-radius" className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6">
-          <SpacingRadiusVisualizer />
+        <div id="spacing" className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6">
+          <SpacingShowcase />
+        </div>
+
+        <div id="corner-radius-scale" className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-6">
+          <CornerRadiusShowcase />
         </div>
       </div>
     </div>

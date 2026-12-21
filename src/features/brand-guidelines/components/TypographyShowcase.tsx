@@ -305,7 +305,7 @@ export default function TypographyShowcase() {
       <div className="mt-7 flex flex-col gap-3.5">
         <div className="flex flex-col gap-1">
           <h2 className="text-[18px] sm:text-[20px] text-[#0A3E6D] font-bold">
-            Typography in Production: About Us Hero
+            Typography in Production: Website Hero Section
           </h2>
           <p className="text-[13.5px] sm:text-[14.5px] text-gray-700 max-w-3xl leading-relaxed">
             Live implementation breakdown illustrating headline hierarchy, contrast weight pairing, and responsive leading on production surfaces.

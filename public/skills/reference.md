@@ -138,15 +138,15 @@ CarbonEthics was founded in May 2019 in Indonesia after a shared commitment to c
 | `color.white` | Neutral | White | `#FDFDFD` | `RGB(253, 253, 253)` | `#2A2728` | Background default, input bg, inverted text |
 | `color.black` | Neutral | Ink Black | `#2A2728` | `RGB(42, 39, 40)` | `#FDFDFD` | Main heading text, dark surfaces, high-contrast ink |
 | `color.navy.900` | Navy | Primary Navy | `#0A3E6D` | `RGB(10, 62, 109)` | `#FDFDFD` | Primary button bg, interactive text, primary icon, border hover |
-| `color.frost.100` | Frost Blue | Frost 100 | `#F4FBFC` | `RGB(244, 251, 252)` | `#0A3E6D` | Soft card surfaces, CTA card background, secondary containers |
-| `color.frost.200` | Frost Blue | Frost 200 | `#EAF6FD` | `RGB(234, 246, 253)` | `#0A3E6D` | Card hover state, light accent surfaces |
-| `color.frost.300` | Frost Blue | Frost 300 | `#D9F1F8` | `RGB(217, 241, 248)` | `#0A3E6D` | Light borders, decorative panels |
-| `color.frost.400` | Frost Blue | Frost 400 | `#BCDEED` | `RGB(188, 222, 237)` | `#0A3E6D` | Horizontal tabs light bar, subtle badge tint |
-| `color.frost.500` | Frost Blue | Frost 500 | `#9DC1D5` | `RGB(157, 193, 213)` | `#2A2728` | Intermediate borders, muted icons |
-| `color.frost.600` | Frost Blue | Frost 600 | `#83A9BF` | `RGB(131, 169, 191)` | `#FDFDFD` | Supporting illustration fills, secondary outlines |
-| `color.frost.700` | Frost Blue | Frost 700 | `#6E8FA6` | `RGB(110, 143, 166)` | `#FDFDFD` | Sub-interactive elements, dark frost border |
-| `color.frost.800` | Frost Blue | Frost 800 | `#587185` | `RGB(88, 113, 133)` | `#FDFDFD` | Deep frost accent, secondary headings |
-| `color.frost.900` | Frost Blue | Frost 900 | `#495F72` | `RGB(73, 95, 114)` | `#FDFDFD` | Frost darkest tone, muted text on light backgrounds |
+| `color.frost.100` | Frost | Frost 100 | `#F4FBFC` | `RGB(244, 251, 252)` | `#0A3E6D` | Soft card surfaces, CTA card background, secondary containers |
+| `color.frost.200` | Frost | Frost 200 | `#EAF6FD` | `RGB(234, 246, 253)` | `#0A3E6D` | Card hover state, light accent surfaces |
+| `color.frost.300` | Frost | Frost 300 | `#D9F1F8` | `RGB(217, 241, 248)` | `#0A3E6D` | Light borders, decorative panels |
+| `color.frost.400` | Frost | Frost 400 | `#BCDEED` | `RGB(188, 222, 237)` | `#0A3E6D` | Horizontal tabs light bar, subtle badge tint |
+| `color.frost.500` | Frost | Frost 500 | `#9DC1D5` | `RGB(157, 193, 213)` | `#2A2728` | Intermediate borders, muted icons |
+| `color.frost.600` | Frost | Frost 600 | `#83A9BF` | `RGB(131, 169, 191)` | `#FDFDFD` | Supporting illustration fills, secondary outlines |
+| `color.frost.700` | Frost | Frost 700 | `#6E8FA6` | `RGB(110, 143, 166)` | `#FDFDFD` | Sub-interactive elements, dark frost border |
+| `color.frost.800` | Frost | Frost 800 | `#587185` | `RGB(88, 113, 133)` | `#FDFDFD` | Deep frost accent, secondary headings |
+| `color.frost.900` | Frost | Frost 900 | `#495F72` | `RGB(73, 95, 114)` | `#FDFDFD` | Frost darkest tone, muted text on light backgrounds |
 | `color.sand.100` | Sands | Sand 100 | `#FDF8E5` | `RGB(253, 248, 229)` | `#675A44` | Soft warm background, light notification panels |
 | `color.sand.200` | Sands | Sand 200 | `#FAF3D4` | `RGB(250, 243, 212)` | `#675A44` | Gentle warm surfaces, hover panel tint |
 | `color.sand.300` | Sands | Sand 300 | `#F6E8BD` | `RGB(246, 232, 189)` | `#675A44` | Warm highlights, divider tint |

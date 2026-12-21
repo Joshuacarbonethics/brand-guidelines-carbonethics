@@ -231,52 +231,49 @@ export default function FormButtonsShowcase() {
           </div>
         </div>
 
-        {/* 4 Button Archetypes Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5">
-          {/* Variant 1: Primary Button */}
-          <div className="p-4 sm:p-5 rounded-[10px] border border-gray-300 bg-gray-50 flex flex-col justify-between gap-3">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[15px] text-navy-900 font-semibold">1. Primary Button</span>
-                <span className="text-xs font-mono text-gray-500 shrink-0">Arrow &amp; No Arrow</span>
+        {/* 4 Button Archetypes Stack (roomy full-width cards so arrow circles never clip) */}
+        <div className="flex flex-col gap-5">
+          {/* Primary Button */}
+          <div className="p-5 rounded-[12px] border border-[#D6DCE2] bg-white flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[16px] text-[#0A3E6D] font-bold">Primary Button</span>
+                <span className="text-xs font-mono text-[#587185] shrink-0">With arrow</span>
               </div>
-              <p className="text-xs text-gray-600 mb-3 leading-relaxed">
-                Primary conversion calls-to-action with horizontal sliding gradient hover animation.
+              <p className="text-[13.5px] text-[#2A2728] leading-[1.65]">
+                The primary button uses a contrasting fill color to ensure visibility and establish visual priority. On hover, it transitions into an outlined style through a distinct UI animation: the fill color swipes to the right, while the text and arrow invert their colors. The text and arrow remain stationary, keeping the focus on the sweeping fill animation.
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                <TokenBadge label="bg" value="#0A3E6D" type="color" copyable />
-                <TokenBadge label="text" value="#FDFDFD" type="color" copyable />
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <TokenBadge label="bg" value="#0A3E6D / #FDFDFD" type="color" copyable />
+                <TokenBadge label="text" value="#FDFDFD / #0A3E6D" type="color" copyable />
                 <TokenBadge label="radius" value="20px" type="radius" />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full mt-auto pt-2">
-              {/* With Arrow */}
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  ARROW
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-auto pt-1">
+              <div className="rounded-[10px] border border-[#D6DCE2] bg-white p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#587185]">
+                  Navy fill
                 </span>
                 <ArrowButton
                   variant="navy"
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !pl-3.5 !pr-2.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !pl-5 !pr-3.5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
                   <span>Explore Projects</span>
                 </ArrowButton>
               </div>
 
-              {/* No Arrow */}
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  NO ARROW
+              <div className="rounded-[10px] border border-[#0A3E6D] bg-[#0A3E6D] p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-white/85">
+                  White fill
                 </span>
                 <ArrowButton
-                  variant="navy"
-                  showArrow={false}
+                  variant="secondary"
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !px-3.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !border-white !pl-5 !pr-3.5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
                   <span>Explore Projects</span>
                 </ArrowButton>
@@ -284,48 +281,46 @@ export default function FormButtonsShowcase() {
             </div>
           </div>
 
-          {/* Variant 2: Secondary Button */}
-          <div className="p-4 sm:p-5 rounded-[10px] border border-gray-300 bg-navy-900 text-white flex flex-col justify-between gap-3">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[15px] text-white font-semibold">2. Secondary Button</span>
-                <span className="text-xs font-mono text-white/70 shrink-0">Arrow &amp; No Arrow</span>
+          {/* Secondary Button */}
+          <div className="p-5 rounded-[12px] border border-[#D6DCE2] bg-white flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[16px] text-[#0A3E6D] font-bold">Secondary Button</span>
+                <span className="text-xs font-mono text-[#587185] shrink-0">Outline first, with arrow</span>
               </div>
-              <p className="text-xs text-white/80 mb-3 leading-relaxed">
-                White outline on dark navy surface, sliding into solid white with navy text on hover.
+              <p className="text-[13.5px] text-[#2A2728] leading-[1.65]">
+                The secondary button follows the opposite interaction pattern with similar style for hover animation. When multiple buttons appear on the same page, use only one primary button to establish a clear visual hierarchy. All remaining buttons should use the secondary style. Exceptions may apply in special cases where a concise visual hierarchy is less of a priority.
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                <TokenBadge label="border" value="1.5px #FDFDFD" type="color" copyable />
-                <TokenBadge label="text" value="#FDFDFD" type="color" copyable />
-                <TokenBadge label="hover bg" value="#FDFDFD" type="color" copyable />
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <TokenBadge label="border" value="1.5px #0A3E6D / #FDFDFD" type="color" copyable />
+                <TokenBadge label="hover fill" value="#0A3E6D / #FDFDFD" type="color" copyable />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full mt-auto pt-2">
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300">
-                  ARROW
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-auto pt-1">
+              <div className="rounded-[10px] border border-[#D6DCE2] bg-white p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#587185]">
+                  Navy outline
                 </span>
                 <ArrowButton
-                  variant="outline"
+                  variant="secondary"
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !pl-3.5 !pr-2.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !border-[#0A3E6D] !pl-5 !pr-3.5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
                   <span>Download Report</span>
                 </ArrowButton>
               </div>
 
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300">
-                  NO ARROW
+              <div className="rounded-[10px] border border-[#0A3E6D] bg-[#0A3E6D] p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-white/85">
+                  White outline
                 </span>
                 <ArrowButton
                   variant="outline"
-                  showArrow={false}
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !px-3.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !pl-5 !pr-3.5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
                   <span>Download Report</span>
                 </ArrowButton>
@@ -333,78 +328,81 @@ export default function FormButtonsShowcase() {
             </div>
           </div>
 
-          {/* Variant 3: Outline Button */}
-          <div className="p-4 sm:p-5 rounded-[10px] border border-gray-300 bg-navy-900 text-white flex flex-col justify-between gap-3">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[15px] text-white font-semibold">3. Outline Button</span>
-                <span className="text-xs font-mono text-white/70 shrink-0">Arrow &amp; No Arrow</span>
+          {/* Centered Button */}
+          <div className="p-5 rounded-[12px] border border-[#D6DCE2] bg-white flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[16px] text-[#0A3E6D] font-bold">Centered Button</span>
+                <span className="text-xs font-mono text-[#587185] shrink-0">No arrow, centered</span>
               </div>
-              <p className="text-xs text-white/80 mb-3 leading-relaxed">
-                White border with transparent fill for dark surfaces, sliding into solid white on hover.
+              <p className="text-[13.5px] text-[#2A2728] leading-[1.65]">
+                Use this option for center-aligned layouts, this button variation has no arrow, with the text centered within the button.
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                <TokenBadge label="border" value="1.5px #FDFDFD" type="color" copyable />
-                <TokenBadge label="text" value="#FDFDFD" type="color" copyable />
-                <TokenBadge label="hover bg" value="#FDFDFD" type="color" copyable />
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <TokenBadge label="align" value="Center" />
+                <TokenBadge label="arrow" value="None" />
+                <TokenBadge label="radius" value="20px" type="radius" />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full mt-auto pt-2">
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300">
-                  ARROW
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-auto pt-1">
+              <div className="rounded-[10px] border border-[#D6DCE2] bg-white p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#587185]">
+                  Navy fill
                 </span>
                 <ArrowButton
-                  variant="outline"
+                  variant="navy"
+                  showArrow={false}
+                  centerContent
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !pl-3.5 !pr-2.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !px-5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
-                  <span>View Methodology</span>
+                  <span>Explore Projects</span>
                 </ArrowButton>
               </div>
 
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-300">
-                  NO ARROW
+              <div className="rounded-[10px] border border-[#0A3E6D] bg-[#0A3E6D] p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-white/85">
+                  White outline
                 </span>
                 <ArrowButton
                   variant="outline"
                   showArrow={false}
+                  centerContent
                   animate
                   onClick={() => setClickCount((c) => c + 1)}
-                  className="!w-full sm:!w-full !px-3.5 !rounded-[16px] h-[44px] !text-[13px] sm:!text-[13.5px] whitespace-nowrap"
+                  className="!w-full sm:!w-full !px-5 !rounded-[16px] h-[46px] !text-[14px] whitespace-nowrap"
                 >
-                  <span>View Methodology</span>
+                  <span>Download Report</span>
                 </ArrowButton>
               </div>
             </div>
           </div>
 
-          {/* Variant 4: Text Button */}
-          <div className="p-4 sm:p-5 rounded-[10px] border border-gray-300 bg-gray-50 flex flex-col justify-between gap-3">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[15px] text-navy-900 font-semibold">4. Text Button</span>
-                <span className="text-xs font-mono text-gray-500 shrink-0">Underline &amp; No Underline</span>
+          {/* Text Button */}
+          <div className="p-5 rounded-[12px] border border-[#D6DCE2] bg-white flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[16px] text-[#0A3E6D] font-bold">Text Button</span>
+                <span className="text-xs font-mono text-[#587185] shrink-0">Underline &amp; no underline</span>
               </div>
-              <p className="text-xs text-gray-600 mb-3 leading-relaxed">
+              <p className="text-[13.5px] text-[#2A2728] leading-[1.65]">
                 Inline link buttons with signature upward-fill or smooth sliding-in underline animations.
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 <TokenBadge label="text" value="#0A3E6D" type="color" copyable />
                 <TokenBadge label="underline" value="Fill Up / Slide In" />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full mt-auto pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-auto pt-1">
               {/* With Underline (underline-fill-link) */}
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  UNDERLINE
+              <div className="rounded-[10px] border border-[#D6DCE2] bg-white p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#587185]">
+                  Underline
                 </span>
-                <div className="h-[44px] px-2.5 bg-white rounded-[12px] border border-gray-200 flex items-center justify-center">
+                <div className="h-[44px] px-2.5 bg-white rounded-[12px] border border-[#D6DCE2] flex items-center justify-center">
                   <a
                     href="#forms-buttons"
                     onClick={(e) => {
@@ -420,11 +418,11 @@ export default function FormButtonsShowcase() {
               </div>
 
               {/* Without Underline at rest (underline-appear-link) */}
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  NO UNDERLINE
+              <div className="rounded-[10px] border border-[#D6DCE2] bg-white p-3.5 flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#587185]">
+                  No underline
                 </span>
-                <div className="h-[44px] px-2.5 bg-white rounded-[12px] border border-gray-200 flex items-center justify-center">
+                <div className="h-[44px] px-2.5 bg-white rounded-[12px] border border-[#D6DCE2] flex items-center justify-center">
                   <a
                     href="#forms-buttons"
                     onClick={(e) => {

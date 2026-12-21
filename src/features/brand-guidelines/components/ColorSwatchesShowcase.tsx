@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { COLOR_TOKENS } from "@/config/designTokens";
 import { Check, Copy, Search } from "lucide-react";
 
-const CATEGORIES = ["Main", "All"] as const;
+const CATEGORIES = ["Core Color", "Extended Color"] as const;
 
 interface SwatchItem {
   step: string;
@@ -129,7 +129,7 @@ const CORAL_SWATCHES: SwatchItem[] = [
 ];
 
 export default function ColorSwatchesShowcase() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("Main");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Core Color");
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -389,10 +389,18 @@ export default function ColorSwatchesShowcase() {
 
   return (
     <section id="colors" className="scroll-mt-24">
-      <header className="mb-6 sm:mb-7">
+      <header className="mb-6 sm:mb-7 flex flex-col gap-4">
         <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
           Color
         </h1>
+        <div className="flex flex-col gap-3.5 text-[15px] sm:text-[15.5px] leading-[1.72] text-[#2A2728]">
+          <p>
+            Our signature CarbonEthics color is Navy, must remain consistent across all applications. Unlike our other brand colors in the palette, Navy does not have a gradient scale. It should only be used in its original form or paired with white. This keeps our primary brand identity strong, recognizable, and visually consistent. Please also note that our black and white is not #000000 nor #FFFFFF.
+          </p>
+          <p>
+            Color contrast is essential to maintaining the clarity, accessibility, and consistency of the CarbonEthics brand. To ensure inclusivity, readability and accessibility, always consider sufficient contrast between text, backgrounds, and visual elements, referring to WCAG (Web Content Accessibility Guidelines) standards as much as possible.
+          </p>
+        </div>
       </header>
 
       <div className="sticky top-[47px] lg:top-0 z-20 -mx-2 px-2 sm:-mx-3 sm:px-3 bg-[#FFFFFF] py-2.5 mb-5 border-b border-gray-100">
@@ -432,10 +440,16 @@ export default function ColorSwatchesShowcase() {
 
       {searchQuery.trim() === "" && (
         <div className="relative z-0 space-y-6 sm:space-y-8">
+          <p className="text-[14.5px] sm:text-[15px] leading-[1.7] text-[#403B3C]">
+            {selectedCategory === "Core Color"
+              ? "The Core Color palette contains the essential colors for everyday brand communication and general design applications. Use these predefined colors as your primary reference for presentations, marketing materials, and other general brand applications."
+              : "The Extended Color palette provides a wider range of color variations. Highlight colors and functional colors are available in gradient variations, providing greater flexibility when working with complex interfaces, layered information, and visual hierarchy. Use this palette only when additional color variations are necessary while still prioritizing the Core Color palette to maintain consistency and avoid unnecessary color complexity."}
+          </p>
+
           {renderTopRow()}
 
           <AnimatePresence mode="popLayout" initial={false}>
-            {selectedCategory === "Main" ? (
+            {selectedCategory === "Core Color" ? (
               <motion.div
                 key="main-swatches-grid"
                 initial={{ opacity: 0 }}
@@ -451,7 +465,7 @@ export default function ColorSwatchesShowcase() {
                 >
                   <div className="w-full border-t border-[#C7CAD1]/60 shrink-0 h-0 mb-2.5" />
                   <p className="text-[13.5px] md:text-[15px] text-[#606060] font-normal mb-2.5">
-                    Name: <span className="font-semibold text-black">Frost Blue</span>
+                    Name: <span className="font-semibold text-black">Frost</span>
                   </p>
                   <div className="rounded-[15px] border border-gray-200 flex relative h-[175px] sm:h-[195px] lg:h-[205px]">
                     {MAIN_FROST_BLUE_SWATCHES.map((swatch) => renderSwatchColumn(swatch))}
@@ -502,7 +516,7 @@ export default function ColorSwatchesShowcase() {
                 >
                   <div className="w-full border-t border-[#C7CAD1]/60 shrink-0 h-0 mb-2.5" />
                   <p className="text-[13.5px] md:text-[15px] text-[#606060] font-normal mb-2.5">
-                    Name: <span className="font-semibold text-black">Frost Blue</span>
+                    Name: <span className="font-semibold text-black">Frost</span>
                   </p>
                   <div className="rounded-[15px] border border-gray-200 flex relative h-[185px] sm:h-[200px] lg:h-[215px]">
                     {ALL_FROST_BLUE_SWATCHES.map((swatch) => renderSwatchColumn(swatch, true))}

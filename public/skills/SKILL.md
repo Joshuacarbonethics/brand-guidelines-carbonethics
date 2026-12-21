@@ -7,8 +7,8 @@ description: Official CarbonEthics Brand Guidelines (copywriting, glossary, down
 
 This skill uses a **live-sync thin pointer** backed by the official CarbonEthics Brand Guidelines repository so you always reference the latest version instead of stale rules.
 
-- **Installed Snapshot Version:** `sha-28e6bf03e6db`
-- **Last Updated:** `2026-12-21T04:44:21.063Z`
+- **Installed Snapshot Version:** `sha-9b5b2bdf510b`
+- **Last Updated:** `2026-12-21T09:01:27.364Z`
 - **Live Manifest URL:** `https://raw.githubusercontent.com/Joshuacarbonethics/brand-guidelines-carbonethics/main/public/skills/version.json`
 - **Live Full Reference URL:** `https://raw.githubusercontent.com/Joshuacarbonethics/brand-guidelines-carbonethics/main/public/skills/reference.md`
 - **Local Offline Fallback:** `references/brand-guidelines.md`
