@@ -1,3 +1,4 @@
+import BrandGuidelinesFooter from "@/features/brand-guidelines/components/BrandGuidelinesFooter";
 import BrandGuidelinesSidebar from "@/features/brand-guidelines/components/BrandGuidelinesSidebar";
 import { SidebarProvider } from "@/features/brand-guidelines/context/SidebarContext";
 import type { Metadata } from "next";
@@ -27,6 +28,7 @@ export default function BrandGuidelinesLayout({
           <main className="w-full min-w-0 pt-2 lg:pt-0">
             {children}
           </main>
+          <BrandGuidelinesFooter />
         </div>
       </div>
     </SidebarProvider>

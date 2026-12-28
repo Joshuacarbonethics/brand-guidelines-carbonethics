@@ -134,7 +134,7 @@ export default function BrandGuidelinesHomePage() {
             href={DOWNLOAD_LOGO_LINK.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group lg:col-span-4 relative isolate overflow-hidden flex flex-col justify-between gap-6 min-h-[210px] sm:min-h-[220px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
+            className="group lg:col-span-4 relative isolate overflow-hidden flex flex-col justify-between gap-6 min-h-[235px] sm:min-h-[250px] lg:min-h-full p-6 sm:p-7 rounded-[14px] border border-[#0A3E6D] bg-[#0A3E6D] text-white transition-[color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0A3E6D] active:scale-[0.99]"
           >
             <span
               aria-hidden="true"
@@ -150,7 +150,7 @@ export default function BrandGuidelinesHomePage() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none relative z-10 self-start -ml-2 -mb-2 w-[112px] h-[115px] sm:w-[132px] sm:h-[136px]"
+              className="pointer-events-none select-none z-10 absolute -left-[34px] -bottom-[34px] sm:-left-[42px] sm:-bottom-[42px] w-[160px] h-[165px] sm:w-[196px] sm:h-[202px]"
             >
               <Image
                 src="/logo/LogoWhite-cropped.png"
@@ -198,69 +198,6 @@ export default function BrandGuidelinesHomePage() {
           </div>
         </div>
       </section>
-
-      {/* Minimal Footer */}
-      <footer className="w-full mt-12 pt-5 pb-2 border-t border-[#E0E0E0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/logo/LogoWNameBlue.png"
-              alt="CarbonEthics Logo"
-              width={166}
-              height={28}
-              className="h-6 sm:h-7 w-auto object-contain"
-              style={{ width: "auto" }}
-            />
-            <span className="text-[#0A3E6D] text-[13.5px] leading-5 font-light tracking-[0.01em]">
-              | Brand Guidelines
-            </span>
-          </div>
-          <p className="text-[12px] leading-4 font-light tracking-[0.03em] text-[#403B3C]">
-            Copyright &copy; 2026 CarbonEthics. All rights reserved.
-          </p>
-        </div>
-
-        <div className="flex flex-col items-start sm:items-end gap-2">
-          <a
-            href="https://www.carbonethics.co"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline-fill-link text-[15.5px] sm:text-[16.5px] leading-7 font-semibold text-[#0A3E6D]"
-          >
-            www.carbonethics.co
-          </a>
-          <div className="flex items-center gap-4 text-[13px] font-medium text-[#0A3E6D]">
-            <a
-              href="https://www.linkedin.com/company/carbonethics"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              LinkedIn
-            </a>
-            <span className="text-[#D6DCE2]" aria-hidden="true">
-              /
-            </span>
-            <a
-              href="https://www.instagram.com/carbonethics"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              Instagram
-            </a>
-            <span className="text-[#D6DCE2]" aria-hidden="true">
-              /
-            </span>
-            <a
-              href="mailto:hello@carbonethics.co"
-              className="hover:underline"
-            >
-              hello@carbonethics.co
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
