@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import BrandUsagePermission from "@/features/brand-guidelines/components/BrandUsagePermission";
 
 export const metadata: Metadata = {
   title: "CarbonEthics Brand Guidelines",
@@ -87,9 +88,15 @@ export default function BrandGuidelinesHomePage() {
         <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0A3E6D]">
           CarbonEthics Brand Guidelines
         </h1>
-        <p className="text-[13.5px] sm:text-[14px] font-medium text-[#587185] mt-2">
-          Last updated December 2026
-        </p>
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <p className="text-[13.5px] sm:text-[14px] font-medium text-[#587185]">
+            Last updated December 2026
+          </p>
+          <span className="text-[#D6DCE2] select-none hidden sm:inline" aria-hidden="true">
+            |
+          </span>
+          <BrandUsagePermission />
+        </div>
       </header>
 
       {/* Widescreen Hero Image (below main title, matching /key-narratives framing) */}

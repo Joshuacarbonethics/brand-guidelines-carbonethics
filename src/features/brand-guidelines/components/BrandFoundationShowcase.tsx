@@ -18,36 +18,88 @@ const ABOUT_COPY =
   "CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, with deep roots in the blue carbon ecosystem. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions, developing high-quality nature-based projects that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.";
 
 interface BoilerPlateItem {
-  id: "short" | "medium" | "long";
+  id: "short" | "mid" | "long";
   label: string;
   lengthNote: string;
   segments: 1 | 2 | 3;
-  copy: string;
+  paragraphs: ReadonlyArray<string>;
 }
 
-const BOILER_PLATE_ITEMS: BoilerPlateItem[] = [
-  {
-    id: "short",
-    label: "Short",
-    lengthNote: "One line",
-    segments: 1,
-    copy: "CarbonEthics is a tech-enabled ecosystem restoration company developing high-integrity, nature-based carbon projects, pioneering in blue carbon.",
-  },
-  {
-    id: "medium",
-    label: "Medium",
-    lengthNote: "Two to three sentences",
-    segments: 2,
-    copy: "CarbonEthics is a tech-enabled ecosystem restoration company specializing in carbon project development, with deep roots in blue carbon. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.",
-  },
-  {
-    id: "long",
-    label: "Long",
-    lengthNote: "Full Paragraph",
-    segments: 3,
-    copy: "CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions. CarbonEthics develops high-quality nature-based projects to restore the climate balance while improving the livelihood of local communities and supporting biodiversity. Founded in May 2019, we started as a not-for-profit organization and now also operate a social enterprise arm, partnering with businesses and institutions to accelerate the race to net zero.",
-  },
-];
+const BOILER_PLATE_BY_LANG: Record<"en" | "id", BoilerPlateItem[]> = {
+  en: [
+    {
+      id: "short",
+      label: "Short",
+      lengthNote: "One sentence",
+      segments: 1,
+      paragraphs: [
+        "CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem",
+      ],
+    },
+    {
+      id: "mid",
+      label: "Mid",
+      lengthNote: "Two sentences",
+      segments: 2,
+      paragraphs: [
+        "CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.",
+      ],
+    },
+    {
+      id: "long",
+      label: "Long",
+      lengthNote: "Two paragraphs",
+      segments: 3,
+      paragraphs: [
+        "CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions.",
+        "CarbonEthics is developing high-quality nature-based projects to restore the climate balance while improving the livelihood of local communities and supporting biodiversity. Our mission is to provide Climate Solutions that catalyze nature-based economies, where thriving communities and ecosystems prove that environmental healing is the foundation of lasting wealth.",
+      ],
+    },
+  ],
+  id: [
+    {
+      id: "short",
+      label: "Short",
+      lengthNote: "Satu kalimat",
+      segments: 1,
+      paragraphs: [
+        "CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru.",
+      ],
+    },
+    {
+      id: "mid",
+      label: "Mid",
+      lengthNote: "Dua kalimat",
+      segments: 2,
+      paragraphs: [
+        "CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru. CarbonEthics menjembatani restorasi ekosistem, pembiayaan iklim, dan keahlian regulasi untuk menghadirkan solusi karbon yang berintegritas tinggi dan dapat dikembangkan dalam skala luas, sekaligus mendukung pemulihan keseimbangan iklim, meningkatkan kesejahteraan masyarakat lokal, dan melestarikan keanekaragaman hayati.",
+      ],
+    },
+    {
+      id: "long",
+      label: "Long",
+      lengthNote: "Dua paragraf",
+      segments: 3,
+      paragraphs: [
+        "CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru. CarbonEthics menjembatani restorasi ekosistem, pembiayaan iklim, dan keahlian regulasi untuk menghadirkan solusi karbon yang berintegritas tinggi dan dapat dikembangkan dalam skala luas.",
+        "CarbonEthics mengembangkan proyek-proyek berbasis alam (*nature-based projects*) berkualitas tinggi untuk mendukung pemulihan keseimbangan iklim, meningkatkan kesejahteraan masyarakat lokal, dan melestarikan keanekaragaman hayati. Melalui misinya, CarbonEthics menghadirkan solusi iklim yang mendorong berkembangnya ekonomi berbasis alam, di mana masyarakat dan ekosistem yang sejahtera menjadi bukti bahwa pemulihan lingkungan merupakan fondasi kemakmuran jangka panjang.",
+      ],
+    },
+  ],
+};
+
+function renderFormattedParagraph(text: string) {
+  const parts = text.split(/(\*[^*]+\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith("*") && part.endsWith("*") ? (
+      <em key={idx} className="italic">
+        {part.slice(1, -1)}
+      </em>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
 
 const PREFERRED_TERMS = [
   "Blue carbon",
@@ -82,6 +134,7 @@ const INCORRECT_BRAND_NAMES = [
 
 export default function BrandFoundationShowcase() {
   const [imageIndex, setImageIndex] = useState(0);
+  const [boilerLang, setBoilerLang] = useState<"en" | "id">("en");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -175,10 +228,47 @@ export default function BrandFoundationShowcase() {
             id="boiler-plate"
             className="scroll-mt-24 border-t-2 border-[#0A3E6D] pt-5 flex flex-col gap-5 sm:gap-6"
           >
-            <div className="flex flex-col gap-2.5">
-              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
-                Boiler Plate
-              </h2>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.015em] text-[#0A3E6D] leading-tight">
+                  Boiler Plate
+                </h2>
+
+                <div
+                  className="inline-flex items-center gap-1.5 self-start"
+                  role="tablist"
+                  aria-label="Boiler Plate language"
+                >
+                  {(
+                    [
+                      { id: "en", label: "English" },
+                      { id: "id", label: "Bahasa Indonesia" },
+                    ] as const
+                  ).map((lang) => {
+                    const isActive = boilerLang === lang.id;
+                    return (
+                      <button
+                        key={lang.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => {
+                          setBoilerLang(lang.id);
+                          setCopiedId(null);
+                        }}
+                        className={`px-3.5 py-1.5 rounded-[20px] text-xs font-medium shrink-0 border transition-colors cursor-pointer ${
+                          isActive
+                            ? "bg-[#0A3E6D] text-white border-[#0A3E6D]"
+                            : "bg-white text-[#0A3E6D] border-[#D6DCE2] hover:border-[#0A3E6D]"
+                        }`}
+                      >
+                        {lang.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <p className="text-[17px] sm:text-[19px] leading-[1.56] font-medium tracking-[-0.012em] text-[#0A3E6D]">
                 For consistency, use one of the three approved descriptions below rather than writing a new one each time. Pick the length that fits the space.
               </p>
@@ -186,25 +276,29 @@ export default function BrandFoundationShowcase() {
 
             {/* 3-Row Architectural Specimen Ledger with Click-to-Copy */}
             <div className="border-t border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-              {BOILER_PLATE_ITEMS.map((item, idx) => {
-                const isCopied = copiedId === item.id;
+              {BOILER_PLATE_BY_LANG[boilerLang].map((item, idx) => {
+                const copyKey = `${boilerLang}-${item.id}`;
+                const plainCopy = item.paragraphs
+                  .map((p) => p.replace(/\*([^*]+)\*/g, "$1"))
+                  .join("\n\n");
+                const isCopied = copiedId === copyKey;
                 return (
                   <motion.div
-                    key={item.id}
+                    key={copyKey}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_OUT }}
-                    onClick={() => handleCopyBoilerPlate(item.id, item.copy)}
+                    onClick={() => handleCopyBoilerPlate(copyKey, plainCopy)}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        handleCopyBoilerPlate(item.id, item.copy);
+                        handleCopyBoilerPlate(copyKey, plainCopy);
                       }
                     }}
-                    aria-label={`Copy ${item.label} boilerplate text`}
+                    aria-label={`Copy ${item.label} boilerplate text (${boilerLang === "en" ? "English" : "Bahasa Indonesia"})`}
                     className="group grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-8 py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[8px] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#BCDEED] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A3E6D]/30"
                   >
                     {/* Left Spec Rail */}
@@ -238,9 +332,11 @@ export default function BrandFoundationShowcase() {
 
                     {/* Approved Verbatim Copy + Icon-Only Copy Indicator */}
                     <div className="lg:col-span-9 flex items-start justify-between gap-4">
-                      <p className="text-[15px] sm:text-[15.5px] leading-[1.76] text-[#2A2728] group-hover:text-[#0A3E6D] font-normal transition-colors duration-300">
-                        {item.copy}
-                      </p>
+                      <div className="flex flex-col gap-3 text-[15px] sm:text-[15.5px] leading-[1.76] text-[#2A2728] group-hover:text-[#0A3E6D] font-normal transition-colors duration-300">
+                        {item.paragraphs.map((paragraph, pIdx) => (
+                          <p key={pIdx}>{renderFormattedParagraph(paragraph)}</p>
+                        ))}
+                      </div>
                       <CopyIconButton
                         copied={isCopied}
                         asIndicator

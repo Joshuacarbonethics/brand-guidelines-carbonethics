@@ -228,7 +228,7 @@ export default function BrandArchitectureShowcase() {
       {/* 5. Digital Product: Falcon */}
       <div
         id="digital-product-falcon"
-        className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
+        className="scroll-mt-24 relative overflow-hidden bg-white border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
       >
         <SectionNumber num="05" />
         <div className="flex flex-col gap-1">
@@ -240,15 +240,17 @@ export default function BrandArchitectureShowcase() {
           </h2>
         </div>
 
-        {/* Highlighted Falcon Mockup Showcase */}
+        {/* Highlighted Falcon Mockup Showcase (top ~65% visible) */}
         <div className="w-full flex items-center justify-center">
-          <Image
-            src="/images/guidelines/brand-architecture-falcon-dashboard.png"
-            alt="CarbonEthics Falcon DMRV Hotspot Monitoring Map Dashboard"
-            width={1024}
-            height={530}
-            className="w-full max-w-[760px] max-h-[380px] h-auto object-contain"
-          />
+          <div className="w-full max-w-[760px] overflow-hidden aspect-[1941/957]">
+            <Image
+              src="/images/guidelines/brand-architecture-falcon-dashboard.png"
+              alt="CarbonEthics Falcon DMRV Hotspot Monitoring Map Dashboard"
+              width={1941}
+              height={1472}
+              className="w-full h-auto block"
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -321,57 +323,50 @@ export default function BrandArchitectureShowcase() {
         </div>
       </div>
 
-      {/* 6 & 7. Digital Monitoring Dashboard & Internal Dashboard (Side-by-side distinct cards) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-        <div
-          id="digital-monitoring-dashboard"
-          className="scroll-mt-24 relative overflow-hidden bg-[#F8FAFC] border border-gray-200 rounded-[16px] p-5 sm:p-6 flex flex-col gap-3"
-        >
-          <SectionNumber num="06" />
-          <div className="flex flex-col gap-0.5">
-            <span className="text-[13px] italic text-[#0A3E6D] font-medium">
-              Digital Product
-            </span>
-            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#0A3E6D] leading-snug">
-              Digital Monitoring Dashboard
-            </h2>
-          </div>
-          <p className="text-[#0A3E6D] text-[14px] sm:text-[14.5px] leading-relaxed">
-            The Digital Monitoring Dashboard provides a live view of planting and monitoring data from CarbonEthics’ CSR sites. It bridges field data collected from planting activities with clients, allowing them to follow project progress, access up-to-date information, and download relevant reports.
-          </p>
-          <p className="text-[13.5px] sm:text-[14px] text-gray-600 leading-relaxed">
-            The dashboard translates field-level data into a clear and accessible digital experience that strengthens transparency and engagement with CSR partners.
-          </p>
+      {/* 6. Digital Product: Digital Monitoring Dashboard */}
+      <div
+        id="digital-monitoring-dashboard"
+        className="scroll-mt-24 relative overflow-hidden bg-white border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
+      >
+        <SectionNumber num="06" />
+        <div className="flex flex-col gap-1">
+          <span className="text-[13px] italic text-[#0A3E6D] font-medium">
+            Digital Product
+          </span>
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
+            Digital Monitoring Dashboard
+          </h2>
         </div>
 
-        <div
-          id="internal-dashboard"
-          className="scroll-mt-24 relative overflow-hidden bg-[#F8FAFC] border border-gray-200 rounded-[16px] p-5 sm:p-6 flex flex-col gap-3"
-        >
-          <SectionNumber num="07" />
-          <div className="flex flex-col gap-0.5">
-            <span className="text-[13px] italic text-[#0A3E6D] font-medium">
-              Digital Product
-            </span>
-            <h2 className="text-[19px] sm:text-[21px] font-bold text-[#0A3E6D] leading-snug">
-              Internal Dashboard
-            </h2>
+        {/* Highlighted Digital Monitoring Dashboard Mockup Showcase (top ~65% visible) */}
+        <div className="w-full flex items-center justify-center">
+          <div className="w-full max-w-[760px] overflow-hidden aspect-[1941/957]">
+            <Image
+              src="/images/guidelines/brand-architecture-digimon-dashboard.png"
+              alt="CarbonEthics Digital Monitoring Dashboard Project Overview preview"
+              width={1941}
+              height={1472}
+              className="w-full h-auto block"
+            />
           </div>
-          <p className="text-[#0A3E6D] text-[14px] sm:text-[14.5px] leading-relaxed">
-            The Internal Dashboard is an internal digital platform designed to support CarbonEthics’ business-as-usual operations as the organization continues to grow. It centralizes key information and workflows across teams, helping reduce fragmented processes and establish a shared source of truth.
+        </div>
+
+        <div className="flex flex-col gap-3.5 text-[#0A3E6D] text-[14.5px] sm:text-[15.5px] leading-relaxed">
+          <p>
+            The Digital Monitoring Dashboard provides a live view of planting and monitoring data from CarbonEthics’ CSR sites. It bridges field data collected from planting activities with clients, allowing them to follow project progress, access up-to-date information, and download relevant reports.
           </p>
-          <p className="text-[13.5px] sm:text-[14px] text-gray-600 leading-relaxed">
-            The platform enables teams to work more consistently and efficiently while providing a scalable foundation for future organizational growth.
+          <p className="text-[14px] sm:text-[15px] text-gray-600 leading-relaxed">
+            The dashboard translates field-level data into a clear and accessible digital experience that strengthens transparency and engagement with CSR partners.
           </p>
         </div>
       </div>
 
-      {/* 8. Digital Product: Petani App */}
+      {/* 7. Digital Product: Petani App */}
       <div
         id="petani-app"
         className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-5"
       >
-        <SectionNumber num="08" />
+        <SectionNumber num="07" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
@@ -401,6 +396,31 @@ export default function BrandArchitectureShowcase() {
               By connecting farmers, field activities, and clients through a shared data flow, the app helps create a more efficient and traceable monitoring process.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* 8. Initiative Project: Rumah Karbon Biru (RKB) */}
+      <div
+        id="rkb"
+        className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-4"
+      >
+        <SectionNumber num="08" />
+        <div className="flex flex-col gap-1">
+          <span className="text-[13px] italic text-[#0A3E6D] font-medium">
+            Initiative Project
+          </span>
+          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
+            Rumah Karbon Biru (RKB)
+          </h2>
+        </div>
+
+        <div className="flex flex-col gap-3.5 text-[#0A3E6D] text-[14.5px] sm:text-[15.5px] leading-relaxed">
+          <p>
+            Rumah Karbon Biru (RKB) is CarbonEthics’ integrated coastal community hub and operational platform designed to strengthen local climate resilience. It brings together ecosystem restoration programs such as mangrove conservation, waste management, environmental education, and community livelihood initiatives under one accountable framework.
+          </p>
+          <p className="text-[14px] sm:text-[15px] text-gray-600 leading-relaxed">
+            Operating as an extension of the CarbonEthics master brand, RKB connects field-level community stewardship with long-term environmental and socio-economic value.
+          </p>
         </div>
       </div>
     </section>

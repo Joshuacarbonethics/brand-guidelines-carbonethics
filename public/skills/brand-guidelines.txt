@@ -38,15 +38,27 @@ Core Compliance & Anti-AI-Slop Rules
 [About CarbonEthics]
 CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, with deep roots in the blue carbon ecosystem. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions, developing high-quality nature-based projects that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.
 
-[Boiler Plate]
+[Boiler Plate (English)]
 NOTE: Choose the approved description length that fits your space rather than inventing a new one each time.
 
-- Short (One line):
-  CarbonEthics is a tech-enabled ecosystem restoration company developing high-integrity, nature-based carbon projects, pioneering in blue carbon.
-- Medium (Two to three sentences):
-  CarbonEthics is a tech-enabled ecosystem restoration company specializing in carbon project development, with deep roots in blue carbon. We bring together ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.
-- Long (Full paragraph):
-  CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions. CarbonEthics develops high-quality nature-based projects to restore the climate balance while improving the livelihood of local communities and supporting biodiversity. Founded in May 2019, we started as a not-for-profit organization and now also operate a social enterprise arm, partnering with businesses and institutions to accelerate the race to net zero.
+- Short:
+  CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem
+- Mid:
+  CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions that restore the climate balance while improving the livelihoods of local communities and supporting biodiversity.
+- Long:
+  CarbonEthics is a tech-enabled Ecosystem Restoration Company specializing in carbon project development, pioneering in the blue carbon ecosystem. We bridge ecosystem restoration, climate finance, and regulatory expertise to create high-integrity, scalable carbon solutions.
+
+  CarbonEthics is developing high-quality nature-based projects to restore the climate balance while improving the livelihood of local communities and supporting biodiversity. Our mission is to provide Climate Solutions that catalyze nature-based economies, where thriving communities and ecosystems prove that environmental healing is the foundation of lasting wealth.
+
+[Boiler Plate (Bahasa Indonesia)]
+- Short:
+  CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru.
+- Mid:
+  CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru. CarbonEthics menjembatani restorasi ekosistem, pembiayaan iklim, dan keahlian regulasi untuk menghadirkan solusi karbon yang berintegritas tinggi dan dapat dikembangkan dalam skala luas, sekaligus mendukung pemulihan keseimbangan iklim, meningkatkan kesejahteraan masyarakat lokal, dan melestarikan keanekaragaman hayati.
+- Long:
+  CarbonEthics adalah perusahaan restorasi ekosistem berbasis teknologi yang memiliki spesialisasi dalam pengembangan proyek karbon dan menjadi pelopor dalam pengembangan ekosistem karbon biru. CarbonEthics menjembatani restorasi ekosistem, pembiayaan iklim, dan keahlian regulasi untuk menghadirkan solusi karbon yang berintegritas tinggi dan dapat dikembangkan dalam skala luas.
+
+  CarbonEthics mengembangkan proyek-proyek berbasis alam (nature-based projects) berkualitas tinggi untuk mendukung pemulihan keseimbangan iklim, meningkatkan kesejahteraan masyarakat lokal, dan melestarikan keanekaragaman hayati. Melalui misinya, CarbonEthics menghadirkan solusi iklim yang mendorong berkembangnya ekonomi berbasis alam, di mana masyarakat dan ekosistem yang sejahtera menjadi bukti bahwa pemulihan lingkungan merupakan fondasi kemakmuran jangka panjang.
 
 [Glossary & Verbal Rules]
 - Brand name:
@@ -264,8 +276,8 @@ NOTE: Mandatory Directive: Whenever any deliverable needs photography (hero phot
   - Carbon Policy Lab — Climate policy research and regulatory advisory unit.
   - Falcon — Aerial-perspective DMRV monitoring platform (Sharp vision, Precision, Speed, Clarity).
   - Digital Monitoring Dashboard — Client portal for transparent CSR planting data, geotags, and downloadable reports.
-  - Internal Dashboard — Operational workspace centralizing internal workflows.
   - Petani App — Mobile field app enabling coastal farmers to record and submit planting data.
+  - Rumah Karbon Biru (RKB) — Integrated coastal community hub uniting mangrove conservation, waste management, education, and local livelihood initiatives.
 
 ---
 

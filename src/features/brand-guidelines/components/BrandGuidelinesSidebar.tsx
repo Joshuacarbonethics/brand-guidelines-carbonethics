@@ -57,8 +57,8 @@ const NAV_ITEMS: NavItem[] = [
       { id: "initiative-project", label: "Carbon Policy Lab", href: "/brand-architecture#initiative-project" },
       { id: "digital-product-falcon", label: "Falcon", href: "/brand-architecture#digital-product-falcon" },
       { id: "digital-monitoring-dashboard", label: "Digital Monitoring Dashboard", href: "/brand-architecture#digital-monitoring-dashboard" },
-      { id: "internal-dashboard", label: "Internal Dashboard", href: "/brand-architecture#internal-dashboard" },
       { id: "petani-app", label: "Petani App", href: "/brand-architecture#petani-app" },
+      { id: "rkb", label: "Rumah Karbon Biru (RKB)", href: "/brand-architecture#rkb" },
     ],
   },
   {
@@ -73,6 +73,7 @@ const NAV_ITEMS: NavItem[] = [
       { id: "corner-radius-scale", label: "Corner Radius Scale", href: "/ui-elements#corner-radius-scale" },
     ],
   },
+  { id: "contact-us", label: "Contact Us", href: "/contact-us" },
 ];
 
 const ALL_SIDEBAR_ROUTES = Array.from(
@@ -104,6 +105,7 @@ function getActiveSection(targetPath: string): { main: string; sub: string | nul
   if (basePath.includes("/brand-architecture")) return { main: "brand-architecture", sub: hash || null };
   if (basePath.includes("/typography")) return { main: "typography", sub: null };
   if (basePath.includes("/colors")) return { main: "color", sub: null };
+  if (basePath.includes("/contact-us")) return { main: "contact-us", sub: null };
   if (basePath.includes("/logo")) return { main: "logo", sub: null };
   return { main: "introduction", sub: null };
 }
