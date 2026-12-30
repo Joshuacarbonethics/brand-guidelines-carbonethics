@@ -9,17 +9,6 @@ import {
   FileText,
 } from "lucide-react";
 
-function SectionNumber({ num }: { num: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none select-none absolute top-2 right-4 sm:right-6 text-[48px] sm:text-[64px] font-bold leading-none tracking-tight text-[#0A3E6D]/[0.07] rotate-6"
-    >
-      {num}
-    </span>
-  );
-}
-
 export default function BrandArchitectureShowcase() {
   return (
     <section id="brand-architecture" className="scroll-mt-24 flex flex-col gap-7 sm:gap-8">
@@ -35,7 +24,6 @@ export default function BrandArchitectureShowcase() {
         id="organization-ecosystem-explanation"
         className="scroll-mt-24 relative overflow-hidden bg-[#F8FAFC] border border-gray-200 rounded-[16px] p-5 sm:p-7"
       >
-        <SectionNumber num="01" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col gap-1">
             <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
@@ -67,7 +55,6 @@ export default function BrandArchitectureShowcase() {
         id="vertical-horizontal-logo"
         className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] flex flex-col"
       >
-        <SectionNumber num="02" />
         <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col gap-1">
             <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
@@ -102,7 +89,6 @@ export default function BrandArchitectureShowcase() {
         id="logo-grid"
         className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
       >
-        <SectionNumber num="03" />
         <div className="flex flex-col gap-1">
           <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0A3E6D] leading-snug">
             Logo Grid
@@ -192,7 +178,6 @@ export default function BrandArchitectureShowcase() {
         id="initiative-project"
         className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] px-5 sm:px-7 pt-5 sm:pt-7 pb-0 flex flex-col gap-5"
       >
-        <SectionNumber num="04" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Initiative Project
@@ -230,7 +215,6 @@ export default function BrandArchitectureShowcase() {
         id="digital-product-falcon"
         className="scroll-mt-24 relative overflow-hidden bg-white border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
       >
-        <SectionNumber num="05" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
@@ -328,7 +312,6 @@ export default function BrandArchitectureShowcase() {
         id="digital-monitoring-dashboard"
         className="scroll-mt-24 relative overflow-hidden bg-white border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-6"
       >
-        <SectionNumber num="06" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
@@ -366,7 +349,6 @@ export default function BrandArchitectureShowcase() {
         id="petani-app"
         className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-5"
       >
-        <SectionNumber num="07" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Digital Product
@@ -402,9 +384,8 @@ export default function BrandArchitectureShowcase() {
       {/* 8. Initiative Project: Rumah Karbon Biru (RKB) */}
       <div
         id="rkb"
-        className="scroll-mt-24 relative overflow-hidden bg-[#FDFDFD] border border-gray-200 rounded-[16px] p-5 sm:p-7 flex flex-col gap-4"
+        className="scroll-mt-24 relative overflow-hidden bg-white border border-gray-200 rounded-[16px] px-5 sm:px-7 pt-5 sm:pt-7 pb-0 flex flex-col gap-5"
       >
-        <SectionNumber num="08" />
         <div className="flex flex-col gap-1">
           <span className="text-[13px] italic text-[#0A3E6D] font-medium">
             Initiative Project
@@ -421,6 +402,17 @@ export default function BrandArchitectureShowcase() {
           <p className="text-[14px] sm:text-[15px] text-gray-600 leading-relaxed">
             Operating as an extension of the CarbonEthics master brand, RKB connects field-level community stewardship with long-term environmental and socio-economic value.
           </p>
+        </div>
+
+        {/* RKB Building Illustration anchored to bottom edge */}
+        <div className="w-full flex items-end justify-center pt-2">
+          <Image
+            src="/images/guidelines/brand-architecture-rkb.jpg"
+            alt="Rumah Karbon Biru (RKB) building illustration"
+            width={2000}
+            height={895}
+            className="w-full max-w-[780px] h-auto object-contain object-bottom block"
+          />
         </div>
       </div>
     </section>

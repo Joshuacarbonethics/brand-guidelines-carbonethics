@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { Info } from "lucide-react";
 
@@ -27,7 +28,7 @@ export default function BrandUsagePermission() {
     clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       setOpen(false);
-    }, 110);
+    }, 120);
   };
 
   useEffect(() => {
@@ -101,46 +102,38 @@ export default function BrandUsagePermission() {
             <motion.div
               id="brand-usage-permission-tooltip"
               role="tooltip"
-              initial={{ opacity: 0, y: -8, scale: 0.94 }}
+              initial={{ opacity: 0, y: -6, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{
                 opacity: 0,
-                y: -6,
-                scale: 0.96,
-                transition: { duration: 0.16, ease: [0.4, 0, 1, 1] },
+                y: -4,
+                scale: 0.97,
+                transition: { duration: 0.14, ease: [0.4, 0, 1, 1] },
               }}
-              transition={{ duration: 0.24, ease: EASE_OUT }}
-              className="origin-top-left sm:origin-top absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-3 z-40 w-[300px] sm:w-[360px]"
+              transition={{ duration: 0.2, ease: EASE_OUT }}
+              className="origin-top absolute right-[8px] translate-x-1/2 top-full pt-2.5 z-40 w-[min(300px,calc(100vw-32px))] sm:w-[340px]"
             >
-              {/* Crisp Navy pointer caret fused seamlessly with top accent bar */}
-              <div
-                aria-hidden="true"
-                className="w-2.5 h-2.5 bg-[#0A3E6D] rotate-45 absolute -top-[5px] left-6 sm:left-1/2 sm:-translate-x-1/2 z-10"
-              />
-
-              <div className="relative rounded-[12px] border border-[#0A3E6D]/20 bg-white p-4 sm:p-5 shadow-[0px_18px_36px_-10px_rgba(10,62,109,0.24)] text-left overflow-hidden">
-                {/* Subtle Navy top accent bar sliding open */}
-                <motion.div
+              <div className="relative rounded-[10px] bg-[#0A3E6D] px-4 py-3 sm:px-4.5 sm:py-3.5 text-white shadow-[0_12px_28px_-6px_rgba(10,62,109,0.3)] text-left">
+                {/* Crisp matching Navy caret pointing directly at the info icon */}
+                <div
                   aria-hidden="true"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  exit={{ scaleX: 0 }}
-                  transition={{ duration: 0.28, ease: EASE_OUT }}
-                  className="origin-left absolute top-0 inset-x-0 h-[3px] bg-[#0A3E6D]"
+                  className="w-2.5 h-2.5 bg-[#0A3E6D] rotate-45 absolute -top-[5px] left-1/2 -translate-x-1/2"
                 />
 
-                <motion.div
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22, delay: 0.05, ease: EASE_OUT }}
-                >
-                  <p className="text-[14px] font-bold text-[#0A3E6D] mb-1.5">
-                    Authorised use only
-                  </p>
-                  <p className="text-[13px] sm:text-[13.5px] leading-[1.62] text-[#2A2728]">
-                    We want to help you apply the CarbonEthics brand assets correctly and consistently. Their availability does not automatically grant permission for use in publications, marketing materials, or other communications. Please contact our team for consultation, quality review, and approval before publication.
-                  </p>
-                </motion.div>
+                <p className="text-[13.5px] font-semibold leading-[1.4] text-white mb-1">
+                  Authorised use only
+                </p>
+                <p className="text-[12.5px] sm:text-[13px] leading-[1.55] text-white/95 font-normal">
+                  We want to help you apply the CarbonEthics brand assets correctly and consistently. Their availability does not automatically grant permission for use in publications, marketing materials, or other communications. Please{" "}
+                  <Link
+                    href="/contact-us"
+                    onClick={() => setOpen(false)}
+                    className="font-medium text-white underline underline-offset-2 hover:text-[#BCDEED] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white rounded-[2px]"
+                  >
+                    contact us
+                  </Link>{" "}
+                  for consultation, quality review, and approval before publication.
+                </p>
               </div>
             </motion.div>
           )}
